@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 50" width="200" height="45" role="img" aria-label="AI-RXIV Archive">
+  <!-- Fine-line academic circular seal (44x44) + crisp classical serif wordmark matching 200x45 identity slot -->
+  <g fill="none" stroke="#ffffff">
+    <circle cx="25" cy="25" r="21.5" stroke-width="1.35"/>
+    <circle cx="25" cy="25" r="18.2" stroke-width="0.75"/>
+    <circle cx="25" cy="25" r="13.8" stroke-width="0.6" stroke-dasharray="1.8 1.8"/>
+    <!-- Inner heraldic arch/A emblem -->
+    <path d="M18.2 33 L25 15.5 L31.8 33" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter"/>
+    <line x1="20.6" y1="27.8" x2="29.4" y2="27.8" stroke-width="1.35"/>
+    <line x1="16" y1="33" x2="20.5" y2="33" stroke-width="1.15"/>
+    <line x1="29.5" y1="33" x2="34" y2="33" stroke-width="1.15"/>
+  </g>
+  <text x="57" y="31.5" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="21.5" font-weight="400" letter-spacing="0.015em">AI-RXIV Archive</text>
+</svg>
