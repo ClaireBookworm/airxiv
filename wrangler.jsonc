@@ -13,6 +13,7 @@
   },
   "vars": {
     "SITE_NAME": "AI-RXIV",
+    "PUBLIC_ORIGIN": "https://ai-rxiv.will-21b.workers.dev",
     "PAPER_COUNT_DISPLAY": "open-access",
     "ENVIRONMENT": "production",
     "ALLOW_DEMO_SEED": "false",

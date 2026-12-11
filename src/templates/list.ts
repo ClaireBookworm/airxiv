@@ -211,10 +211,11 @@ export function renderRow(
   }
 
   const rowIdAttr = ctx.mode === 'list' ? ` id="p-${escAttr(paper.id)}"` : '';
+  const withdrawnPrefix = paper.status === 'withdrawn' ? '<span class="xr-wd">Withdrawn &middot; </span>' : '';
   return `      <tr${rowIdAttr}>
         <td class="xr-id">${idCell}</td>
         <td class="xr-main">
-          <a class="xr-title" href="/abs/${escAttr(paper.id)}">${titleHtml}</a>
+          <a class="xr-title" href="/abs/${escAttr(paper.id)}">${withdrawnPrefix}${titleHtml}</a>
           <div class="xr-auth">${authorsHtml}</div>
           ${extraMain}
         </td>

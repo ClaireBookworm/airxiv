@@ -281,8 +281,9 @@ body#home2 .ds-site-header .ds-site-header-divider {
   background: #d9d6cc;
 }
 
+/* Keep the AI-RXIV wordmark visible in navy on warm paper (Astra 6.3 H01) */
 body#home2 .ds-site-header-logo img {
-  visibility: hidden;
+  visibility: visible;
 }
 
 body#home2 #content {
@@ -922,8 +923,15 @@ html:not([data-palette="blue"]) body#home4 .ds-site-header {
 }
 
 html:not([data-palette="blue"]) body#home4 .ds-site-header-logo img {
-  filter: brightness(0) invert(1);
-  opacity: 0.96;
+  filter: none;
+  opacity: 1;
+}
+
+/* Responsive scroll wrapper for wide /home3 tables (Astra 6.3 H13) */
+.h3-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
 }
 
 html:not([data-palette="blue"]) body#home4 .ds-site-header a,

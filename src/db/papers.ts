@@ -8,6 +8,7 @@ import {
 } from '../lib/taxonomy';
 import { extractYymm, pdfKeyForPaper, srcKeyForPaper, validatePdfInR2, verifyR2PdfWithDigests } from '../lib/storage';
 import { parseAuthors, parseCategories } from '../lib/format';
+import { bumpHomeRollup, invalidateHomeCache } from './home';
 
 export interface ParsedPaperId {
   canonicalId: string;
@@ -1983,7 +1984,25 @@ export async function publishSubmission(
         (conflictErr as Error & { status?: number }).status = 409;
         throw conflictErr;
       }
-      await invalidateHomeCategoryCountsCache(env.CACHE_KV);
+      const rollupStmts: D1PreparedStatement[] = [];
+      if (existing.status === 'published') {
+        rollupStmts.push(...bumpHomeRollup(env.DB, existing, -1));
+      }
+      rollupStmts.push(
+        ...bumpHomeRollup(
+          env.DB,
+          {
+            authors_json: lockedSub.authors_json,
+            journal_ref: lockedSub.journal_ref || null,
+            comments: lockedSub.comments || null,
+            announced_date: announcedDate,
+            submitted_at: existing.submitted_at,
+          },
+          1
+        )
+      );
+      await env.DB.batch(rollupStmts).catch(() => {});
+      await invalidateHomeCache(env.CACHE_KV);
       return { paperId: existing.id, version: nextVersion, pdfKey: finalPdfKey, jobId };
     }
 
@@ -2109,7 +2128,20 @@ export async function publishSubmission(
     if (!batchRes[0]?.meta || batchRes[0].meta.changes === 0) {
       throw new Error('Publication claim expired before commit');
     }
-    await invalidateHomeCategoryCountsCache(env.CACHE_KV);
+    await env.DB.batch(
+      bumpHomeRollup(
+        env.DB,
+        {
+          authors_json: lockedSub.authors_json,
+          journal_ref: lockedSub.journal_ref || null,
+          comments: lockedSub.comments || null,
+          announced_date: announcedDate,
+          submitted_at: nowIso,
+        },
+        1
+      )
+    ).catch(() => {});
+    await invalidateHomeCache(env.CACHE_KV);
     return { paperId, version: 1, pdfKey, jobId };
   } catch (err) {
     // Only release OUR own claim generation! Never unlock a newer publisher's claim!
@@ -2220,7 +2252,8 @@ export async function withdrawPaper(
   ]);
 
   if (batchRes[0]?.meta && batchRes[0].meta.changes > 0) {
-    await invalidateHomeCategoryCountsCache(env.CACHE_KV);
+    await env.DB.batch(bumpHomeRollup(env.DB, existing, -1)).catch(() => {});
+    await invalidateHomeCache(env.CACHE_KV);
     return true;
   }
   // Idempotent success if a concurrent withdrawal already completed!
@@ -2294,13 +2327,17 @@ export async function ingestPaperBatch(
       ingest_token: string | null;
       status: string;
       pdf_sha256: string | null;
+      authors_json: string;
+      journal_ref: string | null;
+      comments: string | null;
+      submitted_at: string;
     }
   >();
 
   const idList = uniqueItems.map((i) => i.id);
   const ph = idList.map(() => '?').join(',');
   const existingRows = await env.DB.prepare(
-    `SELECT id, submitter_user_id, latest_version, categories_json, announced_date, updated_at, ingest_token, status, pdf_sha256 FROM papers WHERE id IN (${ph})`
+    `SELECT id, submitter_user_id, latest_version, categories_json, announced_date, updated_at, ingest_token, status, pdf_sha256, authors_json, journal_ref, comments, submitted_at FROM papers WHERE id IN (${ph})`
   )
     .bind(...idList)
     .all<{
@@ -2313,6 +2350,10 @@ export async function ingestPaperBatch(
       ingest_token: string | null;
       status: string;
       pdf_sha256: string | null;
+      authors_json: string;
+      journal_ref: string | null;
+      comments: string | null;
+      submitted_at: string;
     }>();
   for (const r of existingRows.results ?? []) {
     existingMap.set(r.id, r);
@@ -2780,6 +2821,24 @@ export async function ingestPaperBatch(
         conflicts.push(input.id);
       } else {
         ids.push(input.id);
+        const rollupStmts: D1PreparedStatement[] = [];
+        if (existing && existing.status === 'published') {
+          rollupStmts.push(...bumpHomeRollup(env.DB, existing, -1));
+        }
+        rollupStmts.push(
+          ...bumpHomeRollup(
+            env.DB,
+            {
+              authors_json: JSON.stringify(input.authors),
+              journal_ref: input.journalRef ?? null,
+              comments: input.comments ?? null,
+              announced_date: effectiveAnnouncedDate,
+              submitted_at: input.submittedAt ?? versions[0]?.submittedAt ?? new Date().toISOString(),
+            },
+            1
+          )
+        );
+        await env.DB.batch(rollupStmts).catch(() => {});
       }
     } catch (err) {
       if (isNew && /UNIQUE|PRIMARY KEY|constraint failed/i.test(String(err))) {
@@ -2791,7 +2850,7 @@ export async function ingestPaperBatch(
   }
 
   if (ids.length > 0) {
-    await invalidateHomeCategoryCountsCache(env.CACHE_KV);
+    await invalidateHomeCache(env.CACHE_KV);
   }
 
   return { ingested: ids.length, ids, conflicts };

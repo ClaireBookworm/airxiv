@@ -1,23 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 96" width="118" height="40" role="img" aria-label="AI-RXIV">
-  <!-- Minimalist typographic AI-RXIV wordmark: warm archival grey letterforms + complementary cobalt blue X slash -->
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <!-- a -->
-    <path d="M12 40 C12 34, 17 31, 25 31 L36 31 C42 31, 45 34, 45 40 L45 72 L16 72 C10 72, 7 69, 7 63 L7 57 C7 51, 11 48, 18 47 L45 44" stroke="#857E75" stroke-width="7.2"/>
-    <!-- i -->
-    <line x1="66" y1="32" x2="66" y2="72" stroke="#857E75" stroke-width="7.2"/>
-    <circle cx="66" cy="17" r="4.6" fill="#2A72CC"/>
-    <!-- subtle scholarly hyphen/dot -->
-    <line x1="81" y1="53" x2="91" y2="53" stroke="#6E6860" stroke-width="5.2"/>
-    <!-- r -->
-    <path d="M107 72 L107 32 M107 44 C110 35, 117 31, 128 31 L133 31" stroke="#857E75" stroke-width="7.2"/>
-    <!-- X (complementary deep academic blue primary diagonal + archival grey counter-diagonal) -->
-    <line x1="147" y1="14" x2="201" y2="82" stroke="#2A72CC" stroke-width="8.6"/>
-    <line x1="201" y1="14" x2="147" y2="82" stroke="#857E75" stroke-width="7.8"/>
-    <!-- i -->
-    <line x1="221" y1="32" x2="221" y2="72" stroke="#857E75" stroke-width="7.2"/>
-    <circle cx="221" cy="17" r="4.6" fill="#857E75"/>
-    <!-- v -->
-    <path d="M238 32 L254 72 L270 32" stroke="#857E75" stroke-width="7.2"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 30" width="134" height="30" role="img" aria-label="AI-RXIV" fill="#fffaf0" fill-rule="evenodd">
+  <path d="M0 26V24L2.5 23.5 10 4H13L21 23.5 23 24V26H13V24L16 23.5 14.4 19H6.9L5.3 23.5 8.5 24V26ZM7.8 16.5H13.5L10.6 8.8Z"/>
+  <path d="M25 4H36V6L33 6.5V23.5L36 24V26H25V24L28 23.5V6.5L25 6Z"/>
+  <path d="M39 14H48V17H39Z"/>
+  <path d="M51 4H61C67 4 70 6 70 10C70 13 68.1 15 64.5 15.8L70 23.5 72.5 24V26H65.8L59.8 16.5H59V23.5L62 24V26H51V24L54 23.5V6.5L51 6ZM59 6.4V14.2H60.5C63.5 14.2 65 12.9 65 10.2C65 7.6 63.6 6.4 60.6 6.4Z"/>
+  <path fill="#f2d59b" d="M74 26V24L76.8 23.5 89 6.5 86 6V4H95V6L92.5 6.5 80.3 23.5 83.5 24V26Z"/>
+  <path d="M73 4H84V6L81 6.5 93 23.5 96 24V26H85V24L88 23.5 76 6.5 73 6Z"/>
+  <path d="M98 4H109V6L106 6.5V23.5L109 24V26H98V24L101 23.5V6.5L98 6Z"/>
+  <path d="M110 4H121V6L118 6.5 123.5 20.7 128.6 6.5 125.5 6V4H134V6L131.6 6.5 124 26.3H121L113 6.5 110 6Z"/>
 </svg>

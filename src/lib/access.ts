@@ -16,6 +16,12 @@ export function fileAccess(
   activeVersion?: number
 ): FileAccessResult {
   const ver = activeVersion ?? paper.latest_version;
+  const versioned = activeVersion !== undefined;
+
+  if (versioned && (!vRow || vRow.version !== ver)) {
+    return { pdf: null, src: null };
+  }
+
   const isWithdrawn =
     vRow?.source_type === 'withdrawn' ||
     (paper.status === 'withdrawn' && ver === paper.latest_version);
@@ -23,27 +29,24 @@ export function fileAccess(
   const versionInvalid =
     vRow !== undefined && vRow !== null && vRow.validation_status !== 'valid';
 
-  const versionSuffix =
-    activeVersion !== undefined && activeVersion !== paper.latest_version
-      ? `v${activeVersion}`
-      : '';
+  if (isWithdrawn || versionInvalid) {
+    return { pdf: null, src: null };
+  }
 
-  const pdf =
-    paper.has_pdf === 1 && !isWithdrawn && !versionInvalid
-      ? `/pdf/${paper.id}${versionSuffix}`
-      : null;
+  const suffix = versioned ? `v${ver}` : '';
 
-  const src =
-    paper.has_src === 1 &&
+  const hasPdf = vRow
+    ? typeof vRow.pdf_r2_key === 'string' && vRow.pdf_r2_key.trim().length > 0
+    : paper.has_pdf === 1;
+
+  const hasSource =
     vRow !== undefined &&
     vRow !== null &&
-    vRow.validation_status === 'valid' &&
-    vRow.source_type !== 'withdrawn' &&
     typeof vRow.src_r2_key === 'string' &&
-    vRow.src_r2_key.trim().length > 0 &&
-    !isWithdrawn
-      ? `/src/${paper.id}v${ver}`
-      : null;
+    vRow.src_r2_key.trim().length > 0;
 
-  return { pdf, src };
+  return {
+    pdf: hasPdf ? `/pdf/${paper.id}${suffix}` : null,
+    src: hasSource ? `/src/${paper.id}v${ver}` : null,
+  };
 }

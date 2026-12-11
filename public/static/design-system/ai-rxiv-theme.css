@@ -6,11 +6,48 @@
    - Homepage Demo & Palette Switcher (.demo-sw)
    ========================================================================== */
 
-/* Minimal logo height normalization */
-.ds-site-header-logo img {
-  height: 30px;
-  width: auto;
+/* Brand mark integration (Astra 6.3 engraved ivory + gold-X wordmark) */
+.ds-site-header .ds-site-header-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  flex: none;
+}
+
+.ds-site-header-logo .archive-logo,
+.ds-site-header .ds-site-header-logo img {
   display: block;
+  height: 28px;
+  width: auto;
+  max-height: none;
+  max-width: none;
+  visibility: visible;
+  filter: none;
+  opacity: 1;
+}
+
+body#home2 .ds-site-header-logo img {
+  filter: brightness(0);
+}
+
+@supports (mask-image: url("x.svg")) {
+  @media screen and (forced-colors: none) {
+    body#home2 .archive-logo {
+      background-color: #131e2e;
+      -webkit-mask: url("/static/design-system/logos/ai-rxiv-logo.svg?v=5") center/contain no-repeat;
+      mask: url("/static/design-system/logos/ai-rxiv-logo.svg?v=5") center/contain no-repeat;
+    }
+    body#home2 .archive-logo img {
+      opacity: 0;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .ds-site-header-logo .archive-logo,
+  .ds-site-header .ds-site-header-logo img {
+    height: 24px;
+  }
 }
 
 /* ==========================================================================
@@ -148,9 +185,10 @@ html[data-palette="red"] body:not(#home2) .ds-site-header {
   border-bottom: 1px solid #6e1010;
 }
 
+/* Preserve Astra 6.3 ivory + gold-X wordmark on crimson (no destructive brightness/invert filter) */
 html[data-palette="red"] body:not(#home2) .ds-site-header-logo img {
-  filter: brightness(0) invert(1);
-  opacity: 0.96;
+  filter: none;
+  opacity: 1;
 }
 
 html[data-palette="red"] body:not(#home2) .ds-site-header a,
@@ -300,16 +338,15 @@ body[id^="browse-"] #content {
   margin-left: 1.5em;
 }
 
+/* Static results toolbar so wrapped bars never cover day headings or rows (Astra 6.3 H07) */
 .xb-bar {
-  position: sticky;
-  top: 0;
-  z-index: 3;
+  position: static;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 1.25rem;
+  gap: 4px 1.25rem;
   min-height: var(--x-bar);
-  padding: 0 10px;
+  padding: 4px 10px;
   background: #fff;
   border: 1px solid var(--x-rule);
   border-bottom-color: var(--x-ink3);
@@ -597,7 +634,7 @@ body[id^="browse-"] #content {
 
 .xr-day th {
   position: sticky;
-  top: var(--x-bar);
+  top: 0;
   z-index: 2;
   background: var(--x-wash);
   text-align: left;
@@ -687,11 +724,76 @@ body[id^="browse-"] #content {
 .xa-edit button {
   height: 36px;
   font: 15px var(--x-sans);
-  border: 1px solid #b8c9dd;
+  border: 1px solid #6b7c93;
   border-radius: 2px;
   background: #fff;
   padding: 0 10px;
   min-width: 0;
+}
+
+/* Native accessible BibTeX citation dialog (Astra 6.3 H15) */
+#bib-cite-modal {
+  max-width: 44rem;
+  width: calc(100vw - 32px);
+  border: 1px solid #6b7c93;
+  border-radius: 3px;
+  padding: 18px 20px;
+  background: #fff;
+  color: #000;
+  font-family: var(--x-sans);
+  box-shadow: 0 12px 36px rgba(19, 30, 46, 0.25);
+}
+#bib-cite-modal::backdrop {
+  background: rgba(19, 30, 46, 0.45);
+}
+#bib-cite-modal h2 {
+  margin: 0 0 6px;
+  font: 700 18px/1.3 var(--x-sans);
+}
+#bib-cite-modal #bib-status {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #444;
+  min-height: 1.2em;
+}
+#bib-cite-modal textarea {
+  width: 100%;
+  min-height: 190px;
+  box-sizing: border-box;
+  font: 13px/1.45 var(--x-mono);
+  padding: 10px;
+  border: 1px solid #8a9bb0;
+  background: #f8fafc;
+  color: #000;
+}
+#bib-cite-modal .xb-bib-foot {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+}
+#bib-cite-modal .xb-bib-foot a {
+  margin-right: auto;
+}
+#bib-cite-modal button {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 2px;
+  border: 1px solid #6b7c93;
+  background: #fff;
+  color: #000;
+  font: 600 13px var(--x-sans);
+  cursor: pointer;
+}
+#bib-cite-modal button#bib-copy-btn:not(:disabled) {
+  background: var(--x-btn);
+  border-color: var(--x-btn);
+  color: #fff;
+}
+#bib-cite-modal button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .xs button,

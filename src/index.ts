@@ -132,17 +132,33 @@ app.use('*', async (c, next) => {
     path.startsWith('/api/v1/keys') ||
     path.startsWith('/api/v1/uploads') ||
     path.startsWith('/api/v1/submissions');
-  if (isSensitiveRoute) {
+  const ct = c.res.headers.get('content-type') ?? '';
+  const isHtml = ct.includes('text/html');
+  const personalized =
+    isHtml &&
+    (Boolean(c.req.header('Cookie')) ||
+      Boolean(c.req.header('Authorization')) ||
+      c.res.headers.has('Set-Cookie'));
+
+  if (isSensitiveRoute || personalized) {
     c.header('Cache-Control', 'private, no-store');
     c.header('Pragma', 'no-cache');
-  } else {
-    const ct = c.res.headers.get('content-type') ?? '';
-    if (ct.includes('text/html')) {
-      const existingVary = c.res.headers.get('vary') ?? '';
-      if (!/\bcookie\b/i.test(existingVary)) {
-        c.header('Vary', existingVary ? `${existingVary}, Cookie` : 'Cookie');
-      }
+  } else if (isHtml) {
+    const existingVary = c.res.headers.get('vary') ?? '';
+    if (!/\bcookie\b/i.test(existingVary)) {
+      c.header('Vary', existingVary ? `${existingVary}, Cookie` : 'Cookie');
     }
+  }
+
+  const noIndex =
+    isSensitiveRoute ||
+    /^\/search(?:\/|$)/.test(path) ||
+    /^\/catchup(?:\/|$)/.test(path) ||
+    /^\/home[1-4]$/.test(path) ||
+    path === '/classic' ||
+    path === '/retro';
+  if (noIndex && isHtml) {
+    c.header('X-Robots-Tag', 'noindex, follow');
   }
 });
 
@@ -191,8 +207,32 @@ app.route('/', apiRoutes);
 // Institutional banner endpoint expected by header.js
 app.get('/institutional_banner', (c) => c.json({}));
 
+// Machine-readable upload & API capabilities for autonomous agents
+app.get('/api/v1/capabilities', (c) => {
+  c.header('Cache-Control', 'public, max-age=300');
+  return c.json({
+    maxPdfBytes: Number(c.env.MAX_SUBMISSION_PDF_BYTES || 524_288_000),
+    directUploadBytes: Number(c.env.MAX_DIRECT_UPLOAD_BYTES || 8_388_608),
+    multipartChunkBytes: Number(c.env.MULTIPART_CHUNK_BYTES || 8_388_608),
+    presignedUpload: Boolean(c.env.R2_ENDPOINT && c.env.R2_ACCESS_KEY_ID && c.env.R2_SECRET_ACCESS_KEY),
+    emailVerificationRequired: c.env.REQUIRE_EMAIL_VERIFICATION === 'true',
+  });
+});
+
 // Redirect legacy /favicon.ico cleanly to original SVG favicon
 app.get('/favicon.ico', (c) => c.redirect('/favicon.svg', 301));
+
+function publicOrigin(c: Context<{ Bindings: Env }>): string {
+  try {
+    return new URL(c.env.PUBLIC_ORIGIN || c.req.url).origin;
+  } catch {
+    return new URL(c.req.url).origin;
+  }
+}
+
+function isValidListMode(mode: string): boolean {
+  return /^(?:new|recent|current|\d{4}(?:-(?:0[1-9]|1[0-2]))?)$/.test(mode);
+}
 
 function getContactEmail(env: Env): string {
   const raw = (env as Env & { CONTACT_EMAIL?: string }).CONTACT_EMAIL;
@@ -226,26 +266,51 @@ app.get('/', async (c) => {
     getSession(c),
     getPopulatedCategoryCounts(c.env.DB, c.env.CACHE_KV),
   ]);
+  if (!session) c.header('Cache-Control', 'public, max-age=0, s-maxage=60');
   const countDisplay = c.env.PAPER_COUNT_DISPLAY || 'open-access';
   const hasContact = getContactEmail(c.env).length > 0;
-  const origin = new URL(c.req.url).origin;
+  const origin = publicOrigin(c);
   return c.html(renderHomePage(session, countDisplay, categoryCounts, hasContact, origin));
 });
 
-// Dynamic Sharded Sitemaps (edge-cached, O(1) index & indexed paper shards of 5,000)
+// Dynamic Sharded Sitemaps at root scope (edge-cached via Workers Cache API; 5,000 URLs/shard)
 const SITEMAP_SHARD_SIZE = 5000;
 
+app.use('/sitemap*', async (c, next) => {
+  if (c.req.method !== 'GET') return next();
+  const url = new URL(c.req.url);
+  url.search = '';
+  const cacheKey = new Request(url.toString(), { method: 'GET' });
+  const cache = (caches as unknown as { default?: Cache }).default;
+  if (cache) {
+    const hit = await cache.match(cacheKey).catch(() => undefined);
+    if (hit) return new Response(hit.body, hit);
+  }
+  await next();
+  if (
+    cache &&
+    c.res.status === 200 &&
+    (c.res.headers.get('content-type') ?? '').includes('application/xml')
+  ) {
+    try {
+      c.executionCtx.waitUntil(cache.put(cacheKey, c.res.clone()).catch(() => {}));
+    } catch {
+      // local test environments without executionCtx
+    }
+  }
+});
+
 app.get('/sitemap.xml', async (c) => {
-  const origin = new URL(c.req.url).origin;
+  const origin = publicOrigin(c);
   const row = await c.env.DB.prepare(
     `SELECT COUNT(*) AS total FROM papers WHERE status = 'published'`
   ).first<{ total: number }>();
   const totalPublished = Math.max(0, Number(row?.total ?? 0));
   const shardCount = Math.max(1, Math.ceil(totalPublished / SITEMAP_SHARD_SIZE));
 
-  const locs = [`  <sitemap><loc>${escXml(origin)}/sitemaps/categories.xml</loc></sitemap>`];
+  const locs = [`  <sitemap><loc>${escXml(origin)}/sitemap-categories.xml</loc></sitemap>`];
   for (let p = 1; p <= shardCount; p++) {
-    locs.push(`  <sitemap><loc>${escXml(origin)}/sitemaps/papers-${p}.xml</loc></sitemap>`);
+    locs.push(`  <sitemap><loc>${escXml(origin)}/sitemap-papers-${p}.xml</loc></sitemap>`);
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -260,8 +325,8 @@ ${locs.join('\n')}
   });
 });
 
-app.get('/sitemaps/categories.xml', async (c) => {
-  const origin = new URL(c.req.url).origin;
+app.get('/sitemap-categories.xml', async (c) => {
+  const origin = publicOrigin(c);
   const counts = await getPopulatedCategoryCounts(c.env.DB, c.env.CACHE_KV);
   const byCat = counts.byCategory;
 
@@ -276,7 +341,7 @@ app.get('/sitemaps/categories.xml', async (c) => {
       const popCats = arch.categories.filter((cat) => (byCat.get(cat.id) ?? 0) >= 1);
       const archDirect = byCat.get(arch.id) ?? 0;
       if (popCats.length === 0 && archDirect < 1) continue;
-      urls.push(`  <url><loc>${escXml(origin)}/archive/${escXml(arch.id)}</loc></url>`);
+      urls.push(`  <url><loc>${escXml(origin)}/list/${escXml(arch.id)}/recent</loc></url>`);
       for (const cat of popCats) {
         urls.push(`  <url><loc>${escXml(origin)}/list/${escXml(cat.id)}/recent</loc></url>`);
       }
@@ -295,9 +360,9 @@ ${urls.join('\n')}
   });
 });
 
-app.get('/sitemaps/:file', async (c) => {
+app.get('/:file{sitemap-papers-[0-9]+\\.xml}', async (c) => {
   const file = c.req.param('file');
-  const m = /^papers-(\d+)\.xml$/.exec(file);
+  const m = /^sitemap-papers-(\d+)\.xml$/.exec(file);
   if (!m) {
     return c.text('Sitemap not found', 404);
   }
@@ -307,23 +372,23 @@ app.get('/sitemaps/:file', async (c) => {
   }
   const offset = (page - 1) * SITEMAP_SHARD_SIZE;
   const rowsRes = await c.env.DB.prepare(
-    `SELECT id, announced_date FROM papers
+    `SELECT id, COALESCE(NULLIF(updated_at, ''), announced_date) AS last_modified FROM papers
      WHERE status = 'published'
      ORDER BY announced_date DESC, id DESC
      LIMIT ? OFFSET ?`
   )
     .bind(SITEMAP_SHARD_SIZE, offset)
-    .all<{ id: string; announced_date: string }>();
+    .all<{ id: string; last_modified: string }>();
 
   const rows = rowsRes.results ?? [];
   if (rows.length === 0) {
     return c.text('Sitemap shard out of range', 404);
   }
 
-  const origin = new URL(c.req.url).origin;
+  const origin = publicOrigin(c);
   const urls = rows.map(
     (r) =>
-      `  <url><loc>${escXml(origin)}/abs/${escXml(r.id)}</loc><lastmod>${escXml(r.announced_date)}</lastmod></url>`
+      `  <url><loc>${escXml(origin)}/abs/${escXml(r.id)}</loc><lastmod>${escXml(r.last_modified.slice(0, 10))}</lastmod></url>`
   );
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -335,6 +400,14 @@ ${urls.join('\n')}
       'Cache-Control': 'public, max-age=3600',
     },
   });
+});
+
+// Preserve backwards-compatible 301 redirects from legacy /sitemaps/* paths
+app.get('/sitemaps/categories.xml', (c) => c.redirect('/sitemap-categories.xml', 301));
+app.get('/sitemaps/:file', (c) => {
+  const m = /^papers-(\d+)\.xml$/.exec(c.req.param('file'));
+  if (!m) return c.text('Sitemap not found', 404);
+  return c.redirect(`/sitemap-papers-${m[1]}.xml`, 301);
 });
 
 // Homepage concept demos (/home1, /home2, /home3, /home4)
@@ -361,7 +434,7 @@ const handleClassic2024 = async (c: Context<{ Bindings: Env }>) => {
   ]);
   c.header('Cache-Control', 'no-cache');
   const hasContact = getContactEmail(c.env).length > 0;
-  const origin = new URL(c.req.url).origin;
+  const origin = publicOrigin(c);
   const totalDisplay = categoryCounts.total > 0 ? categoryCounts.total.toLocaleString('en-US') : 'open-access';
   return c.html(renderClassic2024HomePage(session, totalDisplay, categoryCounts, hasContact, origin));
 };
@@ -427,7 +500,7 @@ app.get('/abs/:id{.+}', async (c) => {
   });
 
   if (!session) {
-    c.header('Cache-Control', 'public, max-age=120, stale-while-revalidate=600');
+    c.header('Cache-Control', 'public, max-age=0, s-maxage=30');
   }
   return c.html(html);
 });
@@ -594,10 +667,13 @@ app.get('/format/:id{.+}', async (c) => {
 app.get('/bibtex/:id{.+}', async (c) => {
   const found = await getPaperById(c.env, c.req.param('id'));
   if (!found) return c.text('Paper not found', 404);
-  const origin = new URL(c.req.url).origin;
-  return new Response(generateBibtex(found.paper, origin), {
-    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-  });
+  const origin = publicOrigin(c);
+  return new Response(
+    generateBibtex(found.paper, origin, found.explicitVersion ? found.version : undefined),
+    {
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    }
+  );
 });
 
 // Subject Listings: /list?archive=cs&year=2026&month=12 and /list/:subject/:mode
@@ -645,6 +721,20 @@ app.get('/list/:subject/:mode', async (c) => {
     );
   }
 
+  if (!isValidListMode(mode)) {
+    const session = await getSession(c);
+    return c.html(
+      renderErrorPage({
+        status: 404,
+        heading: 'Not Found',
+        message: `Unknown listing period "${mode}".`,
+        session,
+        hasContact,
+      }),
+      404
+    );
+  }
+
   const skip = parseIntParam(c.req.query('skip'), 0, 0, 10_000);
   const show = c.req.query('show') ? parseIntParam(c.req.query('show'), 50, 1, 200) : undefined;
   const cursor = c.req.query('before') ?? undefined;
@@ -659,9 +749,9 @@ app.get('/list/:subject/:mode', async (c) => {
     getPopulatedCategoryCounts(c.env.DB, c.env.CACHE_KV),
   ]);
   if (!session) {
-    c.header('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    c.header('Cache-Control', 'public, max-age=0, s-maxage=60');
   }
-  const origin = new URL(c.req.url).origin;
+  const origin = publicOrigin(c);
   return c.html(
     renderListPage(result, session, {
       origin,
@@ -723,9 +813,9 @@ app.get('/archive/:archive', async (c) => {
     getPopulatedCategoryCounts(c.env.DB, c.env.CACHE_KV),
   ]);
   if (!session) {
-    c.header('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    c.header('Cache-Control', 'public, max-age=0, s-maxage=60');
   }
-  const origin = new URL(c.req.url).origin;
+  const origin = publicOrigin(c);
   return c.html(
     renderListPage(result, session, {
       canonical: `/list/${archive}/recent`,
@@ -1436,12 +1526,13 @@ export default {
         } else {
           await env.DB.prepare(
             `UPDATE ingest_jobs
-             SET status = 'completed', attempts = attempts + 1, lease_token = NULL, next_attempt_at = NULL,
-                 completed_at = datetime('now'), updated_at = datetime('now')
+             SET status = 'failed', attempts = attempts + 1, lease_token = NULL, next_attempt_at = NULL,
+                 error = ?, completed_at = datetime('now'), updated_at = datetime('now')
              WHERE id = ? AND status = 'queued' AND lease_token = ?`
           )
-            .bind(job.id, leaseToken)
+            .bind(`Unsupported job type: ${job.jobType}`, job.id, leaseToken)
             .run();
+          console.error('[unsupported queue job]', job.id, job.jobType);
           msg.ack();
         }
       } catch (err) {

@@ -45,11 +45,11 @@ import { renderErrorPage } from '../templates/info';
 export const authRoutes = new Hono<{ Bindings: Env }>();
 
 authRoutes.get('/login', async (c) => {
-  const session = await getSession(c);
-  if (session) return c.redirect('/user');
-  const csrfToken = await issueFormCsrf(c);
   const origin = new URL(c.req.url).origin;
   const nextPage = safeNextPage(c.req.query('next') ?? c.req.query('next_page'), origin);
+  const session = await getSession(c);
+  if (session) return c.redirect(nextPage);
+  const csrfToken = await issueFormCsrf(c);
   const notice = c.req.query('logged_out')
     ? 'You have been logged out of AI-RXIV.'
     : c.req.query('password_reset')
@@ -60,7 +60,7 @@ authRoutes.get('/login', async (c) => {
   return c.html(renderLoginPage({ csrfToken, nextPage, notice, session: null }));
 });
 
-authRoutes.get('/user/login', (c) => c.redirect('/login'));
+authRoutes.get('/user/login', (c) => c.redirect(`/login${new URL(c.req.url).search}`));
 
 authRoutes.post('/login', async (c) => {
   const origin = new URL(c.req.url).origin;
@@ -475,8 +475,12 @@ authRoutes.post('/user/resend_verification', async (c) => {
     );
   }
 
-  if (!mailResult.sent && c.env.RESEND_API_KEY) {
-    return c.redirect('/user?verify_throttled=1');
+  if (!mailResult.sent) {
+    console.error('[verification delivery failed]', {
+      providerConfigured: Boolean(c.env.RESEND_API_KEY),
+      error: mailResult.error,
+    });
+    return c.redirect(c.env.RESEND_API_KEY ? '/user?verify_throttled=1' : '/user?verification_failed=1');
   }
 
   return c.redirect('/user?verification_sent=1');
@@ -663,6 +667,8 @@ authRoutes.get('/user', async (c) => {
     ? 'Welcome to AI-RXIV! Your account has been created. Please verify your email address when convenient.'
     : c.req.query('email_verified')
     ? 'Your email address has been verified.'
+    : c.req.query('verification_failed')
+    ? 'We could not send your verification email right now. Please try again later.'
     : c.req.query('verification_sent')
     ? 'A verification email has been sent to your registered address.'
     : c.req.query('verify_required')

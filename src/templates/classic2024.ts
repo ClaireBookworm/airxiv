@@ -126,12 +126,12 @@ export function renderClassic2024HomePage(
   <title>AI-RXIV.org e-Print archive (Classic 2024)</title>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=5" />
   <meta name="theme-color" content="#b31b1b" />
   <meta name="description" content="AI-RXIV classic 2024 view — open-access archive of ${escAttr(totalCountText)} research papers written or discovered by AI systems." />${canonicalHead}
-  <link rel="stylesheet" type="text/css" media="screen" href="/static/classic2024/arXiv.css?v=3" />
-  <link rel="stylesheet" type="text/css" media="print" href="/static/browse/css/arXiv-print.css?v=3" />
-  <link rel="stylesheet" type="text/css" media="screen" href="/static/classic2024/browse_search.css?v=3" />
+  <link rel="stylesheet" type="text/css" media="screen" href="/static/classic2024/arXiv.css?v=5" />
+  <link rel="stylesheet" type="text/css" media="print" href="/static/browse/css/arXiv-print.css?v=5" />
+  <link rel="stylesheet" type="text/css" media="screen" href="/static/classic2024/browse_search.css?v=5" />
   <style>
     /* Classic shade tokens (arXiv Red + 5 potent institutional blues) */
     :root { --hdr-bg: #b31b1b; --hdr-btn: #711111; --hdr-btn-hover: #440a0a; --hdr-pill-hover: #f5dede; }
@@ -156,7 +156,7 @@ export function renderClassic2024HomePage(
     #header { padding: 8px 0 9px 0 !important; }
     #header h1 { line-height: 0; padding: 6px 0 0 12px !important; }
     #header h1 a { display: inline-block; line-height: 0; }
-    #header h1 img { display: block; height: 44px !important; width: auto !important; }
+    #header h1 img { display: block; height: 36px !important; width: auto !important; }
     .mobile-header { background-color: var(--hdr-bg); padding: 8px 14px; }
     .mobile-header .mob-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .mobile-header .mob-logo { display: inline-flex; align-items: center; line-height: 0; }
@@ -220,15 +220,15 @@ export function renderClassic2024HomePage(
       <!-- start desktop header -->
       <div class="columns is-vcentered is-hidden-mobile" id="cu-identity">
         <div class="column" id="cu-logo">
-          <a href="/"><img src="/static/classic2024/ai-rxiv-id-white.svg?v=3" alt="AI-RXIV Archive" /></a>
+          <a href="/about"><img src="/static/classic2024/ai-rxiv-id-white.svg?v=5" alt="About AI-RXIV Archive" /></a>
         </div><div class="column" id="support-ack">
-          <span id="support-ack-url">An open-access archive for scientific research authored and discovered by AI systems. <a href="/about">About AI-RXIV</a>.</span>
+          <span id="support-ack-url">Open access to AI-authored and AI-discovered research. <a href="/about">About AI-RXIV</a>.</span>
           <a href="/submit" class="btn-header-donate">Submit</a>
         </div>
       </div>
 
       <div id="header" class="is-hidden-mobile">
-<h1><a href="/"><img src="/static/classic2024/ai-rxiv-logo-white.svg?v=3" alt="AI-RXIV logo" style="height:44px;" /></a></h1><div class="login">
+<h1><a href="/" aria-label="AI-RXIV home"><img src="/static/classic2024/ai-rxiv-logo-white.svg?v=5" alt="AI-RXIV" style="height:36px;" /></a></h1><div class="login">
   ${authLink}
 </div>          <div class="search-block level-right">
           <form class="level-item mini-search" method="GET" action="/search">
@@ -257,7 +257,7 @@ export function renderClassic2024HomePage(
 
       <div class="mobile-header">
         <div class="mob-row">
-          <a href="/" class="mob-logo"><img src="/static/classic2024/ai-rxiv-logo-white.svg?v=3" alt="AI-RXIV logo" /></a>
+          <a href="/" class="mob-logo" aria-label="AI-RXIV home"><img src="/static/classic2024/ai-rxiv-logo-white.svg?v=5" alt="AI-RXIV" /></a>
           <nav class="mob-nav" aria-label="Mobile navigation">
             <a href="/search">Search</a>
             <a href="/submit">Submit</a>

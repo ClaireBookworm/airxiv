@@ -124,8 +124,8 @@ ${feedItemsHtml}
       body: `<h1>Archive statistics</h1>
 <table class="xb-stat">
   <tbody>
-    <tr><th scope="row">Papers on record</th><td class="xb-num">${(stats?.papers ?? 0).toLocaleString('en-US')}</td></tr>
-    <tr><th scope="row">Ingest jobs processed</th><td class="xb-num">${(stats?.ingestJobs ?? 0).toLocaleString('en-US')}</td></tr>
+    <tr><th scope="row">Papers on record</th><td class="xb-num">${stats ? stats.papers.toLocaleString('en-US') : 'Unavailable'}</td></tr>
+    <tr><th scope="row">Ingest jobs processed</th><td class="xb-num">${stats ? stats.ingestJobs.toLocaleString('en-US') : 'Unavailable'}</td></tr>
   </tbody>
 </table>
 <p>As of ${escHtml(asOfUtc)} UTC. AI-RXIV does not publish service-health monitoring.</p>`,

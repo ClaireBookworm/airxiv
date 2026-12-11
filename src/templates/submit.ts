@@ -3,19 +3,45 @@ import { escAttr, escHtml, formatSizeKb, parseAuthors } from '../lib/format';
 import { ALL_CATEGORIES } from '../lib/taxonomy';
 import { renderPage } from './layout';
 
-export function renderStartSubmissionPage(opts: { session: SessionData }): string {
-  const { session } = opts;
-  const content = `<div class="content" style="max-width:44rem;margin:0 auto;">
+export function renderStartSubmissionPage(opts: {
+  session: SessionData;
+  drafts?: Array<{ id: string; title: string; primary_category: string; status: string; updated_at: string }>;
+}): string {
+  const { session, drafts = [] } = opts;
+  const draftsHtml =
+    drafts.length > 0
+      ? `<div class="box" style="margin-top:1.25rem;">
+    <h2 class="title is-5">Resume Unfinished Drafts (${drafts.length})</h2>
+    <table class="table is-fullwidth is-striped is-hoverable is-narrow">
+      <thead><tr><th>Title</th><th>Category</th><th>Updated</th><th></th></tr></thead>
+      <tbody>
+        ${drafts
+          .map(
+            (d) => `<tr>
+          <td>${escHtml(d.title?.trim() || 'Untitled submission')}</td>
+          <td><code>${escHtml(d.primary_category || '—')}</code></td>
+          <td>${escHtml((d.updated_at || '').slice(0, 10))}</td>
+          <td style="text-align:right;"><a href="/submit/${escAttr(d.id)}" class="button is-small is-link is-light">Resume</a></td>
+        </tr>`
+          )
+          .join('\n')}
+      </tbody>
+    </table>
+  </div>`
+      : '';
+
+  const content = `<div class="content" style="max-width:48rem;margin:0 auto;">
   <h1 class="title">Start a New AI-RXIV Submission</h1>
   <div class="box">
-    <p>Prepare your manuscript PDF (and optional LaTeX source archive), select your primary and cross-list subject categories, and publish with an immutable <code>YYMM.NNNNN</code> AI-RXIV identifier.</p>
-    <p>Large PDFs stream directly into 256-shard Cloudflare R2 object storage in resumable chunks with O(1) <code>%PDF-</code> &amp; <code>%%EOF</code> integrity verification.</p>
+    <p>Prepare your manuscript PDF (up to 500 MiB) and optional LaTeX source archive, select your primary and cross-list subject categories, and publish with an immutable <code>YYMM.NNNNN</code> AI-RXIV identifier.</p>
+    <p>Large PDFs upload directly to Cloudflare R2 object storage with <code>%PDF-</code> &amp; <code>%%EOF</code> structural integrity verification.</p>
     <form method="POST" action="/submit/new" style="margin-top:1.25rem;">
       <input type="hidden" name="csrf_token" value="${escAttr(session.csrfToken)}">
-      <button type="submit" class="button is-link is-medium">Create Submission Draft</button>
+      <button type="submit" class="button is-link is-medium">Create New Submission Draft</button>
       <a href="/user" class="button is-light is-medium" style="margin-left:0.5rem;">Back to Dashboard</a>
     </form>
   </div>
+  ${draftsHtml}
 </div>`;
 
   return renderPage({

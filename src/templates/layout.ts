@@ -51,7 +51,7 @@ export function renderSiteHeader(session: SessionData | null): string {
 <script src="/static/design-system/chrome/header.js" defer></script>
 <header class="ds-site-header">
   <a href="/" class="ds-site-header-logo" aria-label="AI-RXIV home">
-    <img src="/static/design-system/logos/ai-rxiv-logo.svg" alt="AI-RXIV">
+    <span class="archive-logo"><img src="/static/design-system/logos/ai-rxiv-logo.svg?v=5" width="134" height="30" alt=""></span>
   </a>
   <a id="ds-search-toggle" class="ds-site-header-search-link" href="/search" aria-controls="ds-search-overlay" aria-expanded="false">
     <svg class="ds-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -73,11 +73,12 @@ ${authHtml}  </nav>
 </header>
 <div class="ds-search-overlay" id="ds-search-overlay" hidden>
   <div class="ds-search-overlay-panel" role="search">
-    <form method="GET" action="/search">
+    <form method="GET" action="/search" style="display:flex;gap:8px;align-items:center;">
       <label for="ds-search-input" class="is-sr-only">Search AI-RXIV</label>
       <input type="text" name="query" id="ds-search-input" class="ds-input" autocomplete="off"
-        placeholder="Search papers by title, author, abstract, or ID...">
+        placeholder="Search papers by title, author, abstract, or ID..." style="flex:1;min-width:0;">
       <input type="hidden" name="searchtype" value="all">
+      <button type="submit" style="height:38px;padding:0 16px;background:#16529a;color:#fff;border:1px solid #16529a;border-radius:3px;font-weight:600;cursor:pointer;white-space:nowrap;">Search</button>
     </form>
     <p class="ds-hint">
       Press Enter to search &middot; <a href="/search/advanced">Advanced search</a>
@@ -133,14 +134,14 @@ export function renderPage(opts: LayoutOptions): string {
 <head>${THEME_AND_PALETTE_BOOTSTRAP}  <title>${escHtml(opts.title)}</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=5">
   <meta name="theme-color" content="#131e2e">
   <link rel="stylesheet" type="text/css" media="screen" href="/static/browse/css/arXiv.css" />
   <link rel="stylesheet" type="text/css" media="print" href="/static/browse/css/arXiv-print.css" />
   <link rel="stylesheet" type="text/css" media="screen" href="/static/browse/css/browse_search.css" />
   <link rel="stylesheet" href="/static/design-system/design-system-components.css">
   <link rel="stylesheet" href="/static/design-system/fonts.css">${opts.extraHead ?? ''}
-  <link rel="stylesheet" href="/static/design-system/ai-rxiv-theme.css?v=4"></head>
+  <link rel="stylesheet" href="/static/design-system/ai-rxiv-theme.css?v=5"></head>
 
 <body${bodyAttr}><div class="flex-wrap-footer">
     <a href="#content" class="ds-skip-link">Skip to main content</a>
@@ -166,13 +167,13 @@ ${footerHtml}  </div>${switcherHtml}
     ${THEME_AND_PALETTE_BOOTSTRAP}
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=5">
     <meta name="theme-color" content="#131e2e">
     <title>${escHtml(opts.title)}</title>
     <link rel="stylesheet" href="/static/base/css/arxivstyle.css" />
     <link rel="stylesheet" href="/static/design-system/design-system-components.css">
     <link rel="stylesheet" href="/static/design-system/fonts.css">${opts.extraHead ?? ''}
-    <link rel="stylesheet" href="/static/design-system/ai-rxiv-theme.css?v=4">
+    <link rel="stylesheet" href="/static/design-system/ai-rxiv-theme.css?v=5">
   </head>
   <body>
   <a href="#main-container" class="ds-skip-link">Skip to main content</a>

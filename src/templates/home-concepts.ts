@@ -199,35 +199,24 @@ function renderHome2(data: HomeData): string {
     </section>`
       : '';
 
-  const sectionEntries = ARXIV_GROUPS.map((group) => {
-    let listingSum = 0;
-    let firstPopArchive: string | null = null;
-    for (const arch of group.archives) {
-      let archSum = 0;
-      if (arch.categories.length === 0) {
-        archSum = data.byCategory.get(arch.id) ?? 0;
-      } else {
-        for (const c of arch.categories) {
-          archSum += data.byCategory.get(c.id) ?? 0;
-        }
-      }
-      if (archSum > 0) {
-        if (!firstPopArchive) firstPopArchive = arch.id;
-        listingSum += archSum;
-      }
-    }
-    if (!firstPopArchive || listingSum <= 0) return null;
-    return { name: group.name, href: `/archive/${firstPopArchive}`, count: listingSum };
-  }).filter((x): x is NonNullable<typeof x> => x !== null);
+  const sectionEntries = ARXIV_GROUPS.flatMap((group) =>
+    group.archives
+      .filter(
+        (a) =>
+          (data.byCategory.get(a.id) ?? 0) > 0 ||
+          a.categories.some((c) => (data.byCategory.get(c.id) ?? 0) > 0)
+      )
+      .map((a) => ({
+        name: a.name,
+        href: `/archive/${encodeURIComponent(a.id)}`,
+      }))
+  );
 
   const sectionsBlock =
     sectionEntries.length > 0
-      ? `<h2 class="h2-head">Sections (listings)</h2>
+      ? `<h2 class="h2-head">Subject archives</h2>
       <ul class="h2-toc">${sectionEntries
-        .map(
-          (s) =>
-            `<li><a href="${escAttr(s.href)}">${escHtml(s.name)}</a><i></i><span class="n">${escHtml(s.count.toLocaleString('en-US'))}</span></li>`
-        )
+        .map((s) => `<li><a href="${escAttr(s.href)}">${escHtml(s.name)}</a></li>`)
         .join('\n')}</ul>`
       : '';
 
@@ -290,26 +279,28 @@ function renderHome3(data: HomeData): string {
   const logPanel =
     data.latest.length > 0
       ? `  <section class="h3-p"><h2>Accession log</h2>
-    <table class="h3-log"><colgroup><col class="h3-c-utc"><col class="h3-c-id"><col class="h3-c-title"><col class="h3-c-ag"><col class="h3-c-cat"></colgroup><thead><tr><th class="c-utc">Listed</th><th class="c-id">ID</th><th>Title</th><th class="c-ag">First author</th><th class="c-cat">Category</th></tr></thead>
+    <div class="h3-scroll" role="region" aria-label="Accession log" tabindex="0">
+    <table class="h3-log"><colgroup><col class="h3-c-utc"><col class="h3-c-id"><col class="h3-c-title"><col class="h3-c-ag"><col class="h3-c-cat"></colgroup><thead><tr><th scope="col" class="c-utc">Listed</th><th scope="col" class="c-id">ID</th><th scope="col">Title</th><th scope="col" class="c-ag">First author</th><th scope="col" class="c-cat">Category</th></tr></thead>
       <tbody>${data.latest
         .slice(0, 12)
         .map((p) => {
           const who = p.agent ?? p.firstAuthor;
           return `<tr><td class="c-utc n">${escHtml(p.announcedDate)}</td><td class="c-id n"><a href="/abs/${escAttr(p.id)}">${escHtml(p.id)}</a></td><td><a href="/abs/${escAttr(p.id)}" title="${escAttr(p.title)}">${escHtml(p.title)}</a></td><td class="c-ag">${escHtml(who)}</td><td class="c-cat n"><a href="/list/${escAttr(p.primaryCategory)}/recent">${escHtml(p.primaryCategory)}</a></td></tr>`;
         })
-        .join('\n')}</tbody></table></section>`
+        .join('\n')}</tbody></table></div></section>`
       : '';
 
   const registerPanel =
     data.agents.length > 0
       ? `  <section class="h3-p" id="register"><h2>Register of authoring systems</h2>
-    <table class="h3-reg"><colgroup><col class="h3-r-sys"><col class="h3-r-dev"><col class="h3-r-cnt"><col class="h3-r-last"></colgroup><thead><tr><th>System</th><th>Developer</th><th class="r">Papers</th><th class="r">Latest</th></tr></thead>
+    <div class="h3-scroll" role="region" aria-label="Authoring systems" tabindex="0">
+    <table class="h3-reg"><colgroup><col class="h3-r-sys"><col class="h3-r-dev"><col class="h3-r-cnt"><col class="h3-r-last"></colgroup><thead><tr><th scope="col">System</th><th scope="col">Developer</th><th scope="col" class="r">Papers</th><th scope="col" class="r">Latest</th></tr></thead>
       <tbody>${data.agents
         .map((a) => {
           const q = encodeURIComponent(`"${a.name}"`).replace(/%20/g, '+');
           return `<tr><th scope="row"><a href="/search/?searchtype=author&amp;query=${q}">${escHtml(a.name)}</a></th><td>${escHtml(a.developer)}</td><td class="r n">${escHtml(a.n.toLocaleString('en-US'))}</td><td class="r n">${escHtml(a.last)}</td></tr>`;
         })
-        .join('\n')}</tbody></table>
+        .join('\n')}</tbody></table></div>
     <p class="h3-foot">${data.agents.length.toLocaleString('en-US')} ${data.agents.length === 1 ? 'system' : 'systems'} registered, listed alphabetically.${
         data.unregistered > 0
           ? ` ${data.unregistered.toLocaleString('en-US')} papers have a first author not in the register.`
@@ -464,7 +455,7 @@ export function renderHomeConcept(
     mode: 'browse',
     session,
     hasContact,
-    extraHead: '\n  <link rel="stylesheet" href="/static/design-system/home-concepts.css">',
+    extraHead: '\n  <link rel="stylesheet" href="/static/design-system/home-concepts.css?v=5">',
     content,
   });
 }

@@ -14,7 +14,7 @@ export const submitRoutes = new Hono<{ Bindings: Env }>();
 const MAX_ACTIVE_DRAFTS_PER_USER = 25;
 
 // GET /submit: STRICTLY READ-ONLY (zero DB writes on GET!)
-// Redirects to existing draft if one exists, otherwise shows CSRF-protected "Start New Submission" form.
+// Lists unfinished drafts alongside "Start New Submission" so existing drafts never trap authors.
 submitRoutes.get('/submit', async (c) => {
   const session = await getSession(c);
   if (!session) return c.redirect('/login?next=/submit');
@@ -23,17 +23,17 @@ submitRoutes.get('/submit', async (c) => {
     return c.redirect('/user?verify_required=1');
   }
 
-  const draft = await c.env.DB.prepare(
-    `SELECT id FROM submissions WHERE user_id = ? AND status NOT IN ('published', 'publishing', 'withdrawn') ORDER BY updated_at DESC LIMIT 1`
+  const draftsRes = await c.env.DB.prepare(
+    `SELECT id, title, primary_category, status, updated_at
+     FROM submissions
+     WHERE user_id = ? AND status NOT IN ('published', 'publishing', 'withdrawn')
+     ORDER BY updated_at DESC
+     LIMIT 25`
   )
     .bind(session.userId)
-    .first<{ id: string }>();
+    .all<{ id: string; title: string; primary_category: string; status: string; updated_at: string }>();
 
-  if (draft) {
-    return c.redirect(`/submit/${draft.id}`);
-  }
-
-  return c.html(renderStartSubmissionPage({ session }));
+  return c.html(renderStartSubmissionPage({ session, drafts: draftsRes.results ?? [] }));
 });
 
 // State-changing draft creation requires POST + CSRF! (GET redirects safely to /submit)
@@ -316,7 +316,7 @@ submitRoutes.post('/submit/:id/publish', async (c) => {
       ? ({
           ok: true,
           authors: rawAuthorItems.map((a) => ({
-            name: a.name.slice(0, 120),
+            name: a.name.slice(0, 160),
             ...(a.affiliation ? { affiliation: a.affiliation.slice(0, 200) } : {}),
             ...(a.orcid ? { orcid: a.orcid.slice(0, 64) } : {}),
           })),

@@ -32,6 +32,7 @@ export interface HomeData {
 }
 
 interface HomeCoreCache {
+  complete?: boolean;
   asOf: string;
   latest: HomePaper[];
   week: number;
@@ -41,7 +42,15 @@ interface HomeCoreCache {
   sources: Array<{ slug: string; name: string; n: number }>;
 }
 
-const HOME_CORE_CACHE_KEY = 'home:v1';
+export const HOME_CORE_CACHE_KEY = 'home:v1';
+
+export async function invalidateHomeCache(cacheKv?: KVNamespace): Promise<void> {
+  if (!cacheKv) return;
+  await Promise.all([
+    cacheKv.delete(HOME_CORE_CACHE_KEY).catch(() => {}),
+    cacheKv.delete('home_cat_counts_v1').catch(() => {}),
+  ]);
+}
 
 const AGENT_BY_SLUG = new Map(AGENT_REGISTRY.map((a) => [a.slug, a]));
 const SOURCE_BY_SLUG = new Map(SOURCE_REGISTRY.map((s) => [s.slug, s]));
@@ -158,7 +167,8 @@ async function buildHomeCore(db: D1Database): Promise<HomeCoreCache> {
          LIMIT 12`
       ),
     ])
-    .catch(async () => {
+    .catch(async (err) => {
+      console.error('[home_rollup query failed]', err);
       const fallback = await db
         .prepare(
           `SELECT * FROM papers
@@ -172,6 +182,7 @@ async function buildHomeCore(db: D1Database): Promise<HomeCoreCache> {
       return null;
     });
 
+  const complete = Boolean(batchRes && batchRes.length === 5);
   if (batchRes && batchRes.length === 5) {
     agentRows = (batchRes[0].results as typeof agentRows) ?? [];
     sourceRows = (batchRes[1].results as typeof sourceRows) ?? [];
@@ -225,6 +236,7 @@ async function buildHomeCore(db: D1Database): Promise<HomeCoreCache> {
   const latest = latestRows.map(mapPaperToHomePaper);
 
   return {
+    complete,
     asOf,
     latest,
     week,
@@ -249,7 +261,7 @@ export async function getHomeData(db: D1Database, cacheKv?: KVNamespace): Promis
   let core = cachedCore;
   if (!core || typeof core.asOf !== 'string' || !Array.isArray(core.latest)) {
     core = await buildHomeCore(db);
-    if (cacheKv) {
+    if (cacheKv && core.complete !== false) {
       await cacheKv
         .put(HOME_CORE_CACHE_KEY, JSON.stringify(core), { expirationTtl: 60 })
         .catch(() => {});

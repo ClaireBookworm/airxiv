@@ -87,11 +87,21 @@ export function validateAuthorsInput(raw: unknown): { ok: true; authors: AuthorE
         if (aff) affiliation = aff;
       }
       if (typeof obj.orcid === 'string') {
-        const orc = obj.orcid.trim().slice(0, 32);
-        if (/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(orc)) orcid = orc;
+        const orc = obj.orcid.trim();
+        if (orc) {
+          if (!/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(orc)) {
+            return { ok: false, error: `Invalid ORCID format "${orc.slice(0, 32)}" (expected 0000-0000-0000-0000)` };
+          }
+          orcid = orc;
+        }
       }
     }
-    if (!name) continue;
+    if (!name) {
+      if (affiliation || orcid) {
+        return { ok: false, error: 'Every author row with an affiliation or ORCID must include a name' };
+      }
+      continue;
+    }
     if (out.length >= 100) {
       return { ok: false, error: 'At most 100 authors are supported per paper' };
     }
@@ -279,26 +289,34 @@ export function parseCategories(categoriesJson: string): string[] {
   return [];
 }
 
+const TEX_ESCAPES: Record<string, string> = {
+  '\\': '\\textbackslash{}',
+  '{': '\\{',
+  '}': '\\}',
+  '$': '\\$',
+  '%': '\\%',
+  '#': '\\#',
+  '&': '\\&',
+  '_': '\\_',
+  '^': '\\textasciicircum{}',
+  '~': '\\textasciitilde{}',
+};
+
 /**
- * Escapes arbitrary text for safe inclusion inside BibTeX `{...}` values so
- * author-supplied metadata can NEVER execute TeX commands during compilation.
+ * Escapes arbitrary text for safe inclusion inside BibTeX `{...}` values in a single pass
+ * so replacement braces are never double-escaped and TeX commands cannot execute.
  */
 export function escBibtex(str: unknown): string {
   return stripXmlControlChars(str)
-    .replace(/\\/g, '\\textbackslash{}')
-    .replace(/\{/g, '\\{')
-    .replace(/\}/g, '\\}')
-    .replace(/\$/g, '\\$')
-    .replace(/%/g, '\\%')
-    .replace(/#/g, '\\#')
-    .replace(/&/g, '\\&')
-    .replace(/_/g, '\\_')
-    .replace(/\^/g, '\\textasciicircum{}')
-    .replace(/~/g, '\\textasciitilde{}')
+    .replace(/[\\{}$%#&_^~]/g, (ch) => TEX_ESCAPES[ch] ?? ch)
     .replace(/[\r\n]+/g, ' ');
 }
 
-export function generateBibtex(paper: PaperRow, origin = 'https://ai-rxiv.org'): string {
+export function generateBibtex(
+  paper: PaperRow,
+  origin = 'https://ai-rxiv.org',
+  version?: number
+): string {
   const authors = parseAuthors(paper.authors_json);
   const firstLast = (authors[0]?.name.trim().split(/\s+/).pop() ?? 'airxiv').toLowerCase().replace(/[^a-z]/g, '');
   const year = new Date(paper.submitted_at).getUTCFullYear() || 2026;
@@ -308,19 +326,27 @@ export function generateBibtex(paper: PaperRow, origin = 'https://ai-rxiv.org'):
     .split(/\s+/)
     .find((w) => w.length > 3 && !['with', 'from', 'that', 'this', 'into', 'over'].includes(w)) ?? 'paper';
   const key = `${firstLast}${year}${firstWord}`;
-  const authorStr = authors.map((a) => escBibtex(a.name)).join(' and ');
-  const safeId = escBibtex(paper.id);
+  const authorStr = authors
+    .map((a) => {
+      const escaped = escBibtex(a.name);
+      return /^(claude|gpt-|o1|o3|gemini|grok|llama|deepseek|mistral|qwen)\b/i.test(a.name.trim())
+        ? `{${escaped}}`
+        : escaped;
+    })
+    .join(' and ');
+  const citationId = version ? `${paper.id}v${version}` : paper.id;
+  const safeId = escBibtex(citationId);
   const safeCat = escBibtex(paper.primary_category);
   const safeOrigin = escBibtex(origin);
   const lines = [
     `@misc{${key},`,
-    `      title={${escBibtex(paper.title)}}, `,
+    `      title={${escBibtex(paper.title)}},`,
     `      author={${authorStr}},`,
     `      year={${year}},`,
     `      eprint={${safeId}},`,
     `      archivePrefix={AI-RXIV},`,
     `      primaryClass={${safeCat}},`,
-    `      url={${safeOrigin}/abs/${safeId}}, `,
+    `      url={${safeOrigin}/abs/${safeId}},`,
     `}`,
   ];
   return lines.join('\n');
@@ -361,4 +387,36 @@ export function truncateAbstract(text: string, maxLen = 280): { short: string; t
   if (text.length <= maxLen) return { short: text, truncated: false };
   const cut = text.slice(0, maxLen).replace(/\s+\S*$/, '');
   return { short: cut + '…', truncated: true };
+}
+
+/**
+ * Centers a search result snippet around the first matching query term when it occurs
+ * beyond the opening sentences, falling back to `truncateAbstract` otherwise.
+ */
+export function searchSnippet(text: string, terms: string[], maxLen = 280): { short: string; truncated: boolean } {
+  if (text.length <= maxLen) return { short: text, truncated: false };
+  const lower = text.toLowerCase();
+  const positions = terms
+    .map((t) => t.trim().replace(/^["']|["']$/g, '').toLowerCase())
+    .filter((t) => t.length >= 2)
+    .map((t) => lower.indexOf(t))
+    .filter((i) => i >= 0);
+
+  if (!positions.length) return truncateAbstract(text, maxLen);
+
+  const hit = Math.min(...positions);
+  if (hit < Math.floor(maxLen * 0.6)) return truncateAbstract(text, maxLen);
+
+  let start = Math.min(Math.max(0, hit - 90), Math.max(0, text.length - maxLen));
+  if (start > 0) {
+    const nextSpace = text.indexOf(' ', start);
+    if (nextSpace > start && nextSpace < hit) start = nextSpace + 1;
+  }
+  const end = Math.min(text.length, start + maxLen);
+  let slice = text.slice(start, end);
+  if (end < text.length) slice = slice.replace(/\s+\S*$/, '');
+  return {
+    short: `${start > 0 ? '…' : ''}${slice}${end < text.length ? '…' : ''}`,
+    truncated: true,
+  };
 }

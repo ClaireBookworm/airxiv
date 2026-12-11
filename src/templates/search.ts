@@ -414,8 +414,11 @@ ${footPagerHtml ? `\n  ${footPagerHtml}` : ''}\n`;
     ).join('');
 
     if (idx === 0) {
-      return `      <div class="xa-row xa-row-first">
-        <input type="hidden" name="terms-0-operator" value="AND">
+      return `      <div class="xa-row">
+        <select name="terms-0-operator" aria-label="First term operator">
+          <option value="AND"${t.operator !== 'NOT' ? ' selected' : ''}>Match</option>
+          <option value="NOT"${t.operator === 'NOT' ? ' selected' : ''}>NOT</option>
+        </select>
         <input type="text" name="terms-0-term" value="${escAttr(t.term)}" aria-label="Term 1" placeholder="Search term...">
         <select name="terms-0-field" aria-label="Field 1">${fieldOpts}</select>
       </div>`;
@@ -459,9 +462,8 @@ ${footPagerHtml ? `\n  ${footPagerHtml}` : ''}\n`;
 
   const content = `<div class="xb">
   <h1 class="xb-h1">Advanced search</h1>
-${resultsBlock}
-  <details class="xa-edit"${hasExecuted ? '' : ' open'}>
-    <summary>Edit search</summary>
+  <details class="xa-edit"${result?.papers.length ? '' : ' open'}>
+    <summary>${hasExecuted ? 'Edit search' : 'Search criteria'}</summary>
     <form method="get" action="/search/advanced">
       <input type="hidden" name="advanced" value="1">
       <fieldset>
@@ -520,6 +522,7 @@ ${classCheckboxesHtml}
       </ul>
     </details>
   </details>
+${resultsBlock}
 </div>`;
 
   return renderPage({

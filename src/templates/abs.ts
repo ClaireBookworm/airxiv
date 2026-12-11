@@ -109,7 +109,7 @@ export function renderAbsPage(props: AbsPageProps): string {
       : paper.announced_date.slice(0, 7);
 
   const normalizedDoi = normalizeDoi(paper.doi);
-  const matchedJournalSource = resolveSource(paper.journal_ref);
+  const matchedJournalSource = resolveSource(paper.journal_ref, paper.comments);
 
   const cleanAbstract = paper.abstract.replace(/\s+/g, ' ').trim();
   const metaDesc =
@@ -141,9 +141,7 @@ export function renderAbsPage(props: AbsPageProps): string {
       contentUrl: `${origin}${access.pdf}`,
     };
   }
-  const safeJsonLd = JSON.stringify(jsonLd)
-    .replace(/<\//g, '<\\/')
-    .replace(/<!--/g, '<\\!--');
+  const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 
   const extraHead = `
   <link rel="canonical" href="${escAttr(canonicalAbsUrl)}" />
@@ -358,77 +356,64 @@ ${switchContexts
 
     <div class="extra-ref-cite">
       <a id="bib-cite-trigger" class="bib-cite-button abs-button" href="/bibtex/${escAttr(paper.id)}" data-paper-id="${escAttr(paper.id)}">BibTeX</a>
-      <span id="bib-cite-loading" hidden>Loading...</span>
     </div>
 
-<div id="bib-cite-modal" class="bib-modal" hidden>
-    <div class="bib-modal-content">
-        <div class="bib-modal-title">
-            <h2>BibTeX formatted citation</h2>
-            <button type="button" class="bib-modal-close" aria-label="Close">&times;</button>
-        </div>
-        <div>
-            <textarea id="bib-cite-target" class="bib-citation-content" aria-label="BibTeX citation" readonly>loading...</textarea>
-        </div>
-        <div class="xb-bib-foot">
-            <span>Direct link: <a id="bib-cite-source-api" href="/bibtex/${escAttr(paper.id)}">/bibtex/${escHtml(paper.id)}</a></span>
-            <button type="button" id="bib-copy-btn" class="abs-button abs-button-small">Copy</button>
-        </div>
-    </div>
-</div>  </div>
+<dialog id="bib-cite-modal" aria-labelledby="bib-heading">
+  <h2 id="bib-heading">BibTeX formatted citation</h2>
+  <p id="bib-status" role="status"></p>
+  <textarea id="bib-cite-target" aria-label="BibTeX citation" readonly></textarea>
+  <div class="xb-bib-foot">
+    <a id="bib-cite-source-api" href="/bibtex/${escAttr(paper.id)}">Open BibTeX directly</a>
+    <button type="button" id="bib-copy-btn" disabled>Copy</button>
+    <form method="dialog"><button autofocus>Close</button></form>
+  </div>
+</dialog>  </div>
   <!--end extra-services-->
 </div>
 <script>
-(function() {
-  var trigger = document.getElementById('bib-cite-trigger');
-  var modal = document.getElementById('bib-cite-modal');
-  var target = document.getElementById('bib-cite-target');
-  var loading = document.getElementById('bib-cite-loading');
-  var closeBtn = modal && modal.querySelector('.bib-modal-close');
-  var copyBtn = document.getElementById('bib-copy-btn');
-  if (trigger && modal) {
-    trigger.addEventListener('click', function(e) {
-      e.preventDefault();
-      var id = trigger.getAttribute('data-paper-id') || '';
-      if (loading) loading.hidden = false;
-      fetch('/bibtex/' + encodeURIComponent(id))
-        .then(function(r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.text();
-        })
-        .then(function(txt) {
-          if (loading) loading.hidden = true;
-          target.value = txt;
-          modal.hidden = false;
-          modal.style.display = 'block';
-        })
-        .catch(function() {
-          if (loading) loading.hidden = true;
-          target.value = 'Could not load BibTeX. Open /bibtex/' + id + ' directly.';
-          modal.hidden = false;
-          modal.style.display = 'block';
-        });
-    });
-    if (closeBtn) closeBtn.addEventListener('click', function() { modal.hidden = true; modal.style.display = 'none'; });
-    modal.addEventListener('click', function(e) { if (e.target === modal) { modal.hidden = true; modal.style.display = 'none'; } });
-    if (copyBtn) copyBtn.addEventListener('click', function() {
-      if (!navigator.clipboard || !navigator.clipboard.writeText) {
-        copyBtn.textContent = 'Copy unavailable';
-        setTimeout(function() { copyBtn.textContent = 'Copy'; }, 2000);
-        return;
-      }
-      navigator.clipboard.writeText(target.value).then(
-        function() {
-          copyBtn.textContent = 'Copied!';
-          setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1500);
-        },
-        function() {
-          copyBtn.textContent = 'Copy failed';
-          setTimeout(function() { copyBtn.textContent = 'Copy'; }, 2000);
-        }
-      );
-    });
-  }
+(() => {
+  const link = document.getElementById('bib-cite-trigger');
+  const dialog = document.getElementById('bib-cite-modal');
+  if (!link || !dialog || typeof dialog.showModal !== 'function' || !window.fetch) return;
+  const text = document.getElementById('bib-cite-target');
+  const status = document.getElementById('bib-status');
+  const copy = document.getElementById('bib-copy-btn');
+  let generation = 0;
+  dialog.addEventListener('close', () => { generation++; link.focus(); });
+  link.addEventListener('click', async (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    if (dialog.open) return;
+    const id = ++generation;
+    text.value = '';
+    copy.disabled = true;
+    status.textContent = 'Loading citation…';
+    dialog.showModal();
+    try {
+      const res = await fetch(link.href);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const body = await res.text();
+      if (!body.trim() || body.trimStart().startsWith('<')) throw new Error('Invalid BibTeX');
+      if (id !== generation || !dialog.open) return;
+      text.value = body;
+      copy.disabled = false;
+      status.textContent = 'Citation ready.';
+    } catch {
+      if (id === generation) status.textContent = 'Citation unavailable. Try the direct link.';
+    }
+  });
+  copy.addEventListener('click', async () => {
+    const id = generation;
+    try {
+      await navigator.clipboard.writeText(text.value);
+      if (id === generation) status.textContent = 'Citation copied.';
+    } catch {
+      if (id !== generation) return;
+      text.focus();
+      text.select();
+      status.textContent = 'Citation selected. Press Ctrl/Cmd+C to copy.';
+    }
+  });
 })();
 </script>`;
 
