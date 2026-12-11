@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // airxiv — papers live in data/, the site is built into site/. no dependencies.
 //   node airxiv.js add <file.json|file.jsonl>   add or update papers
+//   node airxiv.js arxiv <ids.txt> [Lab]       import papers from the arXiv API by id
 //   node airxiv.js build                        render site/
 //   node airxiv.js serve [port]                 build, then serve site/ locally
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -42,6 +43,10 @@ function add(file) {
   let items;
   try { items = [].concat(JSON.parse(raw)); }
   catch { items = raw.split('\n').filter(l => l.trim()).map(l => JSON.parse(l)); } // jsonl
+  addPapers(items, path.dirname(file));
+}
+
+function addPapers(items, dir) {
   fs.mkdirSync(PAPERS, { recursive: true }); fs.mkdirSync(PDFS, { recursive: true });
   const taken = new Set(fs.readdirSync(PAPERS).map(f => f.replace(/\.json$/, '')));
 
@@ -50,18 +55,56 @@ function add(file) {
       if (!p[k]) throw new Error(`paper missing "${k}": ${JSON.stringify(p).slice(0, 100)}`);
     if (typeof p.authors === 'string') p.authors = p.authors.split(/\s*,\s*|\s+and\s+/);
     p.categories = [].concat(p.categories || cfg.defaultCategory);
-    for (const c of p.categories) if (!CATS[c]) console.warn(`  warn: category ${c} not in config.json`);
     p.submitted = (p.submitted ? new Date(p.submitted) : new Date()).toISOString();
     p.id = String(p.id || nextId(p.submitted, taken)).replace(/\//g, '_');
     taken.add(p.id);
     if (p.pdf && !/^https?:\/\//.test(p.pdf)) { // local file: copy it in
-      fs.copyFileSync(path.resolve(path.dirname(file), p.pdf), path.join(PDFS, p.id + '.pdf'));
+      fs.copyFileSync(path.resolve(dir, p.pdf), path.join(PDFS, p.id + '.pdf'));
       delete p.pdf;
     }
     const out = path.join(PAPERS, p.id + '.json');
+    if (fs.existsSync(out)) { // keep labs from earlier imports
+      const old = JSON.parse(fs.readFileSync(out, 'utf8'));
+      if (old.labs || p.labs) p.labs = [...new Set([...(old.labs || []), ...(p.labs || [])])];
+    }
     console.log(`${fs.existsSync(out) ? 'updated' : 'added  '} ${p.id}  ${p.title.slice(0, 70)}`);
     fs.writeFileSync(out, JSON.stringify(p, null, 2) + '\n');
   }
+}
+
+// arXiv API -> papers. ids.txt: one arXiv id per line, '#' starts a comment.
+async function arxiv(file, lab) {
+  const ids = fs.readFileSync(file, 'utf8').split('\n').map(l => l.replace(/#.*/, '').trim()).filter(Boolean);
+  const unxml = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
+  const tag = (x, t) => { const m = x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)); return m ? unxml(m[1]).trim() : ''; };
+  const items = [];
+  for (let i = 0; i < ids.length; i += 50) {
+    if (i) await new Promise(r => setTimeout(r, 3000)); // arXiv asks for 3s between calls
+    const res = await fetch(`https://export.arxiv.org/api/query?id_list=${ids.slice(i, i + 50).join(',')}&max_results=50`);
+    if (!res.ok) throw new Error(`arXiv API: HTTP ${res.status}`);
+    for (const [, e] of (await res.text()).matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
+      const id = tag(e, 'id').replace(/^.*\/abs\//, '').replace(/v\d+$/, '');
+      if (!tag(e, 'title') || !id) continue;
+      const cats = [...e.matchAll(/<category[^>]*term="([^"]+)"/g)].map(m => m[1]);
+      const prim = (e.match(/<arxiv:primary_category[^>]*term="([^"]+)"/) || [])[1] || cats[0];
+      items.push({
+        id,
+        title: tag(e, 'title').replace(/\s+/g, ' '),
+        authors: [...e.matchAll(/<name>([\s\S]*?)<\/name>/g)].map(m => unxml(m[1]).trim()),
+        abstract: tag(e, 'summary').replace(/\n(?!\n)/g, ' ').replace(/ +/g, ' '),
+        categories: [...new Set([prim, ...cats])].filter(c => /^[a-z-]+(\.[A-Za-z-]+)?$/.test(c)),
+        submitted: tag(e, 'published'),
+        comments: tag(e, 'arxiv:comment').replace(/\s+/g, ' ') || undefined,
+        doi: tag(e, 'arxiv:doi') || undefined,
+        pdf: `https://arxiv.org/pdf/${id}`,
+        links: { 'arXiv': `https://arxiv.org/abs/${id}` },
+        labs: lab ? [lab] : undefined,
+      });
+    }
+  }
+  const got = new Set(items.map(p => p.id));
+  for (const id of ids) if (!got.has(id)) console.warn(`  not found on arXiv: ${id}`);
+  addPapers(items, '.');
 }
 
 // ---------------------------------------------------------------- formatting
@@ -70,6 +113,8 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const catName = c => `${esc(CATS[c] || c)} (${esc(c)})`;
 const subjects = p => p.categories.map((c, i) => i ? catName(c) : `<span class="primary-subject">${catName(c)}</span>`).join('; ');
 const authorLinks = p => p.authors.map(a => `<a href="${B}search/?f=author&amp;q=${encodeURIComponent(a)}">${esc(a)}</a>`).join(', ');
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const labLinks = p => (p.labs || []).map(l => `<a href="${listUrl(slug(l))}">${esc(l)}</a>`).join(', ');
 const absUrl = p => `${B}abs/${p.id}/`;
 const listUrl = (c, n = 1) => `${B}list/${c}/recent/${n > 1 ? n + '/' : ''}`;
 const day = iso => new Date(iso).toUTCString().slice(0, 16);               // Thu, 11 Dec 2026
@@ -117,9 +162,17 @@ function homePage(papers) {
 <ul>${g.categories.map(([c, name]) => `
   <li><a href="${listUrl(c)}">${esc(name)}</a> (<strong>${esc(c)}</strong> <a href="${listUrl(c)}">recent</a>, <a href="${B}search/?f=cat&amp;q=${c}">search</a>)<span class="count">${n[c] || 0} paper${n[c] === 1 ? "" : "s"}</span></li>`).join('')}
 </ul>`).join('');
+  const labs = {};
+  for (const p of papers) for (const l of p.labs || []) labs[l] = (labs[l] || 0) + 1;
+  const labList = Object.keys(labs).length ? `
+<h2>Labs</h2>
+<ul>${Object.entries(labs).sort((a, b) => b[1] - a[1]).map(([l, k]) => `
+  <li><a href="${listUrl(slug(l))}">${esc(l)}</a> (<a href="${listUrl(slug(l))}">recent</a>)<span class="count">${k} paper${k === 1 ? '' : 's'}</span></li>`).join('')}
+</ul>` : '';
   return shell(cfg.name, `
 <p class="tagline">${esc(cfg.tagline)}</p>
 <p class="stats">${papers.length.toLocaleString('en-US')} papers · <a href="${listUrl('all')}">all recent submissions</a></p>
+${labList}
 ${groups}`);
 }
 
@@ -132,6 +185,7 @@ function entry(p, n) {
   <div class="list-authors"><span class="descriptor">Authors:</span> ${authorLinks(p)}</div>
   ${p.comments ? `<div class="list-comments mathjax"><span class="descriptor">Comments:</span> ${esc(p.comments)}</div>` : ''}
   <div class="list-subjects"><span class="descriptor">Subjects:</span> ${subjects(p)}</div>
+  ${p.labs ? `<div class="list-subjects"><span class="descriptor">Lab:</span> ${labLinks(p)}</div>` : ''}
 </div></dd>`;
 }
 
@@ -191,6 +245,7 @@ function absPage(p, prev, next) {
     <div class="metatable"><table>
       ${p.comments ? `<tr><td class="tablecell label">Comments:</td><td class="tablecell comments mathjax">${esc(p.comments)}</td></tr>` : ''}
       <tr><td class="tablecell label">Subjects:</td><td class="tablecell subjects">${subjects(p)}</td></tr>
+      ${p.labs ? `<tr><td class="tablecell label">Lab:</td><td class="tablecell">${labLinks(p)}</td></tr>` : ''}
       ${p.doi ? `<tr><td class="tablecell label">DOI:</td><td class="tablecell"><a href="https://doi.org/${esc(p.doi)}">${esc(p.doi)}</a></td></tr>` : ''}
       <tr><td class="tablecell label">Cite as:</td><td class="tablecell arxivid"><a href="${absUrl(p)}">arXiv:${esc(p.id)}</a> [${esc(prim)}]</td></tr>
     </table></div>
@@ -262,6 +317,10 @@ function build() {
   for (const c of Object.keys(CATS)) byCat[c] ||= [];
   for (const [c, ps] of Object.entries(byCat))
     for (const [url, html] of listPages(c, c === 'all' ? 'All submissions' : CATS[c] || c, ps)) write(url, html);
+  const byLab = {};
+  for (const p of papers) for (const l of p.labs || []) (byLab[l] ||= []).push(p);
+  for (const [l, ps] of Object.entries(byLab))
+    for (const [url, html] of listPages(slug(l), l, ps)) write(url, html);
 
   for (const p of papers) {
     const sib = byCat[p.categories[0]], i = sib.indexOf(p); // sib is newest-first
@@ -269,7 +328,7 @@ function build() {
   }
 
   fs.writeFileSync(path.join(OUT, 'search-index.json'), JSON.stringify(papers.map(p => ({
-    i: p.id, t: p.title, a: p.authors, s: p.abstract, c: p.categories, d: p.submitted, p: p.pdfHref, m: p.comments,
+    i: p.id, t: p.title, a: p.authors, s: p.abstract, c: p.categories, l: p.labs || [], d: p.submitted, p: p.pdfHref, m: p.comments,
   }))));
   console.log(`built ${papers.length} papers into site/ in ${Date.now() - t}ms (base ${B})`);
 }
@@ -294,6 +353,7 @@ function serve(port = 8000) {
 
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'add' && arg) add(arg);
+else if (cmd === 'arxiv' && arg) arxiv(arg, process.argv[4]).catch(e => { console.error(e.message); process.exit(1); });
 else if (cmd === 'build') build();
 else if (cmd === 'serve') serve(+arg || 8000);
-else console.log('usage: node airxiv.js add <papers.json|.jsonl> | build | serve [port]');
+else console.log('usage: node airxiv.js add <papers.json|.jsonl> | arxiv <ids.txt> [Lab] | build | serve [port]');

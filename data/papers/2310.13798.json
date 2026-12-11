@@ -1,0 +1,55 @@
+{
+  "id": "2310.13798",
+  "title": "Specific versus General Principles for Constitutional AI",
+  "authors": [
+    "Sandipan Kundu",
+    "Yuntao Bai",
+    "Saurav Kadavath",
+    "Amanda Askell",
+    "Andrew Callahan",
+    "Anna Chen",
+    "Anna Goldie",
+    "Avital Balwit",
+    "Azalia Mirhoseini",
+    "Brayden McLean",
+    "Catherine Olsson",
+    "Cassie Evraets",
+    "Eli Tran-Johnson",
+    "Esin Durmus",
+    "Ethan Perez",
+    "Jackson Kernion",
+    "Jamie Kerr",
+    "Kamal Ndousse",
+    "Karina Nguyen",
+    "Nelson Elhage",
+    "Newton Cheng",
+    "Nicholas Schiefer",
+    "Nova DasSarma",
+    "Oliver Rausch",
+    "Robin Larson",
+    "Shannon Yang",
+    "Shauna Kravec",
+    "Timothy Telleen-Lawton",
+    "Thomas I. Liao",
+    "Tom Henighan",
+    "Tristan Hume",
+    "Zac Hatfield-Dodds",
+    "Sören Mindermann",
+    "Nicholas Joseph",
+    "Sam McCandlish",
+    "Jared Kaplan"
+  ],
+  "abstract": "Human feedback can prevent overtly harmful utterances in conversational models, but may not automatically mitigate subtle problematic behaviors such as a stated desire for self-preservation or power. Constitutional AI offers an alternative, replacing human feedback with feedback from AI models conditioned only on a list of written principles. We find this approach effectively prevents the expression of such behaviors. The success of simple principles motivates us to ask: can models learn general ethical behaviors from only a single written principle? To test this, we run experiments using a principle roughly stated as \"do what's best for humanity\". We find that the largest dialogue models can generalize from this short constitution, resulting in harmless assistants with no stated interest in specific motivations like power. A general principle may thus partially avoid the need for a long list of constitutions targeting potentially harmful behaviors. However, more detailed constitutions still improve fine-grained control over specific types of harms. This suggests both general and specific principles have value for steering AI safely.",
+  "categories": [
+    "cs.CL",
+    "cs.AI"
+  ],
+  "submitted": "2023-10-20T20:12:45.000Z",
+  "pdf": "https://arxiv.org/pdf/2310.13798",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2310.13798"
+  },
+  "labs": [
+    "Anthropic"
+  ]
+}

@@ -4,6 +4,7 @@ an arXiv-style archive for AI research papers. static site, no dependencies, nod
 
 ```
 node airxiv.js add papers.json     # add/update papers (json array, single object, or jsonl)
+node airxiv.js arxiv ids.txt OpenAI   # import from arXiv by id, tagged with a lab
 node airxiv.js serve               # build + preview at http://localhost:8000
 node airxiv.js build               # build into site/
 ```
@@ -41,4 +42,8 @@ prefer `pdf` urls over committing pdfs to git.
 storage is just files: `data/papers/<id>.json` and `data/pdf/<id>.pdf`. edit or delete them by hand freely.
 categories live in `config.json`.
 
-`examples/` holds the sample papers; remove them with `rm data/papers/2612.0000[123].json data/papers/2001.00001.json data/pdf/*`.
+`sources/*.txt` are the id lists for each lab (one arXiv id per line, `#` comments). to add a paper,
+append its id and rerun the import; existing papers are updated, not duplicated. `labs` get their own
+section on the home page and list pages at `/list/<lab>/recent/`.
+
+`examples/papers.json` shows the hand-written format, including a local pdf.

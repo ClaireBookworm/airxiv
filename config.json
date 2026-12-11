@@ -16,13 +16,27 @@
         ["cs.IR", "Information Retrieval"],
         ["cs.HC", "Human-Computer Interaction"],
         ["cs.CR", "Cryptography and Security"],
-        ["cs.CY", "Computers and Society"]
+        ["cs.CY", "Computers and Society"],
+        ["cs.SE", "Software Engineering"],
+        ["cs.SD", "Sound"]
       ]
     },
     {
       "name": "Statistics",
       "categories": [
         ["stat.ML", "Machine Learning"]
+      ]
+    },
+    {
+      "name": "Electrical Engineering and Systems Science",
+      "categories": [
+        ["eess.AS", "Audio and Speech Processing"]
+      ]
+    },
+    {
+      "name": "Economics",
+      "categories": [
+        ["econ.GN", "General Economics"]
       ]
     }
   ]

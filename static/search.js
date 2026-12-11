@@ -14,7 +14,7 @@
     const terms = q.toLowerCase().split(/\s+/);
     const text = p => ({
       title: p.t, author: p.a.join(' '), abstract: p.s, id: p.i, cat: p.c.join(' '),
-    })[f] ?? [p.i, p.t, p.a.join(' '), p.s, p.c.join(' ')].join(' ');
+    })[f] ?? [p.i, p.t, p.a.join(' '), p.s, p.c.join(' '), (p.l || []).join(' ')].join(' ');
     const hits = f === 'cat' ? idx.filter(p => p.c.includes(q))
       : idx.filter(p => { const h = text(p).toLowerCase(); return terms.every(t => h.includes(t)); });
     const page = hits.slice(start, start + SIZE);

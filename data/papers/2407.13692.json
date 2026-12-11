@@ -1,0 +1,24 @@
+{
+  "id": "2407.13692",
+  "title": "Prover-Verifier Games improve legibility of LLM outputs",
+  "authors": [
+    "Jan Hendrik Kirchner",
+    "Yining Chen",
+    "Harri Edwards",
+    "Jan Leike",
+    "Nat McAleese",
+    "Yuri Burda"
+  ],
+  "abstract": "One way to increase confidence in the outputs of Large Language Models (LLMs) is to support them with reasoning that is clear and easy to check -- a property we call legibility. We study legibility in the context of solving grade-school math problems and show that optimizing chain-of-thought solutions only for answer correctness can make them less legible. To mitigate the loss in legibility, we propose a training algorithm inspired by Prover-Verifier Game from Anil et al. (2021). Our algorithm iteratively trains small verifiers to predict solution correctness, \"helpful\" provers to produce correct solutions that the verifier accepts, and \"sneaky\" provers to produce incorrect solutions that fool the verifier. We find that the helpful prover's accuracy and the verifier's robustness to adversarial attacks increase over the course of training. Furthermore, we show that legibility training transfers to time-constrained humans tasked with verifying solution correctness. Over course of LLM training human accuracy increases when checking the helpful prover's solutions, and decreases when checking the sneaky prover's solutions. Hence, training for checkability by small verifiers is a plausible technique for increasing output legibility. Our results suggest legibility training against small verifiers as a practical avenue for increasing legibility of large LLMs to humans, and thus could help with alignment of superhuman models.",
+  "categories": [
+    "cs.CL"
+  ],
+  "submitted": "2024-07-18T16:58:18.000Z",
+  "pdf": "https://arxiv.org/pdf/2407.13692",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2407.13692"
+  },
+  "labs": [
+    "OpenAI"
+  ]
+}

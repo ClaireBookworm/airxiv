@@ -1,0 +1,50 @@
+# OpenAI papers on arXiv. one id per line; text after # is ignored.
+# import: node airxiv.js arxiv sources/openai.txt OpenAI
+1606.01540  # OpenAI Gym
+1606.03498  # Improved Techniques for Training GANs
+1703.03864  # Evolution Strategies as a Scalable Alternative to RL
+1706.03741  # Deep RL from Human Preferences
+1707.01495  # Hindsight Experience Replay
+1707.06347  # Proximal Policy Optimization
+1807.03039  # Glow
+1812.06162  # An Empirical Model of Large-Batch Training
+1904.10509  # Sparse Transformers
+1909.08593  # Fine-Tuning LMs from Human Preferences
+1910.07113  # Rubik's Cube with a Robot Hand
+1912.02292  # Deep Double Descent
+1912.06680  # Dota 2 with Large Scale Deep RL
+2001.08361  # Scaling Laws for Neural Language Models
+2005.14165  # GPT-3
+2009.01325  # Learning to Summarize from Human Feedback
+2009.03393  # GPT-f: Generative LM for Automated Theorem Proving
+2010.14701  # Scaling Laws for Autoregressive Generative Modeling
+2102.01293  # Scaling Laws for Transfer
+2102.09672  # Improved DDPM
+2102.12092  # DALL-E
+2103.00020  # CLIP
+2105.05233  # Diffusion Models Beat GANs
+2107.03374  # Codex
+2110.14168  # GSM8K: Training Verifiers to Solve Math Word Problems
+2112.09332  # WebGPT
+2201.02177  # Grokking
+2201.10005  # Text and Code Embeddings
+2202.01344  # Formal Mathematics Statement Curriculum Learning
+2203.02155  # InstructGPT
+2204.06125  # DALL-E 2
+2206.05802  # Self-critiquing models
+2206.11795  # Video PreTraining
+2207.14255  # Fill in the Middle
+2210.10760  # Scaling Laws for Reward Model Overoptimization
+2212.04356  # Whisper
+2303.01469  # Consistency Models
+2303.08774  # GPT-4 Technical Report
+2303.10130  # GPTs are GPTs
+2305.20050  # Let's Verify Step by Step
+2312.09390  # Weak-to-Strong Generalization
+2406.04093  # Scaling and Evaluating Sparse Autoencoders
+2407.13692  # Prover-Verifier Games Improve Legibility
+2410.07095  # MLE-bench
+2410.21276  # GPT-4o System Card
+2411.04368  # SimpleQA
+2412.16720  # o1 System Card
+2502.06807  # Competitive Programming with Large Reasoning Models
