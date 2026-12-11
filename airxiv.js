@@ -190,11 +190,16 @@ const stamp = iso => new Date(iso).toUTCString().replace('GMT', 'UTC');   // Thu
 const kb = n => `${Math.max(1, Math.round(n / 1024)).toLocaleString('en-US')} KB`;
 const paras = s => esc(s).split(/\n\s*\n/).join('<br><br>');
 
-function shell(title, body, crumbs = '') {
+function shell(title, body, crumbs = '', desc = cfg.tagline) {
   return `<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
+<meta name="description" content="${esc(desc.slice(0, 300))}">
+<meta property="og:site_name" content="${esc(cfg.name)}"><meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc.slice(0, 300))}"><meta name="twitter:card" content="summary">
+<link rel="icon" href="${B}static/favicon.svg" type="image/svg+xml"><link rel="icon" href="${B}favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="${B}static/apple-touch-icon.png">
 <link rel="stylesheet" href="${B}static/style.css">
 <script>MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
@@ -363,7 +368,7 @@ function absPage(paper, prev, next, k) {
   </div>
 </div>
 </div>`;
-  return shell(`[${label(p, k)}] ${p.title}`, body, `<a href="${listUrl(prim)}">${esc(prim)}</a> &gt; ${label(p, k)}`);
+  return shell(`[${label(p, k)}] ${p.title}`, body, `<a href="${listUrl(prim)}">${esc(prim)}</a> &gt; ${label(p, k)}`, p.abstract.replace(/\s+/g, ' '));
 }
 
 function searchPage() {
@@ -382,6 +387,7 @@ function build() {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   fs.cpSync(path.join(ROOT, 'static'), path.join(OUT, 'static'), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'static/favicon.ico'), path.join(OUT, 'favicon.ico')); // browsers ask for /favicon.ico
   if (fs.existsSync(PDFS)) fs.cpSync(PDFS, path.join(OUT, 'pdf'), { recursive: true });
   const write = (url, html) => {
     const dir = path.join(OUT, url.slice(B.length));
