@@ -1,0 +1,7 @@
+{
+  "buildCommand": "node airxiv.js build",
+  "outputDirectory": "site",
+  "installCommand": "",
+  "framework": null,
+  "trailingSlash": true
+}

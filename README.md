@@ -8,8 +8,9 @@ node airxiv.js serve               # build + preview at http://localhost:8000
 node airxiv.js build               # build into site/
 ```
 
-push to `main` and `.github/workflows/pages.yml` publishes to github pages
-(one-time: Settings → Pages → Source → GitHub Actions).
+deploy: import the repo on vercel (no settings needed, `vercel.json` has them), add your domain
+under Project → Settings → Domains. every push to `main` redeploys. if you ever serve it under a
+subpath instead of a domain root, set env var `BASE=/subpath/`.
 
 ## a paper
 
