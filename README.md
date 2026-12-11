@@ -22,8 +22,7 @@ subpath instead of a domain root, set env var `BASE=/subpath/`.
   "abstract": "required. $latex$ works. blank lines = paragraphs",
   "categories": ["cs.LG", "cs.AI"],
   "submitted": "2026-12-10",
-  "id": "2612.00001",
-  "pdf": "local/path.pdf or https://...",
+    "pdf": "local/path.pdf or https://...",
   "comments": "12 pages, 5 figures",
   "doi": "10.xxxx/yyyy",
   "license": "CC BY 4.0",
@@ -33,8 +32,25 @@ subpath instead of a domain root, set env var `BASE=/subpath/`.
 ```
 
 only title/authors/abstract are required. first category is the primary one; default is in `config.json`.
-no `id` → one is assigned arXiv-style from the submission month (`YYMM.NNNNN`). give an `id` to keep an
-existing arXiv number. re-adding a paper with the same id overwrites it.
+
+## ids and versions
+
+papers submitted here get an airXiv id, assigned from the submission month: `airXiv:2612.00001`.
+it lives at `/abs/airxiv/2612.00001` (permalink `https://ai-rxiv.com/abs/airxiv/2612.00001`), which never
+collides with arXiv ids. leave `id` out of a new paper; it is assigned and can't be chosen.
+
+every change is a new version. versions are append-only: v1 keeps its page (`/abs/airxiv/2612.00001v1`)
+and its pdf forever. to revise, add a json with the id and only the fields that changed:
+
+```json
+{ "id": "airxiv/2612.00001", "abstract": "new abstract", "pdf": "v2.pdf", "comments": "v2: fixed lemma 3" }
+```
+
+to withdraw: `{ "id": "airxiv/2612.00001", "withdrawn": "error in section 3" }`. that adds a version
+with a notice and no pdf; earlier versions stay readable. re-adding identical content does nothing.
+
+papers mirrored from arXiv (`node airxiv.js arxiv ...`) keep their arXiv id and are cited as `arXiv:ID`;
+arXiv owns their versions.
 
 local pdf paths are relative to the json file and get copied into `data/pdf/`. for thousands of papers,
 prefer `pdf` urls over committing pdfs to git.

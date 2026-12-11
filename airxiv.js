@@ -18,11 +18,32 @@ for (const g of cfg.groups) for (const [code, name] of g.categories) { CATS[code
 
 // ---------------------------------------------------------------- data
 
+// two kinds of paper:
+//   native  — submitted here. id "airxiv/YYMM.NNNNN", cited as airXiv:YYMM.NNNNN. has versions[], each
+//             an immutable snapshot (v1, v2, ...) with its own pdf. revisions append; nothing is overwritten.
+//   arXiv   — mirrored from arXiv. id is the arXiv id, cited as arXiv:ID. arXiv owns its versions.
+const NS = 'airxiv/';
+const SNAP = ['title', 'authors', 'abstract', 'comments', 'categories', 'license', 'withdrawn']; // per-version fields
+const isNative = p => p.id.startsWith(NS);
+const label = (p, v) => (isNative(p) ? `airXiv:${p.id.slice(NS.length)}` : `arXiv:${p.id}`) + (v ? `v${v}` : '');
+const fileOf = id => path.join(PAPERS, id.replace('/', '_') + '.json');
+const isUrl = s => /^https?:\/\//.test(s);
+
 function load() {
   if (!fs.existsSync(PAPERS)) return [];
   return fs.readdirSync(PAPERS).filter(f => f.endsWith('.json'))
     .map(f => {
       const p = JSON.parse(fs.readFileSync(path.join(PAPERS, f), 'utf8'));
+      if (p.versions) {
+        for (const v of p.versions) {
+          v.pdfHref = v.pdf ? (isUrl(v.pdf) ? v.pdf : `${B}pdf/${v.pdf}`) : null;
+          if (v.pdf && !isUrl(v.pdf) && fs.existsSync(path.join(PDFS, v.pdf))) v.pdfSize = fs.statSync(path.join(PDFS, v.pdf)).size;
+        }
+        const last = p.versions.at(-1);
+        p.pdfSize = last.pdfSize;
+        p.pdfHref = last.pdf && !isUrl(last.pdf) ? `${B}pdf/${p.id}.pdf` : last.pdfHref; // unversioned = latest
+        return p;
+      }
       const local = path.join(PDFS, p.id + '.pdf');
       if (fs.existsSync(local)) p.pdfSize = fs.statSync(local).size, p.pdfHref = `${B}pdf/${p.id}.pdf`;
       else p.pdfHref = p.pdf || null;
@@ -31,11 +52,51 @@ function load() {
     .sort((a, b) => b.submitted.localeCompare(a.submitted) || b.id.localeCompare(a.id));
 }
 
-function nextId(date, taken) {
-  const yymm = date.slice(2, 4) + date.slice(5, 7);
+function nextNative(date) {
+  const yymm = date.slice(2, 4) + date.slice(5, 7), pre = `airxiv_${yymm}.`;
   let n = 0;
-  for (const id of taken) if (id.startsWith(yymm + '.')) n = Math.max(n, +id.slice(5) || 0);
+  for (const f of fs.readdirSync(PAPERS)) if (f.startsWith(pre)) n = Math.max(n, parseInt(f.slice(pre.length), 10));
   return `${yymm}.${String(n + 1).padStart(5, '0')}`;
+}
+
+// new paper (no id) -> v1 under a fresh airXiv id. existing airXiv id -> new version, if anything changed.
+// fields left out of a revision carry over from the previous version. {"id", "withdrawn": "reason"} withdraws.
+function addNative(p, dir) {
+  const now = new Date().toISOString();
+  let paper;
+  if (p.id) {
+    if (!fs.existsSync(fileOf(p.id))) throw new Error(`no paper ${p.id}. new papers must leave "id" out; it is assigned.`);
+    paper = JSON.parse(fs.readFileSync(fileOf(p.id), 'utf8'));
+  } else {
+    for (const k of ['title', 'authors', 'abstract'])
+      if (!p[k]) throw new Error(`paper missing "${k}": ${JSON.stringify(p).slice(0, 100)}`);
+    const date = p.submitted ? new Date(p.submitted).toISOString() : now;
+    paper = { id: NS + nextNative(date), submitted: date, versions: [] };
+  }
+  const prev = paper.versions.at(-1) || {}, n = paper.versions.length + 1;
+  const v = { date: n === 1 ? paper.submitted : (p.date ? new Date(p.date).toISOString() : now) };
+  for (const k of SNAP) if (k !== 'withdrawn' && (p[k] ?? prev[k]) !== undefined) v[k] = p[k] ?? prev[k];
+  if (p.withdrawn) v.withdrawn = p.withdrawn;
+
+  let pdfBuf = null;
+  if (p.withdrawn) delete v.pdf;
+  else if (p.pdf && isUrl(p.pdf)) v.pdf = p.pdf;
+  else if (p.pdf) {
+    pdfBuf = fs.readFileSync(path.resolve(dir, p.pdf));
+    const same = prev.pdf && !isUrl(prev.pdf) && fs.existsSync(path.join(PDFS, prev.pdf)) && pdfBuf.equals(fs.readFileSync(path.join(PDFS, prev.pdf)));
+    if (same) { v.pdf = prev.pdf; pdfBuf = null; } else v.pdf = `${paper.id}v${n}.pdf`;
+  } else if (prev.pdf) v.pdf = prev.pdf;
+
+  const strip = x => JSON.stringify(Object.fromEntries(Object.entries(x).filter(([k]) => k !== 'date')));
+  if (n > 1 && strip(prev) === strip(v)) return console.log(`unchanged ${label(paper)}`);
+
+  if (pdfBuf) { fs.mkdirSync(path.join(PDFS, NS), { recursive: true }); fs.writeFileSync(path.join(PDFS, v.pdf), pdfBuf); }
+  paper.versions.push(v);
+  for (const k of SNAP) delete paper[k];
+  Object.assign(paper, Object.fromEntries(Object.entries(v).filter(([k]) => SNAP.includes(k))));
+  for (const k of ['links', 'labs', 'doi', 'submitter']) if (p[k]) paper[k] = p[k];
+  fs.writeFileSync(fileOf(paper.id), JSON.stringify(paper, null, 2) + '\n');
+  console.log(`${n === 1 ? 'added  ' : p.withdrawn ? 'withdrew' : 'revised'} ${label(paper, n)}  ${paper.title.slice(0, 60)}`);
 }
 
 function add(file) {
@@ -48,17 +109,22 @@ function add(file) {
 
 function addPapers(items, dir) {
   fs.mkdirSync(PAPERS, { recursive: true }); fs.mkdirSync(PDFS, { recursive: true });
-  const taken = new Set(fs.readdirSync(PAPERS).map(f => f.replace(/\.json$/, '')));
 
   for (const p of items) {
+    if (typeof p.authors === 'string') p.authors = p.authors.split(/\s*,\s*|\s+and\s+/);
+    if (p.categories) p.categories = [].concat(p.categories);
+    if (!p.id || String(p.id).startsWith(NS)) {
+      if (!p.id) p.categories ||= [cfg.defaultCategory];
+      addNative(p, dir);
+      continue;
+    }
+    // mirrored arXiv paper: the arXiv id is kept, and re-importing refreshes it in place
     for (const k of ['title', 'authors', 'abstract'])
       if (!p[k]) throw new Error(`paper missing "${k}": ${JSON.stringify(p).slice(0, 100)}`);
-    if (typeof p.authors === 'string') p.authors = p.authors.split(/\s*,\s*|\s+and\s+/);
-    p.categories = [].concat(p.categories || cfg.defaultCategory);
+    p.categories ||= [cfg.defaultCategory];
     p.submitted = (p.submitted ? new Date(p.submitted) : new Date()).toISOString();
-    p.id = String(p.id || nextId(p.submitted, taken)).replace(/\//g, '_');
-    taken.add(p.id);
-    if (p.pdf && !/^https?:\/\//.test(p.pdf)) { // local file: copy it in
+    p.id = String(p.id).replace(/\//g, '_');
+    if (p.pdf && !isUrl(p.pdf)) { // local file: copy it in
       fs.copyFileSync(path.resolve(dir, p.pdf), path.join(PDFS, p.id + '.pdf'));
       delete p.pdf;
     }
@@ -116,6 +182,8 @@ const authorLinks = p => p.authors.map(a => `<a href="${B}search/?f=author&amp;q
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const labLinks = p => (p.labs || []).map(l => `<a href="${listUrl(slug(l))}">${esc(l)}</a>`).join(', ');
 const absUrl = p => `${B}abs/${p.id}/`;
+const verUrl = (p, k) => `${B}abs/${p.id}v${k}/`;
+const permalink = p => isNative(p) ? `${cfg.url}/abs/${p.id}` : `https://arxiv.org/abs/${p.id}`;
 const listUrl = (c, n = 1) => `${B}list/${c}/recent/${n > 1 ? n + '/' : ''}`;
 const day = iso => new Date(iso).toUTCString().slice(0, 16);               // Thu, 11 Dec 2026
 const stamp = iso => new Date(iso).toUTCString().replace('GMT', 'UTC');   // Thu, 11 Dec 2026 18:23:01 UTC
@@ -178,7 +246,7 @@ ${groups}`);
 
 function entry(p, n) {
   return `
-<dt><a name="item${n}">[${n}]</a> <a href="${absUrl(p)}" title="Abstract">arXiv:${esc(p.id)}</a>
+<dt><a name="item${n}">[${n}]</a> <a href="${absUrl(p)}" title="Abstract">${label(p)}</a>
   [${p.pdfHref ? `<a href="${esc(p.pdfHref)}" title="Download PDF">pdf</a>, ` : ''}<a href="${absUrl(p)}" title="Other formats">other</a>]</dt>
 <dd><div class="meta">
   <div class="list-title mathjax"><span class="descriptor">Title:</span> ${esc(p.title)}</div>
@@ -224,13 +292,23 @@ function bibtex(p) {
       title={${p.title}},
       author={${p.authors.join(' and ')}},
       year={${new Date(p.submitted).getUTCFullYear()}},
-      eprint={${p.id}},
-      archivePrefix={${cfg.name}},
+      eprint={${isNative(p) ? p.id.slice(NS.length) : p.id}},
+      archivePrefix={${isNative(p) ? cfg.name : 'arXiv'}},
       primaryClass={${p.categories[0]}},
+      url={${permalink(p)}},
 }`;
 }
 
-function absPage(p, prev, next) {
+function absPage(paper, prev, next, k) {
+  const vs = paper.versions || [{ date: paper.submitted, pdfHref: paper.pdfHref, pdfSize: paper.pdfSize }];
+  const n = vs.length, cur = k || n, v = vs[cur - 1];
+  const p = paper.versions ? { ...paper, ...v, pdfHref: k ? v.pdfHref : paper.pdfHref } : paper;
+  const d = iso => `${new Date(iso).getUTCDate()} ${day(iso).slice(8)}`;
+  const dateline = n === 1 ? `Submitted on ${d(vs[0].date)}`
+    : cur === n ? `Submitted on ${d(vs[0].date)} (v1), last revised ${d(v.date)} (this version, v${cur})`
+    : cur === 1 ? `Submitted on ${d(vs[0].date)} (this version), latest version ${d(vs[n - 1].date)} (v${n})`
+    : `Submitted on ${d(vs[0].date)} (v1), revised ${d(v.date)} (this version, v${cur}), latest version ${d(vs[n - 1].date)} (v${n})`;
+  const history = vs.map((x, i) => `<strong>${paper.versions && i + 1 !== cur ? `<a href="${verUrl(paper, i + 1)}">[v${i + 1}]</a>` : `[v${i + 1}]`}</strong> ${stamp(x.date)}${x.pdfSize ? ` (${kb(x.pdfSize)})` : ''}${x.withdrawn ? ' <em>(withdrawn)</em>' : ''}`).join('<br>\n    ');
   const prim = p.categories[0];
   const links = Object.entries(p.links || {}).map(([k, v]) => `<li><a class="abs-button" href="${esc(v)}">${esc(k)}</a></li>`).join('');
   const body = `
@@ -238,7 +316,9 @@ function absPage(p, prev, next) {
 <div class="leftcolumn">
   <div class="subheader"><h1>${esc(GROUP[prim] || prim)} &gt; ${esc(CATS[prim] || prim)}</h1></div>
   <div id="abs">
-    <div class="dateline">[Submitted on ${new Date(p.submitted).getUTCDate()} ${day(p.submitted).slice(8)}]</div>
+    ${p.withdrawn ? `<div class="notice">This paper has been withdrawn: ${esc(p.withdrawn)}</div>` : ''}
+    ${cur < n ? `<div class="notice">This is an older version (v${cur}). <a href="${absUrl(paper)}">View the latest version (v${n})</a>.</div>` : ''}
+    <div class="dateline">[${dateline}]</div>
     <h1 class="title mathjax"><span class="descriptor">Title:</span>${esc(p.title)}</h1>
     <div class="authors"><span class="descriptor">Authors:</span>${authorLinks(p)}</div>
     <blockquote class="abstract mathjax"><span class="descriptor">Abstract:</span>${paras(p.abstract)}</blockquote>
@@ -247,13 +327,14 @@ function absPage(p, prev, next) {
       <tr><td class="tablecell label">Subjects:</td><td class="tablecell subjects">${subjects(p)}</td></tr>
       ${p.labs ? `<tr><td class="tablecell label">Collection:</td><td class="tablecell">${labLinks(p)}</td></tr>` : ''}
       ${p.doi ? `<tr><td class="tablecell label">DOI:</td><td class="tablecell"><a href="https://doi.org/${esc(p.doi)}">${esc(p.doi)}</a></td></tr>` : ''}
-      <tr><td class="tablecell label">Cite as:</td><td class="tablecell arxivid"><a href="${absUrl(p)}">arXiv:${esc(p.id)}</a> [${esc(prim)}]</td></tr>
+      <tr><td class="tablecell label">Cite as:</td><td class="tablecell arxivid"><a href="${absUrl(p)}">${label(p)}</a> [${esc(prim)}]${paper.versions ? `<br>(or <a href="${verUrl(paper, cur)}">${label(p, cur)}</a> [${esc(prim)}] for this version)` : ''}</td></tr>
+      ${isNative(p) ? `<tr><td class="tablecell label">Permalink:</td><td class="tablecell"><a href="${esc(permalink(p))}">${esc(permalink(p))}</a></td></tr>` : ''}
     </table></div>
   </div>
   <div class="submission-history">
     <h2>Submission history</h2>
     From: ${esc(p.submitter || p.authors[0])}<br>
-    <strong>[v1]</strong> ${stamp(p.submitted)}${p.pdfSize ? ` (${kb(p.pdfSize)})` : ''}
+    ${history}
   </div>
 </div>
 <div class="extra-services">
@@ -282,7 +363,7 @@ function absPage(p, prev, next) {
   </div>
 </div>
 </div>`;
-  return shell(`[${p.id}] ${p.title}`, body, `<a href="${listUrl(prim)}">${esc(prim)}</a> &gt; arXiv:${esc(p.id)}`);
+  return shell(`[${label(p, k)}] ${p.title}`, body, `<a href="${listUrl(prim)}">${esc(prim)}</a> &gt; ${label(p, k)}`);
 }
 
 function searchPage() {
@@ -325,10 +406,13 @@ function build() {
   for (const p of papers) {
     const sib = byCat[p.categories[0]], i = sib.indexOf(p); // sib is newest-first
     write(absUrl(p), absPage(p, sib[i + 1], sib[i - 1]));
+    for (let k = 1; k <= (p.versions || []).length; k++) write(verUrl(p, k), absPage(p, sib[i + 1], sib[i - 1], k));
+    const last = p.versions?.at(-1)?.pdf; // unversioned pdf url serves the latest version
+    if (last && !isUrl(last)) fs.copyFileSync(path.join(PDFS, last), path.join(OUT, 'pdf', p.id + '.pdf'));
   }
 
   fs.writeFileSync(path.join(OUT, 'search-index.json'), JSON.stringify(papers.map(p => ({
-    i: p.id, t: p.title, a: p.authors, s: p.abstract, c: p.categories, l: p.labs || [], d: p.submitted, p: p.pdfHref, m: p.comments,
+    i: p.id, x: label(p), t: p.title, a: p.authors, s: p.abstract, c: p.categories, l: p.labs || [], d: p.submitted, p: p.pdfHref, m: p.comments,
   }))));
   console.log(`built ${papers.length} papers into site/ in ${Date.now() - t}ms (base ${B})`);
 }

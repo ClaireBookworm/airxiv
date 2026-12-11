@@ -111,3 +111,4 @@ ol.breathe-horizontal { padding-left: 2em; }
   blockquote.abstract { margin: 0 0 1.5em; }
   .search input { width: 140px; }
 }
+.notice { background: #fff8e1; border: 1px solid #e6c95c; padding: 0.5em 0.8em; margin: 0.6em 0; font-size: 0.95em; }

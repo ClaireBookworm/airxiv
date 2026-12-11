@@ -1,5 +1,6 @@
 {
   "name": "airXiv",
+  "url": "https://ai-rxiv.com",
   "tagline": "airXiv is a free distribution service and an open-access archive for AI research papers.",
   "defaultCategory": "cs.AI",
   "groups": [

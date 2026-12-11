@@ -27,7 +27,7 @@
     $.innerHTML = `
 <ol class="breathe-horizontal" start="${start + 1}">${page.map(p => `
   <li class="arxiv-result">
-    <p class="list-title"><a href="${B}abs/${p.i}/">arXiv:${esc(p.i)}</a>${p.p ? ` <span>[<a href="${esc(p.p)}">pdf</a>]</span>` : ''}
+    <p class="list-title"><a href="${B}abs/${p.i}/">${esc(p.x || "arXiv:" + p.i)}</a>${p.p ? ` <span>[<a href="${esc(p.p)}">pdf</a>]</span>` : ''}
       ${p.c.map((c, i) => `<span class="tag${i ? '' : ' primary'}">${esc(c)}</span>`).join(' ')}</p>
     <p class="title mathjax">${esc(p.t)}</p>
     <p class="authors"><span class="search-hit">Authors:</span> ${p.a.map(a => `<a href="?f=author&q=${encodeURIComponent(a)}">${esc(a)}</a>`).join(', ')}</p>
