@@ -1,1 +1,43 @@
 # airxiv
+
+an arXiv-style archive for AI research papers. static site, no dependencies, node ≥ 18.
+
+```
+node airxiv.js add papers.json     # add/update papers (json array, single object, or jsonl)
+node airxiv.js serve               # build + preview at http://localhost:8000
+node airxiv.js build               # build into site/
+```
+
+push to `main` and `.github/workflows/pages.yml` publishes to github pages
+(one-time: Settings → Pages → Source → GitHub Actions).
+
+## a paper
+
+```json
+{
+  "title": "required",
+  "authors": ["required", "or a 'A, B and C' string"],
+  "abstract": "required. $latex$ works. blank lines = paragraphs",
+  "categories": ["cs.LG", "cs.AI"],
+  "submitted": "2026-12-10",
+  "id": "2612.00001",
+  "pdf": "local/path.pdf or https://...",
+  "comments": "12 pages, 5 figures",
+  "doi": "10.xxxx/yyyy",
+  "license": "CC BY 4.0",
+  "submitter": "name",
+  "links": { "Code": "https://...", "Blog": "https://..." }
+}
+```
+
+only title/authors/abstract are required. first category is the primary one; default is in `config.json`.
+no `id` → one is assigned arXiv-style from the submission month (`YYMM.NNNNN`). give an `id` to keep an
+existing arXiv number. re-adding a paper with the same id overwrites it.
+
+local pdf paths are relative to the json file and get copied into `data/pdf/`. for thousands of papers,
+prefer `pdf` urls over committing pdfs to git.
+
+storage is just files: `data/papers/<id>.json` and `data/pdf/<id>.pdf`. edit or delete them by hand freely.
+categories live in `config.json`.
+
+`examples/` holds the sample papers; remove them with `rm data/papers/2612.0000[123].json data/papers/2001.00001.json data/pdf/*`.

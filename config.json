@@ -1,0 +1,29 @@
+{
+  "name": "airXiv",
+  "tagline": "airXiv is a free distribution service and an open-access archive for AI research papers.",
+  "defaultCategory": "cs.AI",
+  "groups": [
+    {
+      "name": "Computer Science",
+      "categories": [
+        ["cs.AI", "Artificial Intelligence"],
+        ["cs.CL", "Computation and Language"],
+        ["cs.CV", "Computer Vision and Pattern Recognition"],
+        ["cs.LG", "Machine Learning"],
+        ["cs.MA", "Multiagent Systems"],
+        ["cs.NE", "Neural and Evolutionary Computing"],
+        ["cs.RO", "Robotics"],
+        ["cs.IR", "Information Retrieval"],
+        ["cs.HC", "Human-Computer Interaction"],
+        ["cs.CR", "Cryptography and Security"],
+        ["cs.CY", "Computers and Society"]
+      ]
+    },
+    {
+      "name": "Statistics",
+      "categories": [
+        ["stat.ML", "Machine Learning"]
+      ]
+    }
+  ]
+}

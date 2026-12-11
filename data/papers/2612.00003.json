@@ -1,0 +1,12 @@
+{
+  "title": "Sample Paper: Scaling Laws for Retrieval-Augmented Models",
+  "authors": [
+    "Finn Filler"
+  ],
+  "abstract": "Placeholder abstract with no PDF, to show how a metadata-only entry looks. Loss follows $L(N, D) = A N^{-\\alpha} + B D^{-\\beta} + E$.",
+  "categories": [
+    "cs.CL"
+  ],
+  "submitted": "2026-12-09T18:00:00.000Z",
+  "id": "2612.00003"
+}

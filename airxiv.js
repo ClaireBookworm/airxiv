@@ -1,0 +1,299 @@
+#!/usr/bin/env node
+// airxiv — papers live in data/, the site is built into site/. no dependencies.
+//   node airxiv.js add <file.json|file.jsonl>   add or update papers
+//   node airxiv.js build                        render site/
+//   node airxiv.js serve [port]                 build, then serve site/ locally
+const fs = require('fs'), path = require('path'), http = require('http');
+
+const ROOT = __dirname;
+const PAPERS = path.join(ROOT, 'data/papers'), PDFS = path.join(ROOT, 'data/pdf');
+const OUT = path.join(ROOT, 'site');
+const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
+const B = (process.env.BASE || '/').replace(/\/?$/, '/'); // url prefix, e.g. /airxiv/ on github pages
+const PER_PAGE = 50;
+
+const CATS = {}, GROUP = {};
+for (const g of cfg.groups) for (const [code, name] of g.categories) { CATS[code] = name; GROUP[code] = g.name; }
+
+// ---------------------------------------------------------------- data
+
+function load() {
+  if (!fs.existsSync(PAPERS)) return [];
+  return fs.readdirSync(PAPERS).filter(f => f.endsWith('.json'))
+    .map(f => {
+      const p = JSON.parse(fs.readFileSync(path.join(PAPERS, f), 'utf8'));
+      const local = path.join(PDFS, p.id + '.pdf');
+      if (fs.existsSync(local)) p.pdfSize = fs.statSync(local).size, p.pdfHref = `${B}pdf/${p.id}.pdf`;
+      else p.pdfHref = p.pdf || null;
+      return p;
+    })
+    .sort((a, b) => b.submitted.localeCompare(a.submitted) || b.id.localeCompare(a.id));
+}
+
+function nextId(date, taken) {
+  const yymm = date.slice(2, 4) + date.slice(5, 7);
+  let n = 0;
+  for (const id of taken) if (id.startsWith(yymm + '.')) n = Math.max(n, +id.slice(5) || 0);
+  return `${yymm}.${String(n + 1).padStart(5, '0')}`;
+}
+
+function add(file) {
+  const raw = fs.readFileSync(file, 'utf8');
+  let items;
+  try { items = [].concat(JSON.parse(raw)); }
+  catch { items = raw.split('\n').filter(l => l.trim()).map(l => JSON.parse(l)); } // jsonl
+  fs.mkdirSync(PAPERS, { recursive: true }); fs.mkdirSync(PDFS, { recursive: true });
+  const taken = new Set(fs.readdirSync(PAPERS).map(f => f.replace(/\.json$/, '')));
+
+  for (const p of items) {
+    for (const k of ['title', 'authors', 'abstract'])
+      if (!p[k]) throw new Error(`paper missing "${k}": ${JSON.stringify(p).slice(0, 100)}`);
+    if (typeof p.authors === 'string') p.authors = p.authors.split(/\s*,\s*|\s+and\s+/);
+    p.categories = [].concat(p.categories || cfg.defaultCategory);
+    for (const c of p.categories) if (!CATS[c]) console.warn(`  warn: category ${c} not in config.json`);
+    p.submitted = (p.submitted ? new Date(p.submitted) : new Date()).toISOString();
+    p.id = String(p.id || nextId(p.submitted, taken)).replace(/\//g, '_');
+    taken.add(p.id);
+    if (p.pdf && !/^https?:\/\//.test(p.pdf)) { // local file: copy it in
+      fs.copyFileSync(path.resolve(path.dirname(file), p.pdf), path.join(PDFS, p.id + '.pdf'));
+      delete p.pdf;
+    }
+    const out = path.join(PAPERS, p.id + '.json');
+    console.log(`${fs.existsSync(out) ? 'updated' : 'added  '} ${p.id}  ${p.title.slice(0, 70)}`);
+    fs.writeFileSync(out, JSON.stringify(p, null, 2) + '\n');
+  }
+}
+
+// ---------------------------------------------------------------- formatting
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const catName = c => `${esc(CATS[c] || c)} (${esc(c)})`;
+const subjects = p => p.categories.map((c, i) => i ? catName(c) : `<span class="primary-subject">${catName(c)}</span>`).join('; ');
+const authorLinks = p => p.authors.map(a => `<a href="${B}search/?f=author&amp;q=${encodeURIComponent(a)}">${esc(a)}</a>`).join(', ');
+const absUrl = p => `${B}abs/${p.id}/`;
+const listUrl = (c, n = 1) => `${B}list/${c}/recent/${n > 1 ? n + '/' : ''}`;
+const day = iso => new Date(iso).toUTCString().slice(0, 16);               // Thu, 11 Dec 2026
+const stamp = iso => new Date(iso).toUTCString().replace('GMT', 'UTC');   // Thu, 11 Dec 2026 18:23:01 UTC
+const kb = n => `${Math.max(1, Math.round(n / 1024)).toLocaleString('en-US')} KB`;
+const paras = s => esc(s).split(/\n\s*\n/).join('<br><br>');
+
+function shell(title, body, crumbs = '') {
+  return `<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<link rel="stylesheet" href="${B}static/style.css">
+<script>MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head><body>
+<header id="header"><div class="inner">
+  <div class="brand"><a class="logo" href="${B}">${esc(cfg.name)}</a>${crumbs ? `<span class="crumbs"> &gt; ${crumbs}</span>` : ''}</div>
+  <form class="search" action="${B}search/">
+    <input name="q" type="text" placeholder="Search..." aria-label="Search term or terms">
+    <select name="f" aria-label="Field to search">
+      <option value="all">All fields</option><option value="title">Title</option><option value="author">Author</option>
+      <option value="abstract">Abstract</option><option value="id">ID</option><option value="cat">Category</option>
+    </select>
+    <button>Search</button>
+  </form>
+</div></header>
+<main id="content">
+${body}
+</main>
+<footer id="footer"><div class="inner">
+  <a href="${B}">${esc(cfg.name)}</a> · <a href="${listUrl('all')}">Recent</a> · <a href="${B}search/">Search</a>
+</div></footer>
+</body></html>
+`;
+}
+
+// ---------------------------------------------------------------- pages
+
+function homePage(papers) {
+  const n = {};
+  for (const p of papers) for (const c of p.categories) n[c] = (n[c] || 0) + 1;
+  const groups = cfg.groups.map(g => `
+<h2>${esc(g.name)}</h2>
+<ul>${g.categories.map(([c, name]) => `
+  <li><a href="${listUrl(c)}">${esc(name)}</a> (<strong>${esc(c)}</strong> <a href="${listUrl(c)}">recent</a>, <a href="${B}search/?f=cat&amp;q=${c}">search</a>)<span class="count">${n[c] || 0} paper${n[c] === 1 ? "" : "s"}</span></li>`).join('')}
+</ul>`).join('');
+  return shell(cfg.name, `
+<p class="tagline">${esc(cfg.tagline)}</p>
+<p class="stats">${papers.length.toLocaleString('en-US')} papers · <a href="${listUrl('all')}">all recent submissions</a></p>
+${groups}`);
+}
+
+function entry(p, n) {
+  return `
+<dt><a name="item${n}">[${n}]</a> <a href="${absUrl(p)}" title="Abstract">arXiv:${esc(p.id)}</a>
+  [${p.pdfHref ? `<a href="${esc(p.pdfHref)}" title="Download PDF">pdf</a>, ` : ''}<a href="${absUrl(p)}" title="Other formats">other</a>]</dt>
+<dd><div class="meta">
+  <div class="list-title mathjax"><span class="descriptor">Title:</span> ${esc(p.title)}</div>
+  <div class="list-authors"><span class="descriptor">Authors:</span> ${authorLinks(p)}</div>
+  ${p.comments ? `<div class="list-comments mathjax"><span class="descriptor">Comments:</span> ${esc(p.comments)}</div>` : ''}
+  <div class="list-subjects"><span class="descriptor">Subjects:</span> ${subjects(p)}</div>
+</div></dd>`;
+}
+
+function listPages(code, name, ps) {
+  const pages = Math.max(1, Math.ceil(ps.length / PER_PAGE));
+  const perDay = {};
+  for (const p of ps) perDay[day(p.submitted)] = (perDay[day(p.submitted)] || 0) + 1;
+  const nav = cur => `<div class="paging">Total of ${ps.length} entries${pages > 1 ? ' : ' + Array.from({ length: pages }, (_, i) =>
+    i + 1 === cur ? `<span>${i * PER_PAGE + 1}-${Math.min(ps.length, (i + 1) * PER_PAGE)}</span>`
+      : `<a href="${listUrl(code, i + 1)}">${i * PER_PAGE + 1}-${Math.min(ps.length, (i + 1) * PER_PAGE)}</a>`).join(' ') : ''}</div>`;
+  const out = [];
+  for (let pg = 1; pg <= pages; pg++) {
+    const start = (pg - 1) * PER_PAGE, slice = ps.slice(start, start + PER_PAGE);
+    const days = [];
+    slice.forEach((p, i) => {
+      const d = day(p.submitted);
+      if (!days.length || days.at(-1).d !== d) days.push({ d, items: [] });
+      days.at(-1).items.push(entry(p, start + i + 1));
+    });
+    const body = `
+<div id="dlpage">
+<h1>${esc(name)}</h1>
+<h2>Authors and titles for recent submissions</h2>
+${nav(pg)}
+${days.map(({ d, items }) => `<h3>${d} (showing ${items.length} of ${perDay[d]} entries)</h3>\n<dl>${items.join('')}\n</dl>`).join('\n') || '<p>No papers yet.</p>'}
+${pages > 1 ? nav(pg) : ''}
+</div>`;
+    out.push([listUrl(code, pg), shell(`${name} recent submissions`, body, code === 'all' ? 'all' : esc(code))]);
+  }
+  return out;
+}
+
+function bibtex(p) {
+  const key = (p.authors[0].split(' ').at(-1) + new Date(p.submitted).getUTCFullYear() + p.title.split(/\W+/).find(w => w.length > 3)).toLowerCase().replace(/[^a-z0-9]/g, '');
+  return `@misc{${key},
+      title={${p.title}},
+      author={${p.authors.join(' and ')}},
+      year={${new Date(p.submitted).getUTCFullYear()}},
+      eprint={${p.id}},
+      archivePrefix={${cfg.name}},
+      primaryClass={${p.categories[0]}},
+}`;
+}
+
+function absPage(p, prev, next) {
+  const prim = p.categories[0];
+  const links = Object.entries(p.links || {}).map(([k, v]) => `<li><a class="abs-button" href="${esc(v)}">${esc(k)}</a></li>`).join('');
+  const body = `
+<div id="abs-outer">
+<div class="leftcolumn">
+  <div class="subheader"><h1>${esc(GROUP[prim] || prim)} &gt; ${esc(CATS[prim] || prim)}</h1></div>
+  <div id="abs">
+    <div class="dateline">[Submitted on ${new Date(p.submitted).getUTCDate()} ${day(p.submitted).slice(8)}]</div>
+    <h1 class="title mathjax"><span class="descriptor">Title:</span>${esc(p.title)}</h1>
+    <div class="authors"><span class="descriptor">Authors:</span>${authorLinks(p)}</div>
+    <blockquote class="abstract mathjax"><span class="descriptor">Abstract:</span>${paras(p.abstract)}</blockquote>
+    <div class="metatable"><table>
+      ${p.comments ? `<tr><td class="tablecell label">Comments:</td><td class="tablecell comments mathjax">${esc(p.comments)}</td></tr>` : ''}
+      <tr><td class="tablecell label">Subjects:</td><td class="tablecell subjects">${subjects(p)}</td></tr>
+      ${p.doi ? `<tr><td class="tablecell label">DOI:</td><td class="tablecell"><a href="https://doi.org/${esc(p.doi)}">${esc(p.doi)}</a></td></tr>` : ''}
+      <tr><td class="tablecell label">Cite as:</td><td class="tablecell arxivid"><a href="${absUrl(p)}">arXiv:${esc(p.id)}</a> [${esc(prim)}]</td></tr>
+    </table></div>
+  </div>
+  <div class="submission-history">
+    <h2>Submission history</h2>
+    From: ${esc(p.submitter || p.authors[0])}<br>
+    <strong>[v1]</strong> ${stamp(p.submitted)}${p.pdfSize ? ` (${kb(p.pdfSize)})` : ''}
+  </div>
+</div>
+<div class="extra-services">
+  <div class="full-text">
+    <h2>Access Paper:</h2>
+    <ul>
+      ${p.pdfHref ? `<li><a class="abs-button download-pdf" href="${esc(p.pdfHref)}">View PDF</a></li>` : '<li class="none">No PDF available</li>'}
+      ${links}
+    </ul>
+    ${p.license ? `<div class="abs-license">${esc(p.license)}</div>` : ''}
+  </div>
+  <div class="browse">
+    <h3>Current browse context:</h3>
+    <div class="current">${esc(prim)}</div>
+    <div class="prevnext">
+      ${prev ? `<a href="${absUrl(prev)}" accesskey="p" title="previous in ${esc(prim)} (accesskey p)">&lt;&nbsp;prev</a>` : '<span>&lt;&nbsp;prev</span>'}
+      &nbsp;|&nbsp;
+      ${next ? `<a href="${absUrl(next)}" accesskey="n" title="next in ${esc(prim)} (accesskey n)">next&nbsp;&gt;</a>` : '<span>next&nbsp;&gt;</span>'}
+    </div>
+    <div class="list"><a href="${listUrl(prim)}">recent</a> | <a href="${B}search/?f=cat&amp;q=${esc(prim)}">search</a></div>
+    ${p.categories.length > 1 ? `<div class="abs-switch-cat"><h3>Change to browse by:</h3>${p.categories.slice(1).map(c => `<a href="${listUrl(c)}">${esc(c)}</a>`).join('<br>')}</div>` : ''}
+  </div>
+  <div class="bib">
+    <h3>Export citation</h3>
+    <details><summary>BibTeX</summary><pre>${esc(bibtex(p))}</pre></details>
+  </div>
+</div>
+</div>`;
+  return shell(`[${p.id}] ${p.title}`, body, `<a href="${listUrl(prim)}">${esc(prim)}</a> &gt; arXiv:${esc(p.id)}`);
+}
+
+function searchPage() {
+  return shell(`Search | ${cfg.name}`, `
+<div id="search-page">
+  <h1 class="title" id="search-heading">Search</h1>
+  <div id="results"></div>
+</div>
+<script src="${B}static/search.js" data-base="${B}"></script>`, 'search');
+}
+
+// ---------------------------------------------------------------- build
+
+function build() {
+  const t = Date.now(), papers = load();
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.cpSync(path.join(ROOT, 'static'), path.join(OUT, 'static'), { recursive: true });
+  if (fs.existsSync(PDFS)) fs.cpSync(PDFS, path.join(OUT, 'pdf'), { recursive: true });
+  const write = (url, html) => {
+    const dir = path.join(OUT, url.slice(B.length));
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), html);
+  };
+
+  write(B, homePage(papers));
+  write(`${B}search/`, searchPage());
+  fs.writeFileSync(path.join(OUT, '404.html'), shell('Not found', '<h1>Not found</h1><p>No such page on this server.</p>'));
+
+  const byCat = { all: papers };
+  for (const p of papers) for (const c of p.categories) (byCat[c] ||= []).push(p);
+  for (const c of Object.keys(CATS)) byCat[c] ||= [];
+  for (const [c, ps] of Object.entries(byCat))
+    for (const [url, html] of listPages(c, c === 'all' ? 'All submissions' : CATS[c] || c, ps)) write(url, html);
+
+  for (const p of papers) {
+    const sib = byCat[p.categories[0]], i = sib.indexOf(p); // sib is newest-first
+    write(absUrl(p), absPage(p, sib[i + 1], sib[i - 1]));
+  }
+
+  fs.writeFileSync(path.join(OUT, 'search-index.json'), JSON.stringify(papers.map(p => ({
+    i: p.id, t: p.title, a: p.authors, s: p.abstract, c: p.categories, d: p.submitted, p: p.pdfHref, m: p.comments,
+  }))));
+  console.log(`built ${papers.length} papers into site/ in ${Date.now() - t}ms (base ${B})`);
+}
+
+function serve(port = 8000) {
+  build();
+  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.pdf': 'application/pdf' };
+  http.createServer((req, res) => {
+    const u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    let f = path.join(OUT, path.normalize(u.slice(B.length - 1)));
+    if (!f.startsWith(OUT)) return res.writeHead(403).end();
+    if (fs.existsSync(f) && fs.statSync(f).isDirectory()) {
+      if (!u.endsWith('/')) return res.writeHead(301, { location: u + '/' }).end();
+      f = path.join(f, 'index.html');
+    }
+    const ok = fs.existsSync(f);
+    if (!ok) f = path.join(OUT, '404.html');
+    res.writeHead(ok ? 200 : 404, { 'content-type': types[path.extname(f)] || 'application/octet-stream' });
+    fs.createReadStream(f).pipe(res);
+  }).listen(port, () => console.log(`http://localhost:${port}${B}`));
+}
+
+const [cmd, arg] = process.argv.slice(2);
+if (cmd === 'add' && arg) add(arg);
+else if (cmd === 'build') build();
+else if (cmd === 'serve') serve(+arg || 8000);
+else console.log('usage: node airxiv.js add <papers.json|.jsonl> | build | serve [port]');
