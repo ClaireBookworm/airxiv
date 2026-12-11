@@ -1,0 +1,20 @@
+{
+  "id": "2610.40464",
+  "title": "The velocity is deterministic in random walk in 2-valued i.i.d. random environment",
+  "authors": [
+    "Mark Holmes",
+    "Thomas S. Salisbury"
+  ],
+  "abstract": "We prove that the limiting velocity for (nearest-neighbour) random walk in i.i.d. random environment is deterministic when the local environment is supported on two points. No ellipticity is assumed. The proof uses a clever adaption (suggested by ChatGPT) of coupling arguments previously developed by the authors. It extends to i.i.d. environments where the local environments are mixtures of two such points.",
+  "categories": [
+    "math.PR"
+  ],
+  "submitted": "2026-10-29T17:05:11.000Z",
+  "pdf": "https://arxiv.org/pdf/2610.40464",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2610.40464"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

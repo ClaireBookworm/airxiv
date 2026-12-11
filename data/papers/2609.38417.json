@@ -1,0 +1,20 @@
+{
+  "id": "2609.38417",
+  "title": "The List Total Colouring Conjecture is False",
+  "authors": [
+    "Jonathan A. Noel"
+  ],
+  "abstract": "We exhibit a cubic graph with total chromatic number equal to four and list total chromatic number five. This disproves the List Total Colouring Conjecture of Borodin--Kostochka--Woodall, Juvan--Mohar--Škrekovski and Hilton--Johnson from the late 1990s. ChatGPT 6 Astra Ultra discovered the counterexample with little input from the author.",
+  "categories": [
+    "math.CO"
+  ],
+  "submitted": "2026-09-29T19:11:59.000Z",
+  "comments": "6 pages, 2 figures",
+  "pdf": "https://arxiv.org/pdf/2609.38417",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2609.38417"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "2512.10220",
+  "title": "On Learning-Curve Monotonicity for Maximum Likelihood Estimators",
+  "authors": [
+    "Mark Sellke",
+    "Steven Yin"
+  ],
+  "abstract": "The property of learning-curve monotonicity, highlighted in a recent series of work by Loog, Mey and Viering, describes algorithms which only improve in average performance given more data, for any underlying data distribution within a given family. We establish the first nontrivial monotonicity guarantees for the maximum likelihood estimator in a variety of well-specified parametric settings. For sequential prediction with log loss, we show monotonicity (in fact complete monotonicity) of the forward KL divergence for Gaussian vectors with unknown covariance and either known or unknown mean, as well as for Gamma variables with unknown scale parameter. The Gaussian setting was explicitly highlighted as open in the aforementioned works, even in dimension 1. Finally we observe that for reverse KL divergence, a folklore trick yields monotonicity for very general exponential families. All results in this paper were derived by variants of GPT-5.2 Pro. Humans did not provide any proof strategies or intermediate arguments, but only prompted the model to continue developing additional results, and verified and transcribed its proofs.",
+  "categories": [
+    "math.ST",
+    "cs.LG",
+    "stat.ML"
+  ],
+  "submitted": "2025-12-11T02:12:12.000Z",
+  "comments": "24 pages; updated references",
+  "pdf": "https://arxiv.org/pdf/2512.10220",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2512.10220"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

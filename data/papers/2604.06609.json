@@ -1,0 +1,26 @@
+{
+  "id": "2604.06609",
+  "title": "Short proofs in combinatorics, probability and number theory II",
+  "authors": [
+    "Boris Alexeev",
+    "Moe Putterman",
+    "Mehtaab Sawhney",
+    "Mark Sellke",
+    "Gregory Valiant"
+  ],
+  "abstract": "We give a quintet of proofs resulting from questions posed by Erdős. These questions concern ordinary lines in planar point sets, sequences with uniformly small exponential sums, $K_4$-free $4$-critical graphs with few chords in any cycle, a counterexample to a \"fewnomial\" version of the Erdős--Turán discrepancy bound, and a finiteness theorem for integers $n$ such that $n-a k^2$ is prime for all $k\\leq \\sqrt{n/a}$ coprime to $n$ (for fixed $a\\in\\mathbb Z_+$). Each proof is due to an internal model at OpenAI.",
+  "categories": [
+    "math.CO",
+    "math.NT",
+    "math.PR"
+  ],
+  "submitted": "2026-04-08T02:42:30.000Z",
+  "comments": "28 pages",
+  "pdf": "https://arxiv.org/pdf/2604.06609",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2604.06609"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

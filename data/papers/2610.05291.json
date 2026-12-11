@@ -1,0 +1,20 @@
+{
+  "id": "2610.05291",
+  "title": "A Proof of the Linear Hadwiger Conjecture",
+  "authors": [
+    "Sergey Norin",
+    "Raphael Steiner"
+  ],
+  "abstract": "We show that there exists $C\\in\\mathbb{N}$ such that $K_t$-minor free graphs are $Ct$-colorable. The proof was found by GPT-6 Astra, following the directions by the authors.",
+  "categories": [
+    "math.CO"
+  ],
+  "submitted": "2026-10-04T15:09:25.000Z",
+  "pdf": "https://arxiv.org/pdf/2610.05291",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2610.05291"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

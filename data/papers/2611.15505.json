@@ -1,0 +1,21 @@
+{
+  "id": "2611.15505",
+  "title": "An exact certificate-based enumeration of Rolle words of degree six",
+  "authors": [
+    "Andrej A. Novikov"
+  ],
+  "abstract": "For a real polynomial of degree $n$ with $n$ distinct real roots, assume that no two different nonconstant derivatives, including the polynomial itself, share a root. Recording the derivative orders of all roots from left to right gives a Rolle word. We present an exact, computer-assisted classification in degree six: $2706$ words are realizable, with a word and its reversal counted separately. Starting from $33592$ formal interlacing words, published necessary restrictions leave $13404$ candidates. Integer realization certificates and $53$ exact exclusion stages classify every candidate. The surviving set agrees exactly with the set of certified realizations. All verification uses integer and rational arithmetic. The accompanying code, certificates, proof notes, and per-word exclusion ledger make the computation reproducible. The result concerns degree six; it does not resolve the classification problem in arbitrary degree or count connected components of coefficient space. Most of the mathematical development, code, certificates, and initial manuscript were generated using ChatGPT under the author's direction. No independent human audit of the complete proof chain has yet been completed.",
+  "categories": [
+    "math.CO",
+    "math.CA"
+  ],
+  "submitted": "2026-11-11T14:02:31.000Z",
+  "comments": "12 pages. Exact certificates and Python verification code included as ancillary files. Substantial use of ChatGPT disclosed on the first page and in Section 9. Preprint; not peer reviewed",
+  "pdf": "https://arxiv.org/pdf/2611.15505",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2611.15505"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

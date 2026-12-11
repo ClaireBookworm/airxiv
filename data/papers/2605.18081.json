@@ -1,0 +1,23 @@
+{
+  "id": "2605.18081",
+  "title": "A Hexagonal Counterexample to Log-Convexity of Fisher Information Along the Heat Flow",
+  "authors": [
+    "Jiayang Zou",
+    "Luyao Fan",
+    "Jiayang Gao",
+    "Jia Wang"
+  ],
+  "abstract": "We construct a smooth, strictly positive, Gaussian-decaying density on $\\mathbb{R}^2$ for which Fisher information along the heat flow is not log-convex. This disproves the Cheng--Geng log-convexity conjecture in dimension two and, by tensorization, in every dimension $d\\ge2$. Consequently, the multidimensional forms of the Gaussian completely monotone conjecture, McKean's conjecture, and Toscani's entropy power conjecture also fail, complementing the one-dimensional counterexample of Gu and Sellke. Our construction is a small hexagonal perturbation on the triangular torus, transferred to $\\mathbb{R}^2$ by a Gaussian envelope and supported by explicit two-dimensional numerics. We also initiate the study of the sharp constants $θ_d^*$ by proving $θ_1^*=1$, establishing monotonicity in the dimension, and identifying a dichotomy for the asymptotic constant $θ_\\infty^*$ governed by the sign of $\\mathcal{D}$. The explicit two-dimensional counterexample was found by GPT-5.5 Pro.",
+  "categories": [
+    "cs.IT"
+  ],
+  "submitted": "2026-05-18T08:58:32.000Z",
+  "comments": "32 pages, 2 figures",
+  "pdf": "https://arxiv.org/pdf/2605.18081",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2605.18081"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

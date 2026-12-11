@@ -1,0 +1,20 @@
+{
+  "id": "2509.04883",
+  "title": "Arithmetic progressions of primes in short intervals beyond the 17/30 barrier",
+  "authors": [
+    "Le Duc Hieu"
+  ],
+  "abstract": "We show that once $θ>17/30$, every sufficiently long interval $[x,x+x^θ]$ contains many $k$-term arithmetic progressions of primes, uniformly in the starting point $x$. More precisely, for each fixed $k\\ge3$ and $θ>17/30$, for all sufficiently large $X$ and all $x\\in[X,2X]$, \\[ \\#\\{\\text{$k$-APs of primes in }[x,x+x^θ]\\}\\ \\gg_{k,θ}\\ \\frac{N^{2}}{\\big((\\varphi(W)/W)^{k}(\\log R)^{k}\\big)}\\ \\asymp\\ \\frac{X^{2θ}}{(\\log X)^{k+1+o(1)}}, \\] where $W:=\\prod_{p\\le \\tfrac12\\log\\log X}p$, $N:=\\lfloor x^θ/W\\rfloor$, and $R:=N^η$ for a small fixed $η=η(k,θ)>0$. This is obtained by combining the uniform short-interval prime number theorem at exponents $θ>17/30$ (a consequence of recent zero-density estimates of Guth and Maynard) with the Green-Tao transference principle (in the relative Szemerédi form) on a window-aligned $W$-tricked block. We also record a concise Maynard-type lemma on dense clusters \\emph{restricted to a fixed congruence class} in tiny intervals $(\\log x)^\\varepsilon$, which we use as a warm-up and for context. An appendix contains a short-interval Barban-Davenport-Halberstam mean square bound (uniform in $x$) that we use as a black box for variance estimates. The proofs in this paper were assisted by GPT-5.",
+  "categories": [
+    "math.NT"
+  ],
+  "submitted": "2025-09-05T08:02:27.000Z",
+  "comments": "No figures. Includes a short appendix on a uniform short-interval BDH mean-square bound and a congruence-restricted dense-cluster lemma",
+  "pdf": "https://arxiv.org/pdf/2509.04883",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2509.04883"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "2608.02327",
+  "title": "ICC property (T) groups without W$^*$-superrigidity",
+  "authors": [
+    "Shuoxing Zhou"
+  ],
+  "abstract": "We construct two explicit countable discrete groups $Γ_1$ and $Γ_2$ that are both ICC and have Kazhdan's property (T). Although $Γ_1$ and $Γ_2$ are not isomorphic as groups, their group von Neumann algebras are isomorphic: $L(Γ_1)\\cong L(Γ_2)$. This provides a counterexample to Connes' rigidity conjecture for ICC property (T) groups. This result was obtained with assistance from GPT-5.6 Sol, independently of and concurrently with work by OpenAI.",
+  "categories": [
+    "math.OA",
+    "math.DS",
+    "math.GR"
+  ],
+  "submitted": "2026-08-03T14:50:28.000Z",
+  "comments": "v2: 22 pages; references updated",
+  "pdf": "https://arxiv.org/pdf/2608.02327",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2608.02327"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

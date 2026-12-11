@@ -1,0 +1,20 @@
+{
+  "id": "2608.23350",
+  "title": "Asymptotically Tight Fractional Online Matching Under Edge Arrivals",
+  "authors": [
+    "David Wajc"
+  ],
+  "abstract": "In this brief note, we close the asymptotic gap between known upper and lower bounds for fractional online matching under edge arrivals. We prove that the optimal competitive ratio for this problem is $1/2+Θ(1/n)$. The algorithm was suggested and analyzed by OpenAI's ChatGPT Sol based on a single prompt. The presentation was streamlined over a few hours, based on a back and forth discussion with the author, who assumes responsibility for any errors.",
+  "categories": [
+    "cs.DS"
+  ],
+  "submitted": "2026-08-24T15:00:26.000Z",
+  "comments": "Note. See Section 3 (Reflections) for broader discussion on the impact of LLMs on mathematical research",
+  "pdf": "https://arxiv.org/pdf/2608.23350",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2608.23350"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

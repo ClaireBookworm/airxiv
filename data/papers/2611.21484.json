@@ -1,0 +1,24 @@
+{
+  "id": "2611.21484",
+  "title": "Ice and mirrors",
+  "authors": [
+    "Mingyuan Hu",
+    "Vivek Shende"
+  ],
+  "abstract": "Given a mirror pair of smooth affine principal upper cluster varieties admitting reddening sequences, we show that homological mirror symmetry for principal cluster varieties -- assumed compatible with certain cluster structures -- descends under freezing. This allows us to induct on the following class. A skew-symmetrizable matrix is peelable if, by mutations and removing sinks or sources, it can be reduced to the empty matrix; it is sub-peelable if it is a principal submatrix of a peelable matrix. We establish homological mirror symmetry for full rank upper cluster varieties whose mutable matrix is sub-peelable. We show sub-peelability for the Fock--Goncharov SL(n) quiver for any compact surface with nonempty boundary, all of whose boundaries have markings. Consequently, we establish homological mirror symmetry between the moduli of decorated SL(n) local systems and the corresponding pinned PGL(n) spaces. The results were obtained using ChatGPT Astra.",
+  "categories": [
+    "math.SG",
+    "math.AG",
+    "math.CO",
+    "math.RT"
+  ],
+  "submitted": "2026-11-16T17:53:46.000Z",
+  "comments": "57 pages",
+  "pdf": "https://arxiv.org/pdf/2611.21484",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2611.21484"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

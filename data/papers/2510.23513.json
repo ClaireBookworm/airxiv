@@ -1,0 +1,21 @@
+{
+  "id": "2510.23513",
+  "title": "Point Convergence of Nesterov's Accelerated Gradient Method: An AI-Assisted Proof",
+  "authors": [
+    "Uijeong Jang",
+    "Ernest K. Ryu"
+  ],
+  "abstract": "The Nesterov accelerated gradient method, introduced in 1983, has been a cornerstone of optimization theory and practice. Yet the question of its point convergence had remained open. In this work, we resolve this longstanding open problem in the affirmative. The discovery of the proof was heavily assisted by ChatGPT, a proprietary large language model, and we describe the process through which its assistance was elicited.",
+  "categories": [
+    "math.OC"
+  ],
+  "submitted": "2025-10-27T16:52:20.000Z",
+  "comments": "17 pages",
+  "pdf": "https://arxiv.org/pdf/2510.23513",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2510.23513"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

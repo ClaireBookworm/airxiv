@@ -1,0 +1,21 @@
+{
+  "id": "2608.26874",
+  "title": "Failure of Higher-Order Truth within Intuitionistic Propositional Logic",
+  "authors": [
+    "Yiqi Xu",
+    "Lingyuan Ye"
+  ],
+  "abstract": "We answer the question whether all Heyting algebras can appear as the lattice of subterminal objects of an elementary topos in the negative. Concretely, we show that the free Heyting algebra on two generators, hence also on N generators for every N greater than 2, cannot be such a Heyting algebra. The mathematical results in this document were obtained with the help of ChatGPT 5.6 Sol, although the document itself was written entirely by us, and we take full responsibility for its contents.",
+  "categories": [
+    "math.CT",
+    "math.LO"
+  ],
+  "submitted": "2026-08-27T09:36:14.000Z",
+  "pdf": "https://arxiv.org/pdf/2608.26874",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2608.26874"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

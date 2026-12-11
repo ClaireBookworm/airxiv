@@ -1,0 +1,23 @@
+{
+  "id": "2609.19514",
+  "title": "Spectral Gap of Down-Up Walks via Trickle-Down: A Simplified and Sharpened Analysis",
+  "authors": [
+    "Xiaoyu Chen",
+    "Kuikui Liu"
+  ],
+  "abstract": "Local-to-global techniques for establishing spectral gaps have played a central role in the modern theory of Markov chain mixing times and the theory of high-dimensional expanders. One of the most striking results in this burgeoning literature is that a spectral gap for the global down-up walk on the facets of a pure simplicial complex can be reduced to sufficiently strong spectral expansion of just the codimension-2 links of the complex, a phenomenon colloquially referred to as \"trickle-down\". These types of theorems have had many important applications, including rapid mixing of the exchange walk on the bases of any matroid. In this primarily expository article, we give streamlined proofs of two such theorems in the literature, one by Oppenheim (2018) and one by Leake and Oveis Gharan (2025), via an integrated Bochner method. Moreover, in the latter setting, we quantitatively strengthen the dependence of the global spectral gap on the dimension of the complex and the spectral influence, resolving an open question of Leake and Oveis Gharan. Disclaimer: The proofs were developed through a couple of rounds of interaction with GPT-5.6 Sol Ultra. We later discovered that Guo and Zhang (2026) had independently proven the same strengthening of the trickle-down theorem of Leake and Oveis Gharan using an extremely similar argument, also found by GPT-5.6 Sol Ultra. The focus of their paper is the complexity of approximating the partition function of spin systems on planar graphs, not on the trickle-down phenomenon itself. In contrast, our motivation is primarily expository, and we hope to bring Bochner-type methods and their connections with the trickle-down phenomenon to the attention of a wider community of researchers.",
+  "categories": [
+    "cs.DS",
+    "cs.DM",
+    "math.CO",
+    "math.PR"
+  ],
+  "submitted": "2026-09-17T00:04:20.000Z",
+  "pdf": "https://arxiv.org/pdf/2609.19514",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2609.19514"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

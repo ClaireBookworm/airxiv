@@ -1,0 +1,21 @@
+{
+  "id": "2611.40306",
+  "title": "A counterexample to Manturov's connected-sum conjecture",
+  "authors": [
+    "Vladimir Chernov",
+    "Rustam Sadykov"
+  ],
+  "abstract": "Manturov conjectured that his parity projection of a connected sum of two virtual knots is isotopic to the connected sum of the projections. We construct a counterexample in which a specified connected sum of two virtual knots projects to the unknot, while the connected sum of the projections is the right-handed trefoil. The counterexample is given by an explicit Gauss word with nine classical crossings, suggested by GPT-6 Astra. We use Turaev's primitive based matrices to show that the diagrams of the summands and of their sum all have minimal supporting genus, as Manturov's parity projection construction requires.",
+  "categories": [
+    "math.GT"
+  ],
+  "submitted": "2026-11-30T02:46:21.000Z",
+  "comments": "9 pages",
+  "pdf": "https://arxiv.org/pdf/2611.40306",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2611.40306"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

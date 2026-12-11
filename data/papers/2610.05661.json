@@ -1,0 +1,20 @@
+{
+  "id": "2610.05661",
+  "title": "Amicable numbers",
+  "authors": [
+    "Paul Pollack"
+  ],
+  "abstract": "Let $s(n):=\\sum_{d\\mid n,\\,d < n} d$ denote the sum of the proper divisors of $n$. Distinct positive integers $n,m$ form an amicable pair if $s(n)=m$ and $s(m)=n$. Let $A(x)$ count the positive integers not exceeding $x$ that belong to an amicable pair. We report on a proof, found by ChatGPT Astra, that $$ A(x)\\le x\\exp\\{-(1/2+o(1))\\log x\\,\\log_3 x/\\log_2 x\\}$$ as $x\\to\\infty$. Here $\\log_k$ denotes the $k$th iterate of the natural logarithm.",
+  "categories": [
+    "math.NT"
+  ],
+  "submitted": "2026-10-05T01:15:26.000Z",
+  "comments": "11 pages; expository article on AI-generated work",
+  "pdf": "https://arxiv.org/pdf/2610.05661",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2610.05661"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

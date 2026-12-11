@@ -1,0 +1,21 @@
+{
+  "id": "2607.04891",
+  "title": "A counterexample to the odd-dimensional rank bound for abelian \\texorpdfstring{$p$}{p}-group actions",
+  "authors": [
+    "Jihao Liu",
+    "Yanze Wang"
+  ],
+  "abstract": "We disprove the odd-dimensional extension, conjectured by Moraga and recorded by Kollár and Zhuang, of the rank bound for faithful abelian $p$-group actions on smooth Calabi--Yau varieties. The main result of this paper was obtained by ChatGPT 5.5 pro, and the Danus system based on the Rethlas system.",
+  "categories": [
+    "math.AG"
+  ],
+  "submitted": "2026-07-06T10:16:38.000Z",
+  "comments": "4 pages. Mostly AI-generated, human-verified",
+  "pdf": "https://arxiv.org/pdf/2607.04891",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2607.04891"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

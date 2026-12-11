@@ -43,7 +43,9 @@ storage is just files: `data/papers/<id>.json` and `data/pdf/<id>.pdf`. edit or 
 categories live in `config.json`.
 
 `sources/*.txt` are the id lists for each lab (one arXiv id per line, `#` comments). to add a paper,
-append its id and rerun the import; existing papers are updated, not duplicated. `labs` get their own
+append its id and rerun the import; existing papers are updated, not duplicated. `labs` (shown as collections) get their own
 section on the home page and list pages at `/list/<lab>/recent/`.
 
 `examples/papers.json` shows the hand-written format, including a local pdf.
+
+`sources/openai-math.txt` came from `sources/find-openai-math.py` (an arXiv abstract search), hand-filtered.

@@ -1,0 +1,22 @@
+{
+  "id": "2611.21074",
+  "title": "Gorenstein toric Fano $d$-varieties have Picard ranks at most $2d$",
+  "authors": [
+    "Zhuang He",
+    "Benjamin Nill"
+  ],
+  "abstract": "We show that the Picard rank of $d$-dimensional Gorenstein toric Fano varieties is at most $2d$. This generalizes Batyrev's conjecture of Picard ranks for smooth toric Fano varieties, which was proved by Casagrande for all $\\mathbb{Q}$-factorial Gorenstein toric Fano varieties. The convex-geometric proof is a generalization of Casagrande's proof and Eikelberg's theory of non-$\\mathbb{Q}$-factorial toric Picard groups, with key ideas from work of Debarre, Øbro, Fujita and the first author. The proof was found using ChatGPT 6.1.",
+  "categories": [
+    "math.AG",
+    "math.CO"
+  ],
+  "submitted": "2026-11-16T13:26:13.000Z",
+  "comments": "1 figure. 10 pages. Comments are welcome!",
+  "pdf": "https://arxiv.org/pdf/2611.21074",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2611.21074"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

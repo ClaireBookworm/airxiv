@@ -1,0 +1,22 @@
+{
+  "id": "2608.30275",
+  "title": "An Explicit Family of Log-Concave Counterexamples to the Gaussian Completely Monotone Conjecture",
+  "authors": [
+    "Jiayang Zou",
+    "Luyao Fan",
+    "Jiayang Gao",
+    "Jia Wang"
+  ],
+  "abstract": "We construct smooth, strictly log-concave counterexamples to the Gaussian completely monotone conjecture in every dimension. In one dimension, they form an explicit family $f_m$ whose signed $m$th entropy derivative at time zero is negative for every sufficiently large $m$; the inequality persists for all sufficiently small positive times. Tensorization with a broad Gaussian factor gives the higher-dimensional examples. The argument is analytic and self-contained. It reduces the sign to a two-frequency entropy calculation on the circle and transfers the resulting asymptotic to the real line through an exact heat-flow formula for Gaussian-windowed Fourier modes. The proof was developed by GPT-5.6 Sol Pro under the authors' guidance.",
+  "categories": [
+    "cs.IT"
+  ],
+  "submitted": "2026-08-31T05:40:52.000Z",
+  "pdf": "https://arxiv.org/pdf/2608.30275",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2608.30275"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

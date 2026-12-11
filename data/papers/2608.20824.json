@@ -1,0 +1,23 @@
+{
+  "id": "2608.20824",
+  "title": "A new lower bound for two-color van der Waerden numbers",
+  "authors": [
+    "Marcelo Campos",
+    "Jacob Fox",
+    "Carl Schildkraut"
+  ],
+  "abstract": "The van der Waerden number $w(k)$ is the smallest positive integer $N$ such that every two-coloring of $\\{1,2,\\ldots,N\\}$ contains a monochromatic $k$-term arithmetic progression. We prove that $w(k) \\geq (1-o(1))k2^{k-1}$ holds for all positive integers $k$. This verifies a conjecture of Erdős. In 1968, Berlekamp proved the same result when $k-1$ is prime. The coloring for general $k$ can be viewed as a product of Berlekamp's colorings for various primes. It was found by ChatGPT 5.6 Sol Pro.",
+  "categories": [
+    "math.CO",
+    "math.NT"
+  ],
+  "submitted": "2026-08-21T07:44:10.000Z",
+  "comments": "5 pages",
+  "pdf": "https://arxiv.org/pdf/2608.20824",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2608.20824"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

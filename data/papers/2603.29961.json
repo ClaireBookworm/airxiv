@@ -1,0 +1,25 @@
+{
+  "id": "2603.29961",
+  "title": "Short proofs in combinatorics and number theory",
+  "authors": [
+    "Boris Alexeev",
+    "Moe Putterman",
+    "Mehtaab Sawhney",
+    "Mark Sellke",
+    "Gregory Valiant"
+  ],
+  "abstract": "We give a triplet of short proofs, each of which answers a question raised by Erdős. The first concerns the small prime factors of $\\binom{n}{k}$, the second concerns whether an additive basis $A$ can always be split into pieces $A_1$ and $A_2$ such that each of $A_i + A_i$ has bounded gaps, and the final concerns whether $\\{αp\\}$ is \"well-distributed\" in the sense introduced by Hlawka and Petersen. In each case, the proof is due entirely to an internal model at OpenAI.",
+  "categories": [
+    "math.CO",
+    "math.NT"
+  ],
+  "submitted": "2026-03-31T16:27:33.000Z",
+  "comments": "6 pages",
+  "pdf": "https://arxiv.org/pdf/2603.29961",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2603.29961"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

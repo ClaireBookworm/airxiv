@@ -1,0 +1,21 @@
+{
+  "id": "2610.26803",
+  "title": "A simplified proof of the FPRAS for counting perfect matchings",
+  "authors": [
+    "Chenghua Liu",
+    "Boning Meng"
+  ],
+  "abstract": "We give a simplified, self-contained proof of OpenAI's FPRAS for counting perfect matchings in general graphs. As in the original proof, we use a restricted Poincaré inequality for two matchings to sample weighted perfect matchings and estimate their total weight. We simplify the proof of this inequality by isolating parts of alternating cycles directly on the original vertex set and controlling the resulting error terms. This avoids the auxiliary vertices and tree constructions used in the original proof. The argument preserves the required parameter bounds and yields the same FPRAS guarantee.",
+  "categories": [
+    "cs.DS",
+    "math.CO"
+  ],
+  "submitted": "2026-10-19T17:46:19.000Z",
+  "pdf": "https://arxiv.org/pdf/2610.26803",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2610.26803"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

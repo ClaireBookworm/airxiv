@@ -1,0 +1,20 @@
+{
+  "id": "2609.21159",
+  "title": "Erdős-Sós via random cyclic orderings",
+  "authors": [
+    "Bryce Frederickson"
+  ],
+  "abstract": "We present a simplified proof of the Erdős-Sós conjecture on trees in graphs, which is based on its recent resolution by GPT-6 Astra. At the same time, we also give another proof of the corresponding conjecture for antidirected trees in digraphs, posed by Addario-Berry, Havet, Linhares Sales, Reed, and Thomassé, and we simplify recent proofs of Kalai's conjecture for tight trees in hypergraphs. Our proof uses the language of random cyclic orderings in order to take advantage of symmetries that were obscured in the original argument, and we hope that the reader will find it intuitive. We also characterize the extremal examples for Kalai's conjecture, and we generalize it to the setting of so-called fully directed $r$-uniform hypergraphs, whose edges are ordered $r$-tuples.",
+  "categories": [
+    "math.CO"
+  ],
+  "submitted": "2026-09-18T00:01:50.000Z",
+  "comments": "15 pages, 3 figures. Added proof of Kalai's conjecture, including characterizing tight examples. Expounded exposition to give more detailed background",
+  "pdf": "https://arxiv.org/pdf/2609.21159",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2609.21159"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

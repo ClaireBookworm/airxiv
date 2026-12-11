@@ -1,0 +1,24 @@
+{
+  "id": "2612.08869",
+  "title": "Minimal Cayley graphs with vanishing independence ratio and large girth",
+  "authors": [
+    "Igor Balla",
+    "Jędrzej Hodor",
+    "Bartłomiej Kielak",
+    "Krzysztof Kosiorowski",
+    "Daniel Král'"
+  ],
+  "abstract": "A Cayley graph is called minimal if it is connected but removing any generator yields a disconnected graph. In the 1990s, Babai conjectured that for any $\\varepsilon > 0$, there exists a minimal Cayley graph on $n$ vertices with independence number at most $\\varepsilon n$. We present a construction of such graphs, which in addition have large girth. We use a semidirect product arising from the action of $\\operatorname{SL}(\\mathbb F_q^2)$ on $\\mathbb F_q^2$ to construct, for infinitely many $d$, a minimal Cayley graph of degree $d$ whose eigenvalues are all greater than $-4d^{7/8}$. To obtain large girth, we combine this construction with a Ramanujan Cayley graph of large girth. The original construction of such graphs, which was based on the semidirect product arising from the action of $\\operatorname{GL}(\\mathbb F_2^r)$ on $\\mathbb F_2^r$, was produced by ChatGPT-6 Astra. We streamlined the produced construction, which led to an improvement of its spectral properties and a more accessible presentation.",
+  "categories": [
+    "math.CO",
+    "math.GR"
+  ],
+  "submitted": "2026-12-05T13:19:15.000Z",
+  "pdf": "https://arxiv.org/pdf/2612.08869",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2612.08869"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

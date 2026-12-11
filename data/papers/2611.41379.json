@@ -1,0 +1,21 @@
+{
+  "id": "2611.41379",
+  "title": "A Simplified Proof of Finite-time Blowup of Navier-Stokes with Smooth Forcing",
+  "authors": [
+    "Zhen Lei",
+    "Xiao Ren"
+  ],
+  "abstract": "We give a self-contained, simplified proof of OpenAI's finite-time blowup result for the three-dimensional incompressible Navier-Stokes equations with smooth forcing (OpenAI, 2026). The solution starts from rest, has bounded kinetic energy and finite dissipation, and develops a Type II singularity at $(t,x)=(1,0)$. The force is smooth and compactly supported, and all its space-time derivatives vanish to arbitrary order there. Our quantitative decay estimate gives a common constant and radius at each derivative order and decay rate. For fixed geometry and margins, both depend only on finite-order bounds on the normalized background fields and weighted stress. A restart near blowup followed by rescaling gives the same Type II rate with smooth nonzero initial data and a uniformly small force. We obtain $E_B=0$ by a finite assembly that replaces the successive corrections and their infinite sum. Our new construction uses an exact mixed exterior flow to balance axial and angular energy and eliminates the main-pulse, steepening and waiting stages. An exact power law and two radially analytic connections join the unforced core to this exterior. They match all five moments and give strictly admissible stress. Two pulse families match this stress in the mean. After initialization, our new formulation replaces the successive pulse corrections of the original construction by a fixed-point problem for the source coefficients on each window of neighboring scale bands. At sufficiently fine scales, Fourier truncation makes the quadratic source map contractive, and its fixed point determines the velocity and pressure corrections on that window. Comparing source coefficients on shared bands near the window centers controls the assembly error. Since only the pulse residual contributes, this bound and the cutoff and tail estimates give the local force estimate.",
+  "categories": [
+    "math.AP"
+  ],
+  "submitted": "2026-11-30T15:18:33.000Z",
+  "comments": "125 pages, 7 figures. This construction is simplified and new",
+  "pdf": "https://arxiv.org/pdf/2611.41379",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2611.41379"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

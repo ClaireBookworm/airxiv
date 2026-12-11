@@ -1,0 +1,22 @@
+{
+  "id": "2608.16040",
+  "title": "Polynomial interpolation and the Waldschmidt constant of points in projective space",
+  "authors": [
+    "Tài Huy Hà",
+    "Aniketh Sivakumar"
+  ],
+  "abstract": "We establish Chudnovsky's Conjecture and, more generally, Demailly's Conjecture for any finite set of points in $\\mathbb{P}^n_k$, where $k$ is an algebraically closed field of characteristic 0. The key idea of passing to positive characteristic, as well as the broad plan of the proof, was suggested by ChatGPT-5.6 Sol. All mathematical arguments and proofs in this paper were developed, written, and verified by the authors.",
+  "categories": [
+    "math.AG",
+    "math.AC"
+  ],
+  "submitted": "2026-08-17T03:09:40.000Z",
+  "comments": "12 pages",
+  "pdf": "https://arxiv.org/pdf/2608.16040",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2608.16040"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

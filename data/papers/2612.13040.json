@@ -1,0 +1,22 @@
+{
+  "id": "2612.13040",
+  "title": "How OpenAI Proved Parity $\\notin$ QAC$^0$ and the State of Quantum Circuit Complexity",
+  "authors": [
+    "Daniel Grier",
+    "Jackson Morris",
+    "Francisca Vasconcelos"
+  ],
+  "abstract": "We present an accessible exposition of OpenAI's recent proof of the long-standing conjecture Parity $\\notin QAC^0$. We begin by motivating the problem, reviewing prior progress, and explaining the significance of its resolution for shallow quantum circuit complexity. We then develop the central ideas underlying the proof, followed by a concise, self-contained formal derivation of the full result. Building on the proof and its techniques, we derive consequences for quantum state preparation and learning, and establish new results on quantum pseudorandomness, classical simulation, and lower bounds for circuit models beyond $QAC^0$. Finally, we examine the limitations of the current techniques, highlighting open problems that suggest promising directions for future research.",
+  "categories": [
+    "quant-ph",
+    "cs.CC"
+  ],
+  "submitted": "2026-12-08T12:12:34.000Z",
+  "pdf": "https://arxiv.org/pdf/2612.13040",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2612.13040"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

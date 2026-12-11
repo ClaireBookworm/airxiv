@@ -1,0 +1,20 @@
+{
+  "id": "2605.22250",
+  "title": "A question on klt type varieties of Han and Jiang",
+  "authors": [
+    "Jihao Liu"
+  ],
+  "abstract": "We prove that being of klt type is not an open condition in flat families of varieties. This answers a question of Han and Jiang. The construction in this paper substantially uses generative AI: the general idea for the counterexample was suggested by ChatGPT Pro 5.5, and the explicit example was found and proved by the Rethlas system.",
+  "categories": [
+    "math.AG"
+  ],
+  "submitted": "2026-05-21T09:56:14.000Z",
+  "comments": "4 pages. AI generated, human verified",
+  "pdf": "https://arxiv.org/pdf/2605.22250",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2605.22250"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "2608.28031",
+  "title": "Beyond the Bethe Approximation of the Permanent",
+  "authors": [
+    "Nima Anari"
+  ],
+  "abstract": "The canonical Bethe approximation gives a deterministic approximation to the permanent of every nonnegative matrix within a factor of $(\\sqrt{2})^n$. We improve the base of this exponential factor: for some absolute constant $c<\\sqrt{2}$, there is a deterministic polynomial-time $c^n$-approximation for the permanent of every nonnegative matrix. This shows that the canonical Bethe guarantee is not a barrier for deterministic approximation of the permanent. The proof augments the Bethe lower bound with a new certificate tailored to matrices on which that lower bound loses nearly the full factor. The author supplied the high-level plan of attack, and the proof was developed in an interaction with ChatGPT 5.6 Sol Pro. The author subsequently verified the results. Codex assisted with proof checking, manuscript assembly, and typesetting.",
+  "categories": [
+    "cs.DS",
+    "math.CO"
+  ],
+  "submitted": "2026-08-28T07:47:23.000Z",
+  "comments": "34 pages. Accompanying Lean 4 formalization: https://github.com/nimaanari/formalization-beyond-bethe. Palomar Registry entry: https://palomar-registry.org/entry?id=PALOMAR-2026-08-29-000006&version=1",
+  "pdf": "https://arxiv.org/pdf/2608.28031",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2608.28031"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

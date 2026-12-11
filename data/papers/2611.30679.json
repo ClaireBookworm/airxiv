@@ -1,0 +1,19 @@
+{
+  "id": "2611.30679",
+  "title": "Equivalence of Cohen generics is hyperfinite",
+  "authors": [
+    "Iian B. Smythe"
+  ],
+  "abstract": "It is shown that the equivalence relation on Cohen generic reals over a countable model of set theory, where two are equivalent if they produce the same generic extension, is hyperfinite, answering a question of the author. The proof uses asymptotic separation and is a digestion of an argument originally produced by GPT-6.",
+  "categories": [
+    "math.LO"
+  ],
+  "submitted": "2026-11-23T13:32:21.000Z",
+  "pdf": "https://arxiv.org/pdf/2611.30679",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2611.30679"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

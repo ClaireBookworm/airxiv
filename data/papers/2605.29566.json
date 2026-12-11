@@ -1,0 +1,21 @@
+{
+  "id": "2605.29566",
+  "title": "Sampling Directed Eulerian Tours in $\\widetilde O(m^{3/2})$ Time",
+  "authors": [
+    "Nima Anari"
+  ],
+  "abstract": "We give a randomized algorithm that samples a nearly uniform Eulerian tour of a directed Eulerian multigraph with $m$ arcs in $\\widetilde O(m^{3/2})$ time. The guarantee is worst-case, applies to arbitrary directed Eulerian multigraphs, and breaks the $mn$-type arborescence-sampling barrier on sparse graphs. The core case is a $2$-in/$2$-out graph. We introduce a new local Markov chain, the flip--repair walk: one step locally splits a tour into two circuits and then chooses uniformly among the local flips that repair the state to one tour. We prove that this walk mixes in nearly linear many steps and implement the walk using a dynamic chord data structure. A pointwise degree-reduction wrapper extends the sampler from this degree-two core to arbitrary degrees while preserving the $\\widetilde O(m^{3/2})$ total running time. The high-level algorithmic plan, the switching-network reduction, and the dynamic data-structure argument were devised by the author. The author conjectured the mixing theorem underlying the analysis, and GPT 5.5 Pro Extended produced its linear-algebra proof. Codex assisted with manuscript assembly and typesetting.",
+  "categories": [
+    "cs.DS",
+    "math.PR"
+  ],
+  "submitted": "2026-05-28T08:17:10.000Z",
+  "comments": "42 pages, 6 figures",
+  "pdf": "https://arxiv.org/pdf/2605.29566",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2605.29566"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

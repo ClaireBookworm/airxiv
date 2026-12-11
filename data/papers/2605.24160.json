@@ -1,0 +1,20 @@
+{
+  "id": "2605.24160",
+  "title": "On the binary digits of the Erdős-Borwein constant",
+  "authors": [
+    "John M. Campbell"
+  ],
+  "abstract": "In a landmark paper on arithmetical properties of Lambert series, Erdős proved that $\\sum_{n=1}^{\\infty} \\frac{1}{2^{n} - 1}$ is irrational. This value $E$ is now referred to as the Erdős-Borwein constant. Crandall, in 2012, studied properties of the base-2 expansion of this constant, and left the following as an open problem: Does the string $11$ occur infinitely often in the base-2 expansion of $E$? This open problem was also subsequently noted by Shallit. We succeed in introducing a full proof that solves Crandall's problem in the affirmative. Our proof combines a congruence construction in the spirit of Erdős and an estimate due to Alford, Granville, and Pomerance for the counting function for primes in arithmetic progressions. Our argument was developed through extensive interactions with GPT-5.5 Pro.",
+  "categories": [
+    "math.NT"
+  ],
+  "submitted": "2026-05-22T19:29:46.000Z",
+  "comments": "Submitted for publication",
+  "pdf": "https://arxiv.org/pdf/2605.24160",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2605.24160"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

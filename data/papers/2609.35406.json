@@ -1,0 +1,21 @@
+{
+  "id": "2609.35406",
+  "title": "Finite-Time Blowup for Navier-Stokes with Smooth Forcing, Part I: Construction of Self-Similar Solutions with Admissible Stress and Flat Remainder",
+  "authors": [
+    "Zhen Lei",
+    "Xiao Ren"
+  ],
+  "abstract": "This paper gives a readable and accessible version of the profile-construction part of OpenAI's manuscript \"Finite Time Blowup for Navier-Stokes\". We regard OpenAI's work as a major advance on the Navier-Stokes Millennium Prize Problem. We construct an axisymmetric leading flow that is regular at the axis and sum its lower-order corrections to obtain an approximately self-similar background field. Its Navier-Stokes residual consists of a divergence-form term and a remainder vanishing to infinite order in $1-t$ on fixed similarity sectors. The associated stress and radial shear satisfy the admissible cone condition. The stress need not be small. We introduce a new linear model that provides a clearer explanation of the inner core construction. The cancellation of the divergence-form residual by oscillatory pulses is treated in the companion paper \"Finite-Time Blowup for Navier-Stokes with Smooth Forcing, Part II: Residual Correction via Oscillatory Pulses\" (arXiv:2611.06869). We claim no original mathematical contribution.",
+  "categories": [
+    "math.AP"
+  ],
+  "submitted": "2026-09-28T15:27:16.000Z",
+  "comments": "We have reduced the length of the paper from 245 to 182 pages. We claim no original mathematical contribution",
+  "pdf": "https://arxiv.org/pdf/2609.35406",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2609.35406"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

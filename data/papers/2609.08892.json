@@ -1,0 +1,20 @@
+{
+  "id": "2609.08892",
+  "title": "The hyperfinite II_1 factor is not quasidiagonal",
+  "authors": [
+    "Narutaka Ozawa"
+  ],
+  "abstract": "We construct an MF C*-algebra A such that the spatial tensor product of A and the hyperfinite II_1 factor R contains a proper isometry. Consequently, stable finiteness of C*-algebras is not stable under tensor product and the hyperfinite II_1 factor is not a quasidiagonal C*-algebra. The C*-algebra A is non-simple and has only non-faithful tracial states. This result was obtained using OpenAI's Chat GPT Pro 6.0.",
+  "categories": [
+    "math.OA"
+  ],
+  "submitted": "2026-09-08T15:31:26.000Z",
+  "comments": "4 pages",
+  "pdf": "https://arxiv.org/pdf/2609.08892",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2609.08892"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

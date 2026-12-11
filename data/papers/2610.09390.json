@@ -1,0 +1,25 @@
+{
+  "id": "2610.09390",
+  "title": "Regular simple nuclear C*-algebras",
+  "authors": [
+    "Samuel Evington",
+    "Shanshan Hua",
+    "Christopher Schafhauser",
+    "Apurva Seth",
+    "Aaron Tikuisis",
+    "Stuart White"
+  ],
+  "abstract": "We prove Z-stability for all simple, separable, pure, nuclear C*-algebras. Combining this with very recent work of Thiel completes the proof of the Toms-Winter conjecture. We do this through the framework of II_1 factorial tracially complete C*-algebras. We characterise regularity for these algebras in various terms. In particular they are regular if and only if they have real rank zero and the Murray-von Neumann equivalence classes of projections correspond to continuous affine functions from the designated traces to [0,1]. As an application of our analysis of ultrapowers of tracial completions, we show simple pure C*-algebras whose quasitraces are traces are K-stable. In the amenable setting we give a local quantisation result, a la Popa, for II_1 factorial amenable tracially complete C*-algebras, which obtains hyperfiniteness from regularity conditions. Our Z-stability results follow from this together with a theorem of Matui and Sato. An initial version of an essential lemma in the Bauer trace simplex case was obtained from ChatGPT Astra.",
+  "categories": [
+    "math.OA"
+  ],
+  "submitted": "2026-10-07T03:48:50.000Z",
+  "comments": "70 pages",
+  "pdf": "https://arxiv.org/pdf/2610.09390",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2610.09390"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

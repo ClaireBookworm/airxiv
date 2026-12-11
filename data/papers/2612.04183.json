@@ -1,0 +1,21 @@
+{
+  "id": "2612.04183",
+  "title": "An improved upper bound for acute sets",
+  "authors": [
+    "Balázs Gerencsér",
+    "Viktor Harangi"
+  ],
+  "abstract": "What is the largest cardinality of a set of points in $\\mathbb R^d$ determining only acute angles? For $d\\ge4$, the upper bound $2^d-1$ following from Danzer and Grünbaum's 1962 theorem has remained unimproved for over sixty years. This paper proves the upper bound \\[ 2^d\\left(1-\\frac{c}{d \\log(d+1)} \\right) \\] for an absolute constant $c>0$. Our proof establishes a quantitative stability property of the original packing argument of Danzer and Grünbaum: sets that come sufficiently close to attaining their bound must be both approximately centrally symmetric and well spread in every direction. We show that these two properties are incompatible with strict acuteness. The proof was developed through a discussion with ChatGPT.",
+  "categories": [
+    "math.MG",
+    "math.CO"
+  ],
+  "submitted": "2026-12-02T17:10:11.000Z",
+  "pdf": "https://arxiv.org/pdf/2612.04183",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2612.04183"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

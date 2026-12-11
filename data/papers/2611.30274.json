@@ -1,0 +1,20 @@
+{
+  "id": "2611.30274",
+  "title": "OpenAI's proof of the local smoothing conjecture: A harmonic analytic perspective",
+  "authors": [
+    "Xiangyu Wang"
+  ],
+  "abstract": "This note presents OpenAI's proof of the local smoothing conjecture. It is written for harmonic analysts who may be new to quaternionic Monge--Ampère equations. We introduce the quaternionic Hessian and explain how the associated determinant equation leads to the critical annular estimate.",
+  "categories": [
+    "math.CA"
+  ],
+  "submitted": "2026-11-23T08:30:50.000Z",
+  "comments": "Revised using Claude",
+  "pdf": "https://arxiv.org/pdf/2611.30274",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2611.30274"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

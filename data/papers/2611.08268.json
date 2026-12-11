@@ -1,0 +1,21 @@
+{
+  "id": "2611.08268",
+  "title": "A Note on the OpenAI Construction of Counterexamples to the Kaplansky Direct-Finiteness Conjecture",
+  "authors": [
+    "Andrei Jaikin-Zapirain"
+  ],
+  "abstract": "We give a human-readable exposition of OpenAI's construction of a group algebra in characteristic two that is not directly finite. We then adapt the argument to show that, for every prime $p$, there exists a hyperbolic group $G_p$ such that $\\mathbb{F}_p[G_p]$ is not directly finite.",
+  "categories": [
+    "math.GR",
+    "math.RA"
+  ],
+  "submitted": "2026-11-05T16:40:14.000Z",
+  "comments": "32 pages",
+  "pdf": "https://arxiv.org/pdf/2611.08268",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2611.08268"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

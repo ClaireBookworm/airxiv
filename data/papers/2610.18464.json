@@ -1,0 +1,21 @@
+{
+  "id": "2610.18464",
+  "title": "Lie groups are countably representable",
+  "authors": [
+    "Nicolas Monod",
+    "Andreas Thom"
+  ],
+  "abstract": "We prove that every Lie group can be realized by permutations of a countable set, answering a classical question of Ulam. The key deformation construction originated in an argument produced by OpenAI's GPT 6 Astra during extended mathematical discussions.",
+  "categories": [
+    "math.GR"
+  ],
+  "submitted": "2026-10-13T14:29:49.000Z",
+  "comments": "12 pages, no figures",
+  "pdf": "https://arxiv.org/pdf/2610.18464",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2610.18464"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

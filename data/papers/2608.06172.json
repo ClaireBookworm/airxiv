@@ -1,0 +1,21 @@
+{
+  "id": "2608.06172",
+  "title": "Approximating spin systems on planar graphs",
+  "authors": [
+    "Heng Guo",
+    "Xinyuan Zhang"
+  ],
+  "abstract": "We show that the hard-core partition function admits a fully polynomial-time randomised approximation scheme (FPRAS) on planar graphs when the activity is a sufficiently small constant. In contrast, we show that for any constant $q\\ge 4$, approximately counting $q$-colourings in planar graphs is NP-hard. We also give a complete characterisation of when an FPRAS exists for a sufficiently small external field for 2-spin systems on planar graphs. The main ideas of all proofs were found using GPT-5.6 Sol Ultra.",
+  "categories": [
+    "cs.DS"
+  ],
+  "submitted": "2026-08-06T15:38:08.000Z",
+  "comments": "16 pages. v2: update a connection with [LO25], fix Cref issue",
+  "pdf": "https://arxiv.org/pdf/2608.06172",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2608.06172"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

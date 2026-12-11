@@ -1,0 +1,21 @@
+{
+  "id": "2612.14051",
+  "title": "A simplified version of OpenAI's proof of the Deligne--Drinfeld conjecture",
+  "authors": [
+    "Benjamin Enriquez",
+    "Leila Schneps"
+  ],
+  "abstract": "The Deligne-Drinfeld conjecture was recently proved by OpenAI; later, Willwacher (arXiv:2610.15592) proposed a simplification of this proof consisting in two parts, of which we propose an alternative version. Regarding the first part, our argument, inspired by the OpenAI paper,is based on a Lie subalgebra $T_4$ over $\\mathbb{F}_2$ of the Lie algebra of primitive elements in $U\\mathfrak t_4$ (where $\\mathfrak t_4$ is the infinitesimal braid Lie algebra with four strands) equipped with a certain decreasing filtration (the 'u-filtration'), and an elementary computation in a suitable quotient of the associated graded Lie algebra. For the second part, we adapt an argument from the first version of Willwacher's paper.",
+  "categories": [
+    "math.QA"
+  ],
+  "submitted": "2026-12-08T22:28:44.000Z",
+  "comments": "12 pages",
+  "pdf": "https://arxiv.org/pdf/2612.14051",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2612.14051"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

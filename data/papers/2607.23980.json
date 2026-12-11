@@ -1,0 +1,25 @@
+{
+  "id": "2607.23980",
+  "title": "Sharp small-deviation inequalities for sums of independent nonnegative random variables",
+  "authors": [
+    "Weibo Fu",
+    "Yanjun Han",
+    "Guanyang Wang",
+    "Jun Yan",
+    "Peng Zhang",
+    "Zhengqing Zhou"
+  ],
+  "abstract": "Let $(X_1,\\ldots,X_n)$ be independent nonnegative random variables with $\\mathbb{E} X_i\\le1$, and write $S=\\sum_iX_i$. For $δ>0$, we prove that \\[ \\mathbb{P}\\left(S<\\mathbb{E} S+δ\\right)\\ge b_{n,δ}, \\] where $b_{n,δ}=δ(n/(n+δ))^n$ for $0<δ<1$ and $b_{n,δ}=(1-1/(n+δ))^n$ for $δ\\ge1$. The bound is sharp for every $n$ and $δ\\ge 1$. In particular, since $b_{n,δ} \\ge e^{-1}$ for $δ\\ge 1$, our result proves Feige's conjecture [Feige, 2004] in the affirmative for $δ\\ge 1$. The proof is found by ChatGPT 5.6 Pro. It combines the exact Dirichlet calibration theorem of Vlassis and Thomas [Vlassis and Thomas, 2026], which resolves Gaffke's conjecture in statistics, with results in convex geometry including Grünbaum's centroid theorem [Grünbaum, 1960] and its generalization by Letwin and Yaskin [Letwin and Yaskin, 2024].",
+  "categories": [
+    "math.PR",
+    "math.CO"
+  ],
+  "submitted": "2026-07-27T04:06:33.000Z",
+  "pdf": "https://arxiv.org/pdf/2607.23980",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2607.23980"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

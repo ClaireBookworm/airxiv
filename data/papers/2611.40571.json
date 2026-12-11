@@ -1,0 +1,22 @@
+{
+  "id": "2611.40571",
+  "title": "Optimal Matrix Completion",
+  "authors": [
+    "Emaan Hariri"
+  ],
+  "abstract": "Convex relaxation achieves the information-theoretic sampling rate for exact matrix completion. Under standard incoherence and independent Bernoulli sampling, we prove that nuclear-norm minimization attains the minimax rate of $Θ(μr n\\log n)$ expected observations for $n\\times n$ matrices of rank $r$ and incoherence at most $μ$ when $μr\\log n=o(n)$. Our upper bound also applies to rectangular matrices. Nuclear-norm minimization exactly recovers any fixed real $n_1\\times n_2$ matrix of rank $r$ and incoherence at most $μ$ with high probability from $O(μr\\max\\{n_1,n_2\\}\\log(n_1+n_2))$ expected observations. In the square case, this removes the extra $\\log(μr)$ factor in Ding and Chen's guarantee. The proof uses trace moments on a single observation mask to control both the tangent-space sampling error and a finite polynomial certificate. For the lower bound, we adapt Candès and Tao's missed-row argument to give a matching bound for every randomized estimator. Both bounds are verified in Lean, with the proofs and audit scripts available on GitHub (https://github.com/ehariri/optimal-matrix-completion/tree/v1.0.0). The formalization and this paper were developed with assistance from GPT 6.2 Astra, Claude Fable 5.2, and Gemini 4 (Carbon and Neon).",
+  "categories": [
+    "cs.IT",
+    "math.OC",
+    "math.ST"
+  ],
+  "submitted": "2026-11-30T06:54:49.000Z",
+  "comments": "15 pages. Corrected related-work citations, clarified the discussion of Theorem 1.7 of Candes and Tao, and updated the acknowledgments",
+  "pdf": "https://arxiv.org/pdf/2611.40571",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2611.40571"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

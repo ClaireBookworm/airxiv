@@ -1,0 +1,20 @@
+{
+  "id": "2611.29056",
+  "title": "Note on OpenAI's proof of the base of Lagrangian fibrations",
+  "authors": [
+    "Yoon-Joo Kim"
+  ],
+  "abstract": "OpenAI proved that every Lagrangian fibration of a compact hyper-Kähler manifold has a base $\\mathbb P^n$. This expository note summarizes the last section of their paper.",
+  "categories": [
+    "math.AG"
+  ],
+  "submitted": "2026-11-21T21:36:22.000Z",
+  "comments": "19 pages. Resolved the TexLive 2025/2026 incompatibility issue; no change on contents",
+  "pdf": "https://arxiv.org/pdf/2611.29056",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2611.29056"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

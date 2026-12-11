@@ -1,0 +1,21 @@
+{
+  "id": "2509.03065",
+  "title": "Mathematical research with GPT-5: a Malliavin-Stein experiment",
+  "authors": [
+    "Charles-Philippe Diez",
+    "Luis da Maia",
+    "Ivan Nourdin"
+  ],
+  "abstract": "On August 20, 2025, GPT-5 was reported to have solved an open problem in convex optimization. Motivated by this episode, we conducted a controlled experiment in the Malliavin--Stein framework for central limit theorems. Our objective was to assess whether GPT-5 could go beyond known results by extending a \\emph{qualitative} fourth-moment theorem to a \\emph{quantitative} formulation with explicit convergence rates, both in the Gaussian and in the Poisson settings. To the best of our knowledge, the derivation of such quantitative rates had remained an open problem, in the sense that it had never been addressed in the existing literature. The present paper documents this experiment, presents the results obtained, and discusses their broader implications.",
+  "categories": [
+    "math.PR"
+  ],
+  "submitted": "2025-09-03T06:50:47.000Z",
+  "pdf": "https://arxiv.org/pdf/2509.03065",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2509.03065"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

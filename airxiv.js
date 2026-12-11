@@ -165,7 +165,7 @@ function homePage(papers) {
   const labs = {};
   for (const p of papers) for (const l of p.labs || []) labs[l] = (labs[l] || 0) + 1;
   const labList = Object.keys(labs).length ? `
-<h2>Labs</h2>
+<h2>Collections</h2>
 <ul>${Object.entries(labs).sort((a, b) => b[1] - a[1]).map(([l, k]) => `
   <li><a href="${listUrl(slug(l))}">${esc(l)}</a> (<a href="${listUrl(slug(l))}">recent</a>)<span class="count">${k} paper${k === 1 ? '' : 's'}</span></li>`).join('')}
 </ul>` : '';
@@ -185,7 +185,7 @@ function entry(p, n) {
   <div class="list-authors"><span class="descriptor">Authors:</span> ${authorLinks(p)}</div>
   ${p.comments ? `<div class="list-comments mathjax"><span class="descriptor">Comments:</span> ${esc(p.comments)}</div>` : ''}
   <div class="list-subjects"><span class="descriptor">Subjects:</span> ${subjects(p)}</div>
-  ${p.labs ? `<div class="list-subjects"><span class="descriptor">Lab:</span> ${labLinks(p)}</div>` : ''}
+  ${p.labs ? `<div class="list-subjects"><span class="descriptor">Collection:</span> ${labLinks(p)}</div>` : ''}
 </div></dd>`;
 }
 
@@ -245,7 +245,7 @@ function absPage(p, prev, next) {
     <div class="metatable"><table>
       ${p.comments ? `<tr><td class="tablecell label">Comments:</td><td class="tablecell comments mathjax">${esc(p.comments)}</td></tr>` : ''}
       <tr><td class="tablecell label">Subjects:</td><td class="tablecell subjects">${subjects(p)}</td></tr>
-      ${p.labs ? `<tr><td class="tablecell label">Lab:</td><td class="tablecell">${labLinks(p)}</td></tr>` : ''}
+      ${p.labs ? `<tr><td class="tablecell label">Collection:</td><td class="tablecell">${labLinks(p)}</td></tr>` : ''}
       ${p.doi ? `<tr><td class="tablecell label">DOI:</td><td class="tablecell"><a href="https://doi.org/${esc(p.doi)}">${esc(p.doi)}</a></td></tr>` : ''}
       <tr><td class="tablecell label">Cite as:</td><td class="tablecell arxivid"><a href="${absUrl(p)}">arXiv:${esc(p.id)}</a> [${esc(prim)}]</td></tr>
     </table></div>

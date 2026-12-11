@@ -1,0 +1,21 @@
+{
+  "id": "2610.10514",
+  "title": "$\\exists \\mathbb{R} \\subseteq \\textsf{CH}$",
+  "authors": [
+    "Alex Meiburg"
+  ],
+  "abstract": "The existential theory of the reals asks whether polynomial constraints with integer coefficients have a real solution. We give a proof placing this problem in the counting hierarchy. The first argument is intended to expose the essential steps, and a separate analysis lowers the bound to $\\exists \\mathbb{R}\\subseteq\\textsf{BPP}^{\\textsf C_3\\textsf P}\\subseteq\\textsf C_4\\textsf P$, the fourth level of the hierarchy. For each fixed $w$, sentences with $w$ alternating real quantifier blocks lie in $\\textsf C_{9w+17}\\textsf P$. We then treat exact semidefinite feasibility, PosSLP, square-root sum, geometric real counting, Euler characteristic, and complex feasibility in separate applications. The corresponding bounds include $\\textsf{BPP}^{\\textsf C_2\\textsf P}$ for general SDP, $\\textsf{BPP}^{\\textsf{PP}}\\cap\\textsf{P}^{\\textsf{NP}^{\\textsf{PP}}}$ for PosSLP and square-root sum, and $\\textsf{FP}^{\\textsf C_4\\textsf P}$ for total geometric real counting. Note: These proofs were discovered by ChatGPT after a series of conversations ending on September 29th 2026. A group of researchers has been working to digest the proof, and while the most essential arguments appear correct, we are endeavoring to give this result the treatment it deserves and a proper exposition and development to benefit of the community. However, on October 6th, OpenAI released a very similar result, with a slightly weaker bound. While we work to improve our exposition of this proof, the current version has been uploaded as a service to the community to compare the different proof techniques. While the listed author takes responsibility that the proofs appear to be correct, he has not played a nontrivial role in developing them, and believes the human value will be in good exposition and canonicalization of the results.",
+  "categories": [
+    "cs.CC",
+    "cs.CG"
+  ],
+  "submitted": "2026-10-07T17:54:28.000Z",
+  "comments": "114 pages",
+  "pdf": "https://arxiv.org/pdf/2610.10514",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2610.10514"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "2609.18727",
+  "title": "Counterexample to a Proposed Capacity Characterization of the Relay Channel",
+  "authors": [
+    "Chun Hei Michael Shiu"
+  ],
+  "abstract": "We present a counterexample to the relay channel capacity characterization proposed in a recent work, which is based on properties of typical sequences. The counterexample uses a binary relay channel with a noiseless source-destination component and binary symmetric relay links. An achievable scheme exceeds the proposed capacity characterization, thereby disproving the characterization of the capacity for general relay channels. We highlight that the counterexample is obtained with the assistance of ChatGPT-6 Astra and the proofs are simplified with human effort.",
+  "categories": [
+    "cs.IT"
+  ],
+  "submitted": "2026-09-16T14:27:11.000Z",
+  "comments": "10 pages, 2 figures",
+  "pdf": "https://arxiv.org/pdf/2609.18727",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2609.18727"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

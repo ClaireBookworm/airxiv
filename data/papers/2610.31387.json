@@ -1,0 +1,21 @@
+{
+  "id": "2610.31387",
+  "title": "Lower bounds on Steklov eigenfunctions for a class of curvilinear polygons",
+  "authors": [
+    "Jeffrey Galkowski",
+    "Ruoyu P. T. Wang"
+  ],
+  "abstract": "Steklov eigenfunctions, $\\{φ_{σ_j}\\}_{j=0}^\\infty$, are the eigenfunctions of the Dirichlet to Neumann map on a bounded domain with eigenvalue $σ_j$. This paper considers Steklov eigenfunctions and eigenvalues on a family of curvilinear polygons, $Ω_α$ whose boundaries are smooth away from a single corner of angle $α$. We (i) prove optimal lower bounds on the decay of the harmonic extension, $u_{σ_j}$, of $φ_{σ_j}$ away from the boundary of $Ω_α$ and (ii) give optimal lower bounds on the degree to which the high energy Steklov spectrum of $Ω_α\\setminus H_1$ may differ from that of $Ω_α\\setminus H_0$ when $H_1$ and $H_0$ are isometric. This shows that the corresponding estimates in recent work by the authors together with Malagutti are optimal. The proof in this paper was obtained through an interaction with ChatGPT 6 Astra: While writing the work with Malagutti, the authors became curious about optimal error bounds for the difference between the Steklov spectra on a curvilinear polygon, $P$, and the spectrum of any operator which knows only local information about $\\partial P$. The authors suggested to ChatGPT to remove two isometric, smooth domains from a curvilinear polygon. ChatGPT suggested the ideas for a proof based on a regularized trace and the singularity in the kernel of the DtN map near a corner. The authors then suggested a simpler, conformal approach, the method for handling small angles, and the idea to obtain lower bounds on Steklov eigenfunctions. The paper is entirely written by the authors and the argument has been significantly modified, clarified, and simplified from the ChatGPT ideas.",
+  "categories": [
+    "math.SP",
+    "math.AP"
+  ],
+  "submitted": "2026-10-22T14:53:16.000Z",
+  "pdf": "https://arxiv.org/pdf/2610.31387",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2610.31387"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

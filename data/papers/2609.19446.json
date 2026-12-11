@@ -1,0 +1,20 @@
+{
+  "id": "2609.19446",
+  "title": "$H\\mathbb{Z}/4$ is not an $\\mathbb{E}_2$-Thom Spectrum over the $2$-Complete Sphere Spectrum",
+  "authors": [
+    "Mattie Ji"
+  ],
+  "abstract": "For any prime number $p$, the classic Hopkins-Mahowald theorem asserts that $H\\mathbb{Z}/p$ is an $\\mathbb{E}_2$-Thom spectrum over the $p$-complete sphere spectrum. Kitchloo extended this result to show that $H\\mathbb{Z}/p^k$ is an $\\mathbb{E}_2$-Thom spectrum over the $p$-local sphere spectrum, except for the case when $(p, k) = (2, 2)$. We solve the remaining case by showing that $H\\mathbb{Z}/4$ is not an $\\mathbb{E}_2$-Thom spectrum over the $2$-complete sphere spectrum, and consequently the $2$-local sphere spectrum. This work was developed with substantial assistance from GPT-5.6 Sol and GPT-6 Astra, and an early draft was subsequently reviewed using Claude Fable 5.1.",
+  "categories": [
+    "math.AT"
+  ],
+  "submitted": "2026-09-16T21:27:36.000Z",
+  "comments": "17 pages",
+  "pdf": "https://arxiv.org/pdf/2609.19446",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2609.19446"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

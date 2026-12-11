@@ -1,0 +1,22 @@
+{
+  "id": "2609.13359",
+  "title": "Medvedev logic is undecidable",
+  "authors": [
+    "Rodrigo Nicolau Almeida",
+    "Søren Brinck Knudstorp"
+  ],
+  "abstract": "We show that Medvedev's logic of finite problems, a well-known superintuitionistic logic, is undecidable. The key method is a reduction from the periodic tiling problem to non-theoremhood in Medvedev's logic. This settles a longstanding open problem. Using similar techniques, but reducing instead to the ordinary tiling problem, we likewise obtain undecidability of Skvortsov's logic of infinite problems, and the fact that the two logics are distinct -- in fact, they are separated by any aperiodic tiling of the plane. Due to the fact that Medvedev's logic figures in so many different areas, these results have implications for several fields -- for example, the study of schematic fragments of logics such as propositional dependence logic, or the study of internal logics of toposes. The core idea and technical work of the undecidability proof were obtained using ChatGPT Sol 5.6, and formally verified in Lean by Claude Opus 5. A detailed methodology section outlines how such results were obtained.",
+  "categories": [
+    "math.LO",
+    "cs.LO"
+  ],
+  "submitted": "2026-09-11T17:49:49.000Z",
+  "comments": "32 pages; main result obtained via LLM (see methodology section)",
+  "pdf": "https://arxiv.org/pdf/2609.13359",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2609.13359"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

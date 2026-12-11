@@ -1,0 +1,23 @@
+{
+  "id": "2609.25000",
+  "title": "Don't mind the gap: Absolutely Continuous Edge Spectrum in a Mobility Gap",
+  "authors": [
+    "Simon Becker",
+    "Mengxuan Yang"
+  ],
+  "abstract": "We study the edge spectrum of two-dimensional lattice Hamiltonians and magnetic Schrödinger operators in a mobility gap, an energy interval in which the bulk spectrum is potentially localized rather than necessarily absent. Under suitable localization and boundary assumptions, we prove that a constant nonzero bulk topological index implies that the entire interval belongs to the absolutely continuous spectrum of the corresponding half-space operator. The absolutely continuous spectral multiplicity is bounded below by the absolute value of the index at almost every energy in the interval. The first version of the auxiliary-space cut construction in Section 2.3 was generated using ChatGPT 6.",
+  "categories": [
+    "math-ph",
+    "cond-mat.dis-nn",
+    "cond-mat.mtrl-sci",
+    "math.SP"
+  ],
+  "submitted": "2026-09-21T17:59:29.000Z",
+  "pdf": "https://arxiv.org/pdf/2609.25000",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2609.25000"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

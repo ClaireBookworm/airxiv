@@ -1,0 +1,21 @@
+{
+  "id": "2611.13281",
+  "title": "Constant query LCCs over the reals",
+  "authors": [
+    "Zeev Dvir"
+  ],
+  "abstract": "This note describes a new construction, found by ChatGPT Astra, of constant query Locally Correctable Codes (LCCs) over the real numbers. Prior constructions of constant query LCCs were exclusive to fields of positive characteristic and were conjectured not to exist over the reals. The construction uses low degree polynomial evaluations over an integer grid, together with a novel sampling procedure which outputs, for a given grid point $P$, a random quadratic curve through $P$ which intersects the grid in many other points (the decoding queries). The sampler is `smooth' in the sense that no grid point is queried with high probability. These codes have the additional property that the queried locations (the curve/grid intersections) are all nearby grid points.",
+  "categories": [
+    "cs.CC",
+    "math.CO"
+  ],
+  "submitted": "2026-11-09T21:46:31.000Z",
+  "comments": "11 pages",
+  "pdf": "https://arxiv.org/pdf/2611.13281",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2611.13281"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

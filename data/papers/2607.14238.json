@@ -1,0 +1,24 @@
+{
+  "id": "2607.14238",
+  "title": "Online Beck--Fiala Down to Logarithmic Sparsity",
+  "authors": [
+    "Dylan J. Altschuler",
+    "Konstantin Tikhomirov"
+  ],
+  "abstract": "The celebrated (offline) Beck--Fiala conjecture asserts that every matrix $A\\in\\{0,1\\}^{n\\times T}$ with at most $d$ nonzero entries in each column has discrepancy $O(\\sqrt d)$. In this note, we consider the {\\it online} version of the conjecture. For every fixed $η>0$, we give a randomized online algorithm that achieves $O_η(\\sqrt d)$ prefix discrepancy for every fixed sequence of $d$-sparse vectors $a_t\\in[-1,1]^n$, except with probability at most \\[ C_ηT\\exp\\left[-\\frac{c_ηd}{\\log^{2+η}(ed)}\\right]. \\] In particular, this gives an optimal $O(\\sqrt d)$ discrepancy upper bound for $d\\geq C_η(\\log T)(\\log\\log T)^{2+η}$. This range of sparsity is optimal up to $\\log\\log T$ factors. The result also resolves in strong form the {\\it online Spencer problem}, corresponding to the case $d = n$. The algorithm is based on a compactly supported Metropolis walk, constructed by combining ideas from several recent works on online vector balancing. The proof was generated in conversation with ChatGPT 5.6 Pro; the authors provided high-level guidance in several rounds of prompting, followed by manual checking and rewriting of the proof.",
+  "categories": [
+    "math.CO",
+    "cs.DM",
+    "cs.DS",
+    "math.PR"
+  ],
+  "submitted": "2026-07-15T18:01:43.000Z",
+  "comments": "Minor revision - simplified proof and significantly expanded the exposition",
+  "pdf": "https://arxiv.org/pdf/2607.14238",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2607.14238"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

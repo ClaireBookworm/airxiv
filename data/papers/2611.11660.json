@@ -1,0 +1,24 @@
+{
+  "id": "2611.11660",
+  "title": "On sinks and mirrors",
+  "authors": [
+    "Mingyuan Hu",
+    "Vivek Shende"
+  ],
+  "abstract": "Given a full rank sink recurrent cluster $\\mathcal{A}$ variety, we prove that its wrapped Fukaya category is equivalent to the category of coherent sheaves on a stacky elaboration of the dual Fock-Goncharov cluster $\\mathcal{X}$ variety. In particular, braid varieties for a semisimple group are mirror to the braid varieties for the Langlands dual group. Another example: for compact surfaces with no interior marked points, a least one marked point on each boundary component, and at least two marked points in total, the Fock-Goncharov moduli for SL(2) and PGL(2) are homologically mirror. The results were obtained in communion with ChatGPT Astra.",
+  "categories": [
+    "math.SG",
+    "math.AG",
+    "math.CO",
+    "math.RT"
+  ],
+  "submitted": "2026-11-08T22:33:43.000Z",
+  "comments": "64 pages, 1 figure",
+  "pdf": "https://arxiv.org/pdf/2611.11660",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2611.11660"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}

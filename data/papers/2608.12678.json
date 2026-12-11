@@ -1,0 +1,21 @@
+{
+  "id": "2608.12678",
+  "title": "On the Gap of Finite Posets",
+  "authors": [
+    "Alireza Haqi"
+  ],
+  "abstract": "Let $P$ be a finite nonempty poset with $n$ elements, let $f:P\\to\\{1,\\ldots,n\\}$ be a uniformly random order-preserving bijection, and put $h_P(x)=\\mathbb{E}[f(x)]$. Aires and Kahn (2025) introduced $\\operatorname{gap}(P)$ as the largest difference between consecutive values in the ordered list consisting of $0$, $n+1$, and all the expected ranks $h_P(x)$. Write ${w}(P)$ for the largest size of a pairwise incomparable subset. We prove three results. First, we prove a weighted strengthening of an ideal inequality conjectured by Kahn and obtain the explicit gap-width bound $\\operatorname{gap}(P)\\le 2 {w}(P)-1$. Second, for every $L>0$ we construct a width-two poset such that the expected-rank list of every maximal chain has a gap of at least $L$, with $0$ and $|P|+1$ added as endpoints. Finally, for every $r\\in\\mathbb{N}$, we construct a poset $P_r$ for which the relative order induced on every nonempty selected set $X$ has base-two entropy below $3|X|$, while $\\operatorname{gap}(P_r)\\ge(3/2)^r$. Thus the gap can be arbitrarily large while the induced order on every selected set has relatively small entropy. The key ideas behind all three results were found by ChatGPT 5.6 Sol.",
+  "categories": [
+    "math.CO",
+    "cs.DM"
+  ],
+  "submitted": "2026-08-13T00:27:56.000Z",
+  "comments": "25 pages, 4 figures",
+  "pdf": "https://arxiv.org/pdf/2608.12678",
+  "links": {
+    "arXiv": "https://arxiv.org/abs/2608.12678"
+  },
+  "labs": [
+    "OpenAI math"
+  ]
+}
