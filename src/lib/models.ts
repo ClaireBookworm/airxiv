@@ -31,7 +31,16 @@ export function modelDisclosure(json: string): { label: string; linksHtml: strin
   const names = parseModels(json);
   if (!names.length) return null;
   const links = names.map((name) =>
-    `<a href="/search/?searchtype=model&amp;query=${encodeURIComponent(name)}">${escHtml(name)}</a>`
+    `<a title="Search by AI model" href="/search/?searchtype=model&amp;query=${encodeURIComponent(name)}">${escHtml(name)}</a>`
   );
   return { label: names.length === 1 ? 'AI model' : 'AI models', linksHtml: links.join(', ') };
+}
+
+// Keep model links outside the author element and all citation/export fields.
+export function renderByline(models: ReturnType<typeof modelDisclosure>, authorsHtml: string): string {
+  const credit = models
+    ? `<span class="model-credit" role="group" aria-label="${models.label}">${models.linksHtml}</span>`
+    : '';
+  const authors = authorsHtml ? `<span class="authors">${authorsHtml}</span>` : '';
+  return credit + authors;
 }

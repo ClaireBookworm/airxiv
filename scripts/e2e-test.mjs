@@ -577,10 +577,19 @@ async function run() {
   const modelLink = 'searchtype=model&amp;query=' + encodeURIComponent(model);
   const metadata = abs.split('<div class="metatable">')[1]?.split('</table>')[0];
   assert.ok(metadata?.includes('AI models:') && metadata.includes(modelLink));
-  assert.ok(!abs.split('<blockquote class="abstract">')[0].includes(modelLink));
+  function checkByline(html, className) {
+    const byline = html.split(`<div class="${className}">`)[1]?.split('</div>')[0];
+    assert.ok(byline?.includes(modelLink));
+    assert.ok(byline.indexOf(modelLink) < byline.indexOf('searchtype=author'));
+    assert.ok(byline.includes('Second model') && !byline.includes('(AI model'));
+    assert.ok(!byline.split('<span class="authors">')[1].includes(modelLink));
+  }
+  checkByline(abs, 'paper-credits');
+  assert.deepEqual([...abs.matchAll(/name="citation_author" content="([^"]+)"/g)].map((m) => m[1]),
+    ['Alan Turing', 'Ada Lovelace']);
   const results = await (await req(jar, `/search/?searchtype=model&query=${encodeURIComponent(model)}`)).text();
   assert.ok(results.includes('value="model">AI model</option>'));
-  assert.match(results, /class="xr-prov">Submitted [^<]*<span class="xr-models">AI models:/);
+  checkByline(results, 'xr-auth');
   const streamedHead = await req(jar, `/pdf/${newPaperId}`, { method: 'HEAD' });
   assert.equal(streamedHead.status, 200);
   assert.equal(Number(streamedHead.headers.get('content-length')), bigPdfSize);
@@ -622,7 +631,8 @@ async function run() {
   assert.deepEqual(v1Meta.ai_models, [model, 'Second model']);
   const v1Feed = await (await req(jar, `/api/query?id_list=${newPaperId}v1`)).text();
   assert.ok(v1Feed.includes('>' + model + '</airxiv:ai_model>'));
-  assert.ok(!(await (await req(jar, absUrl)).text()).includes('class="ai-models"'));
+  const cleared = await (await req(jar, absUrl)).text();
+  assert.ok(!cleared.includes('class="ai-models"') && !cleared.includes('class="model-credit"'));
 
   // Withdraw paper
   const withdrawRes = await req(jar, `/user/withdraw/${encodeURIComponent(newPaperId)}`, {

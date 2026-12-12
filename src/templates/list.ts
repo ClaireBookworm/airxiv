@@ -1,4 +1,4 @@
-import { modelDisclosure } from '../lib/models';
+import { modelDisclosure, renderByline } from '../lib/models';
 import type { PaperRow, SessionData } from '../types';
 import type { PopulatedCategoryCounts, SubjectListingResult } from '../db/papers';
 import { fileAccess } from '../lib/access';
@@ -164,24 +164,17 @@ export function renderRow(
       ? highlightWithMark(paper.title, ctx.highlightTerms ?? [])
       : escHtml(paper.title);
 
-  const metadata: string[] = [];
-  if (ctx.mode === 'search') {
-    metadata.push(`Submitted ${escHtml(formatShortDate(paper.submitted_at))}`);
-    const src = resolveSource(paper.journal_ref, paper.comments);
-    if (src) metadata.push(`Source: ${escHtml(src.name)}`);
-  }
-  const models = modelDisclosure(paper.ai_models_json);
-  const modelHtml = models ? `<span class="xr-models">${models.label}: ${models.linksHtml}</span>` : '';
-  const provenance = metadata.length || models
-    ? `<div class="xr-prov">${metadata.join(' &middot; ')}${modelHtml}</div>`
-    : '';
-
+  const byline = renderByline(modelDisclosure(paper.ai_models_json), authorsHtml);
   let extraMain = '';
   if (ctx.mode === 'search') {
+    const src = resolveSource(paper.journal_ref, paper.comments);
+    const prov = `Submitted ${escHtml(formatShortDate(paper.submitted_at))}${
+      src ? ` &middot; Source: ${escHtml(src.name)}` : ''
+    }`;
     const snipHtml = ctx.showAbstract
       ? `<p class="xr-snip">${buildHighlightedSnippet(paper.abstract, ctx.highlightTerms ?? [])}</p>`
       : '';
-    extraMain = `${snipHtml}<details class="xr-abs"><summary>full abstract</summary><p>${highlightWithMark(paper.abstract, ctx.highlightTerms ?? [])}</p></details>`;
+    extraMain = `<div class="xr-prov">${prov}</div>${snipHtml}<details class="xr-abs"><summary>full abstract</summary><p>${highlightWithMark(paper.abstract, ctx.highlightTerms ?? [])}</p></details>`;
   } else {
     extraMain = `<details class="xr-abs"${ctx.showAbstract ? ' open' : ''}><summary>abstract</summary><p>${escHtml(paper.abstract)}</p></details>`;
   }
@@ -225,8 +218,7 @@ export function renderRow(
         <td class="xr-id">${idCell}</td>
         <td class="xr-main">
           <a class="xr-title" href="/abs/${escAttr(paper.id)}">${withdrawnPrefix}${titleHtml}</a>
-          ${authorsHtml ? `<div class="xr-auth">${authorsHtml}</div>` : ''}
-          ${provenance}
+          ${byline ? `<div class="xr-auth">${byline}</div>` : ''}
           ${extraMain}
         </td>
         <td class="xr-subj">${subjCell}</td>
