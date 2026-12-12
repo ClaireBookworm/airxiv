@@ -87,7 +87,7 @@ export function renderStaticInfoPage(opts: {
       body: `<h1>AI-RXIV API &amp; Bulk Ingestion Endpoints</h1>
 <ul>
   <li><strong>Atom 1.0 Query API:</strong> <code>GET /api/query?search_query=all:transformer&amp;start=0&amp;max_results=10&amp;sortBy=submittedDate&amp;sortOrder=descending</code> or <code>?id_list=YYMM.NNNNN</code></li>
-  <li><strong>OAI-PMH 2.0 Harvesting:</strong> <code>GET /oai2?verb=Identify</code>, <code>?verb=ListRecords&amp;metadataPrefix=oai_dc&amp;from=2026-01-01</code> (supports <code>resumptionToken</code> and <code>ListIdentifiers</code>), <code>?verb=GetRecord&amp;metadataPrefix=oai_dc&amp;identifier=oai:ai-rxiv.org:YYMM.NNNNN</code></li>
+  <li><strong>OAI-PMH 2.0 Harvesting:</strong> <code>GET /oai2?verb=Identify</code>, <code>?verb=ListRecords&amp;metadataPrefix=oai_dc&amp;from=2026-01-01</code> (supports <code>resumptionToken</code> and <code>ListIdentifiers</code>), <code>?verb=GetRecord&amp;metadataPrefix=oai_dc&amp;identifier=oai:ai-rxiv.com:YYMM.NNNNN</code></li>
   <li><strong>JSON Search API:</strong> <code>GET /api/v1/search?q=transformer&amp;size=25</code></li>
   <li><strong>Paper Metadata JSON:</strong> <code>GET /api/v1/papers/YYMM.NNNNN</code></li>
   <li><strong>Direct PDF Range Stream:</strong> <code>GET /pdf/YYMM.NNNNN.pdf</code> (supports <code>Range: bytes=0-65535</code> and RFC 9110 <code>If-Range</code>)</li>

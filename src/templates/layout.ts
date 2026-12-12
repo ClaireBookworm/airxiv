@@ -12,34 +12,7 @@ export interface LayoutOptions {
   content: string;
 }
 
-const DEMO_PAGES: Array<{ id: string; path: string; label: string }> = [
-  { id: 'front', path: '/', label: 'Home' },
-  { id: 'classic', path: '/classic', label: '/classic (2024)' },
-  { id: 'home1', path: '/home1', label: '/home1' },
-  { id: 'home2', path: '/home2', label: '/home2' },
-  { id: 'home3', path: '/home3', label: '/home3' },
-  { id: 'home4', path: '/home4', label: '/home4 (Red)' },
-];
-
 const THEME_AND_PALETTE_BOOTSTRAP = `<script>document.documentElement.classList.add('js');(function(){try{var sp=new URLSearchParams(location.search);var p=sp.get('theme');var t=p||(localStorage.getItem('airxiv_theme')||'blue');if(p==='classic'||p==='blue'){localStorage.setItem('airxiv_theme',p);}if(t==='classic'){document.documentElement.removeAttribute('data-theme');}else{document.documentElement.setAttribute('data-theme','blue');}var palParam=sp.get('palette');if(palParam==='red'||palParam==='blue'){localStorage.setItem('airxiv_palette',palParam);}var pal=palParam||localStorage.getItem('airxiv_palette');if(pal==='red'||pal==='blue'){document.documentElement.setAttribute('data-palette',pal);}}catch(_){}})();</script>`;
-
-export function renderDemoSwitcher(bodyId: string): string {
-  const links = DEMO_PAGES.map((p) => {
-    const cur = p.id === bodyId ? ' aria-current="page"' : '';
-    return `<a href="${p.path}"${cur}>${escHtml(p.label)}</a>`;
-  }).join(' &middot; ');
-
-  const defaultRed = bodyId === 'home4' || bodyId === 'home2' || bodyId === 'classic';
-  const defaultBtnLabel = defaultRed ? 'Palette: Red' : 'Palette: Blue';
-
-  return `<nav class="demo-sw" aria-label="Homepage demos">
-  ${links}
-  <span class="demo-sw-k">&larr; / &rarr;</span>
-  <span class="demo-sw-sep" aria-hidden="true">|</span>
-  <button type="button" id="airxiv-palette-btn" class="demo-sw-btn">${defaultBtnLabel}</button>
-</nav>
-<script>(function(){var o=['/','/classic','/home1','/home2','/home3','/home4'],i=o.indexOf(location.pathname);if(i>=0){document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;if(n>=0&&n<o.length)location.href=o[n];});}var btn=document.getElementById('airxiv-palette-btn');if(btn){var doc=document.documentElement,isDefaultRed=document.body&&(document.body.id==='home4'||document.body.id==='home2'||document.body.id==='classic');function isRed(){var cur=doc.getAttribute('data-palette');if(cur==='red')return true;if(cur==='blue')return false;return isDefaultRed;}function sync(){btn.textContent=isRed()?'Palette: Red':'Palette: Blue';}sync();btn.addEventListener('click',function(){var next=isRed()?'blue':'red';doc.setAttribute('data-palette',next);try{localStorage.setItem('airxiv_palette',next);}catch(_){}sync();});}})();</script>`;
-}
 
 export function renderSiteHeader(session: SessionData | null): string {
   const authHtml = session
@@ -118,13 +91,6 @@ export function renderSiteFooter(hasContact = false): string {
 export function renderPage(opts: LayoutOptions): string {
   const headerHtml = renderSiteHeader(opts.session);
   const footerHtml = renderSiteFooter(Boolean(opts.hasContact));
-  const showDemoSwitcher =
-    opts.bodyId === 'front' ||
-    opts.bodyId === 'home1' ||
-    opts.bodyId === 'home2' ||
-    opts.bodyId === 'home3' ||
-    opts.bodyId === 'home4';
-  const switcherHtml = showDemoSwitcher && opts.bodyId ? `\n${renderDemoSwitcher(opts.bodyId)}` : '';
 
   if (opts.mode === 'browse') {
     const bodyAttr = opts.bodyId ? ` id="${escAttr(opts.bodyId)}"` : '';
@@ -153,7 +119,7 @@ ${opts.content}
       </div>
     </main>
 
-${footerHtml}  </div>${switcherHtml}
+${footerHtml}  </div>
 
 </body>
 

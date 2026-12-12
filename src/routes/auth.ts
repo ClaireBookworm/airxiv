@@ -41,6 +41,7 @@ import {
   renderVerifyEmailConfirmPage,
 } from '../templates/auth';
 import { renderErrorPage } from '../templates/info';
+import { paperLabel } from '../lib/ids';
 
 export const authRoutes = new Hono<{ Bindings: Env }>();
 
@@ -684,7 +685,7 @@ authRoutes.get('/user', async (c) => {
     : c.req.query('key_revoked')
     ? 'API key has been revoked immediately.'
     : c.req.query('withdrawn')
-    ? `Article AI-RXIV:${c.req.query('withdrawn')} has been withdrawn.`
+    ? `Article ${paperLabel(c.req.query('withdrawn') ?? '')} has been withdrawn.`
     : undefined;
 
   return c.html(

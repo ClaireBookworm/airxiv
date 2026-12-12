@@ -35,8 +35,6 @@ import {
   parseCategories,
 } from './lib/format';
 import { renderDemoPage, renderHomePage } from './templates/home';
-import { renderClassic2024HomePage } from './templates/classic2024';
-import { renderHomeConcept } from './templates/home-concepts';
 import { renderAbsPage } from './templates/abs';
 import {
   defaultCatchupDateUtc,
@@ -74,7 +72,7 @@ async function ensureSeeded(env: Env): Promise<void> {
     if (!anyPaper) {
       await ingestPaperBatch(
         env,
-        SEED_PAPERS.map((p) => ({ ...p, isSeed: true })),
+        SEED_PAPERS.map((p) => ({ ...p, isSeed: false })),
         { allowOverwrite: true }
       );
     }
@@ -86,7 +84,7 @@ async function ensureSeeded(env: Env): Promise<void> {
            id, username, email, password_hash, password_salt, role,
            first_name, last_name, affiliation, career_status, default_category, orcid,
            is_endorser, email_verified
-         ) VALUES ('usr_demo', 'demo', 'demo@ai-rxiv.org', ?, ?, 'user', 'Ada', 'Lovelace', 'Open Science Institute', 'Researcher', 'cs.AI', '0000-0002-1825-0097', 1, 1)`
+         ) VALUES ('usr_demo', 'demo', 'demo@ai-rxiv.com', ?, ?, 'user', 'Ada', 'Lovelace', 'Open Science Institute', 'Researcher', 'cs.AI', '0000-0002-1825-0097', 1, 1)`
       )
         .bind(hash, salt)
         .run();
@@ -411,36 +409,10 @@ app.get('/sitemaps/:file', (c) => {
   return c.redirect(`/sitemap-papers-${m[1]}.xml`, 301);
 });
 
-// Homepage concept demos (/home1, /home2, /home3, /home4)
-const handleHomeConcept = async (c: Context<{ Bindings: Env }>, n: 1 | 2 | 3 | 4) => {
-  const [session, data] = await Promise.all([
-    getSession(c),
-    getHomeData(c.env.DB, c.env.CACHE_KV),
-  ]);
-  if (!session) c.header('Cache-Control', 'public, max-age=60');
-  const hasContact = getContactEmail(c.env).length > 0;
-  return c.html(renderHomeConcept(n, session, data, hasContact));
-};
-
-app.get('/home1', (c) => handleHomeConcept(c, 1));
-app.get('/home2', (c) => handleHomeConcept(c, 2));
-app.get('/home3', (c) => handleHomeConcept(c, 3));
-app.get('/home4', (c) => handleHomeConcept(c, 4));
-
-// 1:1 Rescued Classic 2024 arXiv Homepage (/classic & /retro)
-const handleClassic2024 = async (c: Context<{ Bindings: Env }>) => {
-  const [session, categoryCounts] = await Promise.all([
-    getSession(c),
-    getPopulatedCategoryCounts(c.env.DB, c.env.CACHE_KV),
-  ]);
-  c.header('Cache-Control', 'no-cache');
-  const hasContact = getContactEmail(c.env).length > 0;
-  const origin = publicOrigin(c);
-  const totalDisplay = categoryCounts.total > 0 ? categoryCounts.total.toLocaleString('en-US') : 'open-access';
-  return c.html(renderClassic2024HomePage(session, totalDisplay, categoryCounts, hasContact, origin));
-};
-app.get('/classic', handleClassic2024);
-app.get('/retro', handleClassic2024);
+// Retired homepage design drafts: keep old links working.
+for (const path of ['/home1', '/home2', '/home3', '/home4', '/classic', '/retro']) {
+  app.get(path, (c) => c.redirect('/', 301));
+}
 
 // Suggested Searches & Complete Taxonomy
 app.get('/demo', async (c) => {

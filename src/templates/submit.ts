@@ -3,6 +3,7 @@ import type { SessionData, SubmissionRow } from '../types';
 import { escAttr, escHtml, formatSizeKb, parseAuthors } from '../lib/format';
 import { ALL_CATEGORIES } from '../lib/taxonomy';
 import { renderPage } from './layout';
+import { paperLabel } from '../lib/ids';
 
 export function renderStartSubmissionPage(opts: {
   session: SessionData;
@@ -102,7 +103,7 @@ export function renderSubmitWizardPage(opts: {
   const content = `<div class="content" style="max-width:56rem;margin:0 auto;">
   <div class="level">
     <div class="level-left">
-      <h1 class="title">${isReplacement ? `Replace AI-RXIV:${escHtml(submission.target_paper_id)}` : 'Submit an Article to AI-RXIV'}</h1>
+      <h1 class="title">${isReplacement ? `Replace ${escHtml(paperLabel(submission.target_paper_id ?? ""))}` : 'Submit an Article to AI-RXIV'}</h1>
     </div>
     <div class="level-right">
       <a href="/user" class="button is-light is-small">Back to User Dashboard</a>
@@ -224,7 +225,7 @@ export function renderSubmitWizardPage(opts: {
           <label class="label" for="license_uri">License</label>
           <div class="select is-fullwidth">
             <select id="license_uri" name="license_uri">
-              <option value="https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/"${submission.license_uri.includes('nonexclusive') ? ' selected' : ''}>AI-RXIV perpetual, non-exclusive license</option>
+              <option value="https://ai-rxiv.com/licenses/nonexclusive-distrib/1.0/"${submission.license_uri.includes('nonexclusive') ? ' selected' : ''}>AI-RXIV perpetual, non-exclusive license</option>
               <option value="http://creativecommons.org/licenses/by/4.0/"${submission.license_uri.includes('/by/4.0') ? ' selected' : ''}>CC BY 4.0 (Creative Commons Attribution)</option>
               <option value="http://creativecommons.org/licenses/by-sa/4.0/"${submission.license_uri.includes('/by-sa/4.0') ? ' selected' : ''}>CC BY-SA 4.0 (Attribution-ShareAlike)</option>
               <option value="http://creativecommons.org/licenses/by-nc-sa/4.0/"${submission.license_uri.includes('/by-nc-sa/4.0') ? ' selected' : ''}>CC BY-NC-SA 4.0 (Attribution-NonCommercial-ShareAlike)</option>

@@ -3,6 +3,7 @@ import type { ApiKeyRow } from '../lib/auth';
 import { escAttr, escHtml, formatShortDate, formatSizeKb } from '../lib/format';
 import { ALL_CATEGORIES } from '../lib/taxonomy';
 import { renderPage } from './layout';
+import { paperLabel } from '../lib/ids';
 
 export function renderLoginPage(opts: {
   csrfToken: string;
@@ -358,7 +359,7 @@ export function renderUserDashboardPage(opts: {
           .map(
             (s) => `<tr>
         <td><code>${escHtml(s.id.slice(0, 12))}</code></td>
-        <td>${s.paper_id ? `<a href="/abs/${escAttr(s.paper_id)}">AI-RXIV:${escHtml(s.paper_id)}</a>` : escHtml(s.title || '(Untitled draft)')}${s.target_paper_id ? ` <span class="tag is-info is-light">Replace ${escHtml(s.target_paper_id)}</span>` : ''}</td>
+        <td>${s.paper_id ? `<a href="/abs/${escAttr(s.paper_id)}">${escHtml(paperLabel(s.paper_id))}</a>` : escHtml(s.title || '(Untitled draft)')}${s.target_paper_id ? ` <span class="tag is-info is-light">Replace ${escHtml(s.target_paper_id)}</span>` : ''}</td>
         <td>${escHtml(s.primary_category)}</td>
         <td><span class="tag ${s.status === 'published' ? 'is-success' : 'is-warning'} is-light">${escHtml(s.status)}</span></td>
         <td>${s.pdf_size_bytes > 0 ? escHtml(formatSizeKb(s.pdf_size_bytes)) : '—'}</td>
@@ -373,7 +374,7 @@ export function renderUserDashboardPage(opts: {
       ? publishedPapers
           .map(
             (p) => `<tr>
-        <td><a href="/abs/${escAttr(p.id)}"><strong>AI-RXIV:${escHtml(p.id)}</strong></a> v${p.latest_version}</td>
+        <td><a href="/abs/${escAttr(p.id)}"><strong>${escHtml(paperLabel(p.id))}</strong></a> v${p.latest_version}</td>
         <td>${escHtml(p.title)}${p.status === 'withdrawn' ? ' <span class="tag is-danger is-light">Withdrawn</span>' : ''}</td>
         <td>${escHtml(p.primary_category)}</td>
         <td>${escHtml(formatShortDate(p.submitted_at))}</td>

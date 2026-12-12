@@ -5,6 +5,8 @@
  * title, authors, abstract, body sections, and valid xref table.
  */
 
+import { paperLabel } from './ids';
+
 function escapePdfText(text: string): string {
   return text
     .replace(/[^\x20-\x7e]/g, (ch) => {
@@ -66,7 +68,7 @@ export interface PdfPaperSpec {
 
 export function generateAcademicPdf(spec: PdfPaperSpec): Uint8Array {
   const encoder = new TextEncoder();
-  const stamp = `AI-RXIV:${spec.id}v${spec.version}  [${spec.primaryCategory}]  ${spec.dateLabel}`;
+  const stamp = `${paperLabel(spec.id)}v${spec.version}  [${spec.primaryCategory}]  ${spec.dateLabel}`;
 
   const ops: string[] = [];
 
@@ -231,7 +233,7 @@ ${spec.abstract}
 \\end{abstract}
 
 \\section{Introduction}
-Canonical LaTeX source package for AI-RXIV:${spec.id}v${spec.version} [${spec.primaryCategory}].
+Canonical LaTeX source package for ${paperLabel(spec.id)}v${spec.version} [${spec.primaryCategory}].
 ${spec.comments ? `% Comments: ${spec.comments}` : ''}
 ${spec.doi ? `% DOI: ${spec.doi}` : ''}
 

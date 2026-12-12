@@ -9,6 +9,7 @@ import {
 import { extractYymm, pdfKeyForPaper, srcKeyForPaper, validatePdfInR2, verifyR2PdfWithDigests } from '../lib/storage';
 import { parseAuthors, parseCategories } from '../lib/format';
 import { bumpHomeRollup, invalidateHomeCache } from './home';
+import { NATIVE_ID_RE, NATIVE_PREFIX, normalizePaperId } from '../lib/ids';
 
 export interface ParsedPaperId {
   canonicalId: string;
@@ -35,7 +36,7 @@ export function parseArxivId(raw: string): ParsedPaperId {
   const decoded = safeDecode(raw);
   if (!decoded) return { canonicalId: '', requestedVersion: null, invalid: true };
   let clean = decoded.trim();
-  clean = clean.replace(/^(?:ai-rxiv|arXiv):/i, '').replace(/\.pdf$/i, '');
+  clean = normalizePaperId(clean).replace(/\.pdf$/i, '');
   if (!clean || clean.length > 64 || /[\x00-\x1f\s]/.test(clean)) {
     return { canonicalId: '', requestedVersion: null, invalid: true };
   }
@@ -643,17 +644,16 @@ function normalizeDateBound(raw: string | undefined, bound: 'from' | 'to'): stri
   return null;
 }
 
-const PAPER_ID_RE = /^(?:ai-rxiv:|arxiv:)?(\d{4}\.\d{3,6}|[a-z-]+\/\d{7})(?:v\d+)?$/i;
+const PAPER_ID_RE = /^(?:ai-rxiv:|arxiv:)?(\d{4}\.\d{3,6}|[a-z-]+\/\d{7}|ai-rxiv\/\d{4}\.\d{5})(?:v\d+)?$/i;
 
 function idLookupCondition(rawId: string, binds: unknown[]): string {
-  const cleanId = rawId
-    .replace(/^(?:ai-rxiv|arXiv):/i, '')
+  const cleanId = normalizePaperId(rawId)
     .replace(/v\d+$/i, '')
     .replace(/[^A-Za-z0-9./-]/g, '')
     .slice(0, 32);
   if (!cleanId) return '1=0';
   // Exact match for full canonical IDs (including 6-digit suffixes); B-tree range scan (`>=` / `<`) for prefixes!
-  if (/^(\d{4}\.\d{4,6}|[a-z-]+\/\d{7})$/i.test(cleanId)) {
+  if (/^(\d{4}\.\d{4,6}|[a-z-]+\/\d{7})$/i.test(cleanId) || NATIVE_ID_RE.test(cleanId)) {
     binds.push(cleanId);
     return `p.id = ?`;
   }
@@ -1097,7 +1097,8 @@ export async function searchPapers(db: D1Database, params: SearchParams): Promis
 }
 
 /**
- * Atomic monotonic AI-RXIV ID allocator (e.g. 2612.15501, 2612.15502, ...)
+ * Atomic monotonic AI-RXIV id allocator: ai-rxiv/2612.00001, ai-rxiv/2612.00002, ...
+ * Its own namespace, so it can never hand out an id that arXiv also uses.
  */
 export async function allocateNextArxivId(db: D1Database, now = new Date()): Promise<{ id: string; yymm: string; seq: number }> {
   const yy = String(now.getUTCFullYear()).slice(-2);
@@ -1106,15 +1107,15 @@ export async function allocateNextArxivId(db: D1Database, now = new Date()): Pro
 
   const row = await db
     .prepare(
-      `INSERT INTO id_counters (yymm, last_seq) VALUES (?, 15501)
+      `INSERT INTO id_counters (yymm, last_seq) VALUES (?, 1)
        ON CONFLICT(yymm) DO UPDATE SET last_seq = last_seq + 1
        RETURNING last_seq`
     )
     .bind(yymm)
     .first<{ last_seq: number }>();
 
-  const seq = Number(row?.last_seq ?? 15501);
-  const id = `${yymm}.${String(seq).padStart(5, '0')}`;
+  const seq = Number(row?.last_seq ?? 1);
+  const id = `${NATIVE_PREFIX}${yymm}.${String(seq).padStart(5, '0')}`;
   return { id, yymm, seq };
 }
 
@@ -2520,7 +2521,7 @@ export async function ingestPaperBatch(
           input.mscClass ?? null,
           input.acmClass ?? null,
           input.doi ?? null,
-          input.licenseUri ?? 'https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/',
+          input.licenseUri ?? 'https://ai-rxiv.com/licenses/nonexclusive-distrib/1.0/',
           input.submitterName,
           input.submittedAt,
           newUpdatedAt,
@@ -2565,7 +2566,7 @@ export async function ingestPaperBatch(
             modelsJson,
             input.abstract,
             isLatestV ? (input.comments ?? null) : null,
-            input.licenseUri ?? 'https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/',
+            input.licenseUri ?? 'https://ai-rxiv.com/licenses/nonexclusive-distrib/1.0/',
             isLatestV ? (input.doi ?? null) : null,
             isLatestV ? (input.journalRef ?? null) : null,
             isLatestV ? (input.reportNo ?? null) : null,
@@ -2697,7 +2698,7 @@ export async function ingestPaperBatch(
             modelsJson,
             input.abstract,
             isLatestV ? (input.comments ?? null) : null,
-            input.licenseUri ?? 'https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/',
+            input.licenseUri ?? 'https://ai-rxiv.com/licenses/nonexclusive-distrib/1.0/',
             isLatestV ? (input.doi ?? null) : null,
             isLatestV ? (input.journalRef ?? null) : null,
             isLatestV ? (input.reportNo ?? null) : null,

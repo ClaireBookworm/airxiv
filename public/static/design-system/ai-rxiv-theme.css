@@ -3,7 +3,6 @@
    - Default: Academic Blue-Toned Chrome (html[data-theme="blue"])
    - Optional Iconic Crimson Palette (html[data-palette="red"])
    - Unified Dense Browse / Search Ledger (.xb / .xr / .xs / .xa-*)
-   - Homepage Demo & Palette Switcher (.demo-sw)
    ========================================================================== */
 
 /* Brand mark integration (Astra 6.3 engraved ivory + gold-X wordmark) */
@@ -928,72 +927,6 @@ body[id^="browse-"] #content {
 
 .xa-tips ul {
   margin: 6px 0 0 18px;
-}
-
-/* ---- demo & palette switcher ----------------------------------------- */
-.demo-sw {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 50;
-  height: 26px;
-  text-align: center;
-  font: 11px/26px "IBM Plex Mono", ui-monospace, monospace;
-  background: #fff;
-  border-top: 1px solid #d0dbe8;
-  color: #5a6676;
-}
-
-.demo-sw a {
-  color: #15549e;
-  text-decoration: none;
-  padding: 0 4px;
-}
-
-.demo-sw a[aria-current="page"] {
-  color: #131e2e;
-  font-weight: 600;
-  text-decoration: underline;
-}
-
-.demo-sw-k {
-  margin-left: 10px;
-}
-
-.demo-sw-sep {
-  margin: 0 8px;
-  color: #b0bccb;
-}
-
-.demo-sw-btn {
-  font: 600 11px/18px "IBM Plex Mono", ui-monospace, monospace;
-  background: #eef3f9;
-  color: #131e2e;
-  border: 1px solid #b8c9dd;
-  border-radius: 2px;
-  padding: 0 7px;
-  cursor: pointer;
-  vertical-align: middle;
-}
-
-html[data-palette="red"] .demo-sw {
-  border-top-color: #dfd9d2;
-}
-
-html[data-palette="red"] .demo-sw-btn,
-html:not([data-palette="blue"]) body#home4 .demo-sw-btn {
-  background: #b31b1b;
-  border-color: #8e1515;
-  color: #fff;
-}
-
-body#front,
-body#home1,
-body#home2,
-body#home3,
-body#home4 {
-  padding-bottom: 26px;
 }
 
 /* ---- small screens --------------------------------------------------- */

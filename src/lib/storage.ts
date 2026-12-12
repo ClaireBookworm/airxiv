@@ -25,6 +25,8 @@ export function sanitizeHeaderFilename(filename: string): string {
 export function extractYymm(paperId: string): string {
   const m = paperId.match(/^(\d{4})\.\d+/);
   if (m) return m[1];
+  const native = paperId.match(/^ai-rxiv\/(\d{4})\./);
+  if (native) return native[1];
   const old = paperId.match(/\/(\d{4})\d+/);
   if (old) return old[1];
   const now = new Date();

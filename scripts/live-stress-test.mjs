@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { chromium } from 'playwright-core';
 
-const BASE = (process.env.LIVE_BASE || 'https://ai-rxiv.will-21b.workers.dev').replace(/\/+$/, '');
+const BASE = (process.env.LIVE_BASE || 'https://ai-rxiv.com').replace(/\/+$/, '');
 const CHROME_EXEC =
   '/home/will/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell';
 
@@ -712,7 +712,7 @@ async function main() {
         authors: 'Ada Byron-Lovelace, Alan Turing',
         abstract: `End-to-end 10 MB resumable multipart R2 upload published via web form with token ${tag}.`,
         comments: '10 MB (2 x 5 MB) multipart PDF',
-        license_uri: 'https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/',
+        license_uri: 'https://ai-rxiv.com/licenses/nonexclusive-distrib/1.0/',
         policy_accepted: '1',
       }),
     });
@@ -770,7 +770,7 @@ async function main() {
         authors: 'Ada Byron-Lovelace, Grace Hopper',
         abstract: `Revised v2 abstract for ${target.tag} verifying immutable v1/v2 R2 storage.`,
         comments: 'Updated v2 manuscript (120 KB)',
-        license_uri: 'https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/',
+        license_uri: 'https://ai-rxiv.com/licenses/nonexclusive-distrib/1.0/',
         policy_accepted: '1',
       }),
     });
@@ -1061,7 +1061,7 @@ async function main() {
     assert.ok(rToken, 'OAI-PMH ListRecords missing resumptionToken');
     const oai2 = await (await fetch(`${BASE}/oai2?verb=ListRecords&pageSize=10&resumptionToken=${encodeURIComponent(rToken)}`)).text();
     assert.ok(oai2.includes('<record>'), 'OAI-PMH resumptionToken page 2 returned no records');
-    const oaiFresh = await (await fetch(`${BASE}/oai2?verb=GetRecord&identifier=${encodeURIComponent(`oai:ai-rxiv.org:${sampleFresh.id}`)}`)).text();
+    const oaiFresh = await (await fetch(`${BASE}/oai2?verb=GetRecord&identifier=${encodeURIComponent(`oai:ai-rxiv.com:${sampleFresh.id}`)}`)).text();
     assert.ok(oaiFresh.includes(sampleFresh.tag), 'OAI-PMH GetRecord failed for fresh paper');
 
     // BibTeX

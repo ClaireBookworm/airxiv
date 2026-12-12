@@ -20,6 +20,7 @@ import {
   getGroupForCategory,
 } from '../lib/taxonomy';
 import { renderPage } from './layout';
+import { paperLabel } from '../lib/ids';
 
 export interface AbsPageProps {
   paper: PaperRow;
@@ -50,6 +51,7 @@ export function renderAbsPage(props: AbsPageProps): string {
     (paper.status === 'withdrawn' && activeVersion === paper.latest_version);
 
   const access = fileAccess(paper, activeVRow, activeVersion);
+  const absolute = (u: string) => (/^https?:\/\//.test(u) ? u : `${origin}${u}`);
 
   const v1Date = escHtml(formatShortDate(v1?.submitted_at ?? paper.submitted_at));
   const activeDate = escHtml(formatShortDate(activeVRow?.submitted_at ?? paper.updated_at));
@@ -129,7 +131,7 @@ export function renderAbsPage(props: AbsPageProps): string {
     author: authors.map((a) => ({ '@type': 'Person', name: a.name })),
     datePublished: paper.announced_date || paper.submitted_at.slice(0, 10),
     url: canonicalAbsUrl,
-    identifier: `AI-RXIV:${paper.id}`,
+    identifier: paperLabel(paper.id),
     isAccessibleForFree: true,
     publisher: { '@type': 'Organization', name: 'AI-RXIV' },
     keywords: categories,
@@ -141,7 +143,7 @@ export function renderAbsPage(props: AbsPageProps): string {
     jsonLd.encoding = {
       '@type': 'MediaObject',
       encodingFormat: 'application/pdf',
-      contentUrl: `${origin}${access.pdf}`,
+      contentUrl: absolute(access.pdf),
     };
   }
   const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
@@ -163,7 +165,7 @@ export function renderAbsPage(props: AbsPageProps): string {
   <meta name="citation_date" content="${escAttr(formatCitationDate(paper.submitted_at))}" />
   <meta name="citation_online_date" content="${escAttr(formatCitationDate(paper.updated_at))}" />
   <meta name="citation_abstract_html_url" content="${escAttr(canonicalAbsUrl)}" />${
-    access.pdf ? `\n  <meta name="citation_pdf_url" content="${escAttr(origin)}${escAttr(access.pdf)}" />` : ''
+    access.pdf ? `\n  <meta name="citation_pdf_url" content="${escAttr(absolute(access.pdf))}" />` : ''
   }${
     normalizedDoi ? `\n  <meta name="citation_doi" content="${escAttr(normalizedDoi.doi)}" />` : ''
   }
@@ -218,7 +220,7 @@ export function renderAbsPage(props: AbsPageProps): string {
     </div>
 
     <div class="header-breadcrumbs-mobile">
-      <strong>AI-RXIV:${escHtml(paper.id)}</strong> (${escHtml(primaryArchive)})
+      <strong>${escHtml(paperLabel(paper.id))}</strong> (${escHtml(primaryArchive)})
     </div>
 <div id="content-inner">
   <div id="abs">
@@ -294,12 +296,12 @@ export function renderAbsPage(props: AbsPageProps): string {
             : ''
         }<tr>
           <td class="tablecell label">Cite as:</td>
-          <td class="tablecell arxivid"><span class="arxivid"><a href="/abs/${escAttr(paper.id)}">AI-RXIV:${escHtml(paper.id)}</a> [${escHtml(paper.primary_category)}]</span></td>
+          <td class="tablecell arxivid"><span class="arxivid"><a href="/abs/${escAttr(paper.id)}">${escHtml(paperLabel(paper.id))}</a> [${escHtml(paper.primary_category)}]</span></td>
         </tr>
         <tr>
           <td class="tablecell label">&nbsp;</td>
           <td class="tablecell arxividv">(or <span class="arxivid">
-              <a href="/abs/${escAttr(paper.id)}v${activeVersion}">AI-RXIV:${escHtml(paper.id)}v${activeVersion}</a> [${escHtml(paper.primary_category)}]</span> for this version)
+              <a href="/abs/${escAttr(paper.id)}v${activeVersion}">${escHtml(paperLabel(paper.id))}v${activeVersion}</a> [${escHtml(paper.primary_category)}]</span> for this version)
           </td>
         </tr>${
           normalizedDoi

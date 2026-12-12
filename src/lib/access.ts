@@ -1,4 +1,5 @@
 import type { PaperRow, PaperVersionRow } from '../types';
+import { arxivPdfUrl, isNativeId } from './ids';
 
 export interface FileAccessResult {
   pdf: string | null;
@@ -46,7 +47,8 @@ export function fileAccess(
     vRow.src_r2_key.trim().length > 0;
 
   return {
-    pdf: hasPdf ? `/pdf/${paper.id}${suffix}` : null,
+    // mirrored arXiv papers without a hosted copy link to arXiv's own PDF
+    pdf: hasPdf ? `/pdf/${paper.id}${suffix}` : isNativeId(paper.id) ? null : arxivPdfUrl(paper.id, suffix),
     src: hasSource ? `/src/${paper.id}v${ver}` : null,
   };
 }

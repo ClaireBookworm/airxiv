@@ -229,7 +229,7 @@ async function run() {
   const atom = await (await req(jar, '/api/query?id_list=1706.03762')).text();
   assert.ok(atom.includes('<title>Attention Is All You Need</title>'), 'Atom feed mismatch');
 
-  const oaiGet = await (await req(jar, '/oai2?verb=GetRecord&identifier=oai:ai-rxiv.org:1706.03762&metadataPrefix=oai_dc')).text();
+  const oaiGet = await (await req(jar, '/oai2?verb=GetRecord&identifier=oai:ai-rxiv.com:1706.03762&metadataPrefix=oai_dc')).text();
   assert.ok(oaiGet.includes('<dc:title>Attention Is All You Need</dc:title>'), 'OAI-PMH GetRecord mismatch');
 
   const oaiBad = await (await req(jar, '/oai2?verb=ListRecords')).text();
@@ -552,7 +552,7 @@ async function run() {
       ai_models: `Model-${uniq}, gpt-6.2-sol, GPT-6.2-SOL`,
       abstract: 'Empirical evaluation of zero-egress sharded R2 multipart PDF streaming and D1 FTS5 indexing.',
       comments: '6.5 MB test PDF',
-      license_uri: 'https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/',
+      license_uri: 'https://ai-rxiv.com/licenses/nonexclusive-distrib/1.0/',
       policy_accepted: '1',
     }),
   });
@@ -619,7 +619,7 @@ async function run() {
       ai_models: '',
       abstract: 'Updated v2 abstract confirming immutable version history.',
       comments: 'Revised v2',
-      license_uri: 'https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/',
+      license_uri: 'https://ai-rxiv.com/licenses/nonexclusive-distrib/1.0/',
       policy_accepted: '1',
     }),
   });

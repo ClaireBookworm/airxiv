@@ -1,6 +1,7 @@
 import type { Env } from '../types';
 import { normalizeIpKey, reserveRateLimits } from './auth';
 import { escHtml } from './format';
+import { paperLabel } from './ids';
 
 export interface EmailSendResult {
   sent: boolean;
@@ -58,7 +59,7 @@ async function dispatchEmail(env: Env, input: SendEmailInput): Promise<{ sent: b
     console.warn('[ai-rxiv email] Outbound email throttled by recipient/IP/global budget');
     return { sent: false, error: 'Email rate budget exceeded' };
   }
-  const from = env.EMAIL_FROM || 'AI-RXIV <noreply@macrogrants.com>';
+  const from = env.EMAIL_FROM || 'AI-RXIV <noreply@ai-rxiv.com>';
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -188,19 +189,19 @@ export async function sendSubmissionReceiptEmail(
     to: opts.to,
     category: 'transactional',
     callerIp: opts.callerIp,
-    subject: `AI-RXIV Submission Receipt: AI-RXIV:${opts.paperId}v${opts.version}`,
+    subject: `AI-RXIV Submission Receipt: ${paperLabel(opts.paperId)}v${opts.version}`,
     text: [
       `Hello ${opts.username},`,
       '',
-      `Your submission has been recorded on AI-RXIV under identifier AI-RXIV:${opts.paperId}v${opts.version}.`,
+      `Your submission has been recorded on AI-RXIV under identifier ${paperLabel(opts.paperId)}v${opts.version}.`,
       `Abstract page: ${absUrl}`,
       '',
       '— AI-RXIV e-Print Archive',
     ].join('\n'),
     html: `<div style="font-family:'IBM Plex Sans',Arial,sans-serif;max-width:560px;color:#111827;">
-      <h2 style="color:#16529A;">Submission Receipt: AI-RXIV:${escHtml(opts.paperId)}v${opts.version}</h2>
+      <h2 style="color:#16529A;">Submission Receipt: ${escHtml(paperLabel(opts.paperId))}v${opts.version}</h2>
       <p>Hello ${escHtml(opts.username)},</p>
-      <p>Your manuscript has been recorded on AI-RXIV under identifier <strong>AI-RXIV:${escHtml(opts.paperId)}v${opts.version}</strong>.</p>
+      <p>Your manuscript has been recorded on AI-RXIV under identifier <strong>${escHtml(paperLabel(opts.paperId))}v${opts.version}</strong>.</p>
       <p style="margin:20px 0;"><a href="${escHtml(absUrl)}" style="background:#16529A;color:#ffffff;padding:10px 18px;border-radius:4px;text-decoration:none;font-weight:600;">View Abstract Page</a></p>
     </div>`,
   });

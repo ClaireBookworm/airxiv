@@ -1,4 +1,5 @@
 import type { AuthorEntry, PaperRow } from '../types';
+import { NATIVE_PREFIX, isNativeId } from './ids';
 
 const XML_INVALID_RE =
   /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
@@ -29,7 +30,7 @@ export function escAttr(str: unknown): string {
 }
 
 export const ALLOWED_LICENSES = new Set<string>([
-  'https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/',
+  'https://ai-rxiv.com/licenses/nonexclusive-distrib/1.0/',
   'http://creativecommons.org/licenses/by/4.0/',
   'https://creativecommons.org/licenses/by/4.0/',
   'http://creativecommons.org/licenses/by-sa/4.0/',
@@ -42,7 +43,7 @@ export const ALLOWED_LICENSES = new Set<string>([
 
 export function sanitizeLicenseUri(raw: unknown): string {
   const s = typeof raw === 'string' ? raw.trim() : '';
-  return ALLOWED_LICENSES.has(s) ? s : 'https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/';
+  return ALLOWED_LICENSES.has(s) ? s : 'https://ai-rxiv.com/licenses/nonexclusive-distrib/1.0/';
 }
 
 export function sanitizeDoi(raw: unknown): string {
@@ -63,6 +64,9 @@ export function normalizeDoi(raw: string | null | undefined): { doi: string; url
 }
 
 const utf8Encoder = new TextEncoder();
+
+// arXiv mirrors include system cards with 400+ authors.
+const MAX_AUTHORS = 1000;
 
 export function validateAuthorsInput(raw: unknown): { ok: true; authors: AuthorEntry[] } | { ok: false; error: string } {
   if (!Array.isArray(raw)) return { ok: false, error: 'Authors must be an array' };
@@ -102,15 +106,15 @@ export function validateAuthorsInput(raw: unknown): { ok: true; authors: AuthorE
       }
       continue;
     }
-    if (out.length >= 100) {
-      return { ok: false, error: 'At most 100 authors are supported per paper' };
+    if (out.length >= MAX_AUTHORS) {
+      return { ok: false, error: `At most ${MAX_AUTHORS} authors are supported per paper` };
     }
     const entry: AuthorEntry = { name };
     if (affiliation) entry.affiliation = affiliation;
     if (orcid) entry.orcid = orcid;
     const entryBytes = utf8Encoder.encode(JSON.stringify(entry)).byteLength + 1;
-    if (totalUtf8Bytes + entryBytes > 16_384) {
-      return { ok: false, error: 'Authors metadata exceeds 16 KiB UTF-8 limit' };
+    if (totalUtf8Bytes + entryBytes > 65_536) {
+      return { ok: false, error: 'Authors metadata exceeds 64 KiB UTF-8 limit' };
     }
     totalUtf8Bytes += entryBytes;
     out.push(entry);
@@ -123,7 +127,7 @@ export function sanitizeAuthorsInput(raw: unknown): AuthorEntry[] {
   const out: AuthorEntry[] = [];
   let totalUtf8Bytes = 2;
   for (const item of raw) {
-    if (out.length >= 100) break;
+    if (out.length >= MAX_AUTHORS) break;
     let name = '';
     let affiliation: string | undefined;
     let orcid: string | undefined;
@@ -148,7 +152,7 @@ export function sanitizeAuthorsInput(raw: unknown): AuthorEntry[] {
     if (affiliation) entry.affiliation = affiliation;
     if (orcid) entry.orcid = orcid;
     const entryBytes = utf8Encoder.encode(JSON.stringify(entry)).byteLength + 1;
-    if (totalUtf8Bytes + entryBytes > 16_384) break;
+    if (totalUtf8Bytes + entryBytes > 65_536) break;
     totalUtf8Bytes += entryBytes;
     out.push(entry);
   }
@@ -314,7 +318,7 @@ export function escBibtex(str: unknown): string {
 
 export function generateBibtex(
   paper: PaperRow,
-  origin = 'https://ai-rxiv.org',
+  origin = 'https://ai-rxiv.com',
   version?: number
 ): string {
   const authors = parseAuthors(paper.authors_json);
@@ -334,8 +338,10 @@ export function generateBibtex(
         : escaped;
     })
     .join(' and ');
+  const native = isNativeId(paper.id);
   const citationId = version ? `${paper.id}v${version}` : paper.id;
   const safeId = escBibtex(citationId);
+  const eprintId = escBibtex(native ? citationId.slice(NATIVE_PREFIX.length) : citationId);
   const safeCat = escBibtex(paper.primary_category);
   const safeOrigin = escBibtex(origin);
   const lines = [
@@ -343,8 +349,8 @@ export function generateBibtex(
     `      title={${escBibtex(paper.title)}},`,
     `      author={${authorStr}},`,
     `      year={${year}},`,
-    `      eprint={${safeId}},`,
-    `      archivePrefix={AI-RXIV},`,
+    `      eprint={${eprintId}},`,
+    `      archivePrefix={${native ? 'AI-RXIV' : 'arXiv'}},`,
     `      primaryClass={${safeCat}},`,
     `      url={${safeOrigin}/abs/${safeId}},`,
     `}`,

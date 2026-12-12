@@ -2857,13 +2857,13 @@ apiRoutes.get('/api/query', async (c) => {
     <title>${escHtml(p.title)}</title>
     <summary>${escHtml(p.abstract)}</summary>
 ${authors.map((a) => `    <author><name>${escHtml(a.name)}</name></author>`).join('\n')}
-${parseModels(p.ai_models_json).map((m) => `    <airxiv:ai_model xmlns:airxiv="https://ai-rxiv.org/schemas/atom">${escHtml(m)}</airxiv:ai_model>`).join('\n')}
-${p.comments ? `    <airxiv:comment xmlns:airxiv="https://ai-rxiv.org/schemas/atom">${escHtml(p.comments)}</airxiv:comment>` : ''}
-${p.journal_ref ? `    <airxiv:journal_ref xmlns:airxiv="https://ai-rxiv.org/schemas/atom">${escHtml(p.journal_ref)}</airxiv:journal_ref>` : ''}
+${parseModels(p.ai_models_json).map((m) => `    <airxiv:ai_model xmlns:airxiv="https://ai-rxiv.com/schemas/atom">${escHtml(m)}</airxiv:ai_model>`).join('\n')}
+${p.comments ? `    <airxiv:comment xmlns:airxiv="https://ai-rxiv.com/schemas/atom">${escHtml(p.comments)}</airxiv:comment>` : ''}
+${p.journal_ref ? `    <airxiv:journal_ref xmlns:airxiv="https://ai-rxiv.com/schemas/atom">${escHtml(p.journal_ref)}</airxiv:journal_ref>` : ''}
     <link href="${escHtml(origin)}/abs/${escHtml(p.id)}v${p.latest_version}" rel="alternate" type="text/html"/>
     <link title="pdf" href="${escHtml(origin)}/pdf/${escHtml(p.id)}v${p.latest_version}" rel="related" type="application/pdf"/>
-    <airxiv:primary_category xmlns:airxiv="https://ai-rxiv.org/schemas/atom" term="${escHtml(p.primary_category)}" scheme="https://ai-rxiv.org/schemas/atom"/>
-${cats.map((cat) => `    <category term="${escHtml(cat)}" scheme="https://ai-rxiv.org/schemas/atom"/>`).join('\n')}
+    <airxiv:primary_category xmlns:airxiv="https://ai-rxiv.com/schemas/atom" term="${escHtml(p.primary_category)}" scheme="https://ai-rxiv.com/schemas/atom"/>
+${cats.map((cat) => `    <category term="${escHtml(cat)}" scheme="https://ai-rxiv.com/schemas/atom"/>`).join('\n')}
   </entry>`;
     })
     .join('\n');
@@ -2927,7 +2927,7 @@ const handleOaiRequest = async (c: Context<{ Bindings: Env }>) => {
       .map((s) => `        <setSpec>${escHtml(s)}</setSpec>`)
       .join('\n');
     return `      <header${isDeleted ? ' status="deleted"' : ''}>
-        <identifier>oai:ai-rxiv.org:${escHtml(p.id)}</identifier>
+        <identifier>oai:ai-rxiv.com:${escHtml(p.id)}</identifier>
         <datestamp>${escHtml(datestamp)}</datestamp>
 ${setsXml}
       </header>`;
@@ -2944,7 +2944,7 @@ ${setsXml}
     <repositoryName>AI-RXIV e-Print Archive</repositoryName>
     <baseURL>${escHtml(origin)}/oai2</baseURL>
     <protocolVersion>2.0</protocolVersion>
-    <adminEmail>support@ai-rxiv.org</adminEmail>
+    <adminEmail>support@ai-rxiv.com</adminEmail>
     <earliestDatestamp>1991-08-14</earliestDatestamp>
     <deletedRecord>persistent</deletedRecord>
     <granularity>YYYY-MM-DD</granularity>
