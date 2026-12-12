@@ -7,11 +7,13 @@
   "compatibility_flags": [
     "nodejs_compat"
   ],
+  "browser": { "binding": "SCISCAPE_BROWSER" },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
   },
   "vars": {
+    "SCISCAPE_PDFS_PER_MINUTE": "5",
     "SITE_NAME": "AI-RXIV",
     "PUBLIC_ORIGIN": "https://ai-rxiv.com",
     "PAPER_COUNT_DISPLAY": "open-access",
@@ -67,6 +69,7 @@
   },
   "triggers": {
     "crons": [
+      "* * * * *",
       "*/10 * * * *",
       "*/5 * * * *"
     ]

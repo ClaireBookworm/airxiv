@@ -17,6 +17,7 @@ import {
   validatePaperVersionInR2,
   type SearchTerm,
 } from './db/papers';
+import { consumeSciScapePdf, dispatchSciScapePdfs } from './db/sciscape-pdfs';
 import { processBylinePdfs } from './db/byline-pdfs';
 import { getHomeData } from './db/home';
 import { ARCHIVE_MAP, ARXIV_GROUPS, CATEGORY_MAP, GROUP_MAP, GROUP_SEARCH_KEY } from './lib/taxonomy';
@@ -1223,6 +1224,12 @@ export default {
    */
   async queue(batch: MessageBatch<IngestQueueMessage>, env: Env): Promise<void> {
     for (const msg of batch.messages) {
+      if (msg.body?.jobType === 'sciscape_pdf') {
+        const { paperId, jobId } = msg.body;
+        if (paperId && jobId) await consumeSciScapePdf(env, paperId, jobId);
+        msg.ack();
+        continue;
+      }
       // Scale-out delayed R2 reclaim jobs (dispatched from presign complete/abort; cron Phase 4 remains durable backstop!)
       if (msg.body?.jobType === 'reclaim_r2' && typeof msg.body.r2Key === 'string' && msg.body.r2Key) {
         try {
@@ -1537,6 +1544,7 @@ export default {
    * - Phase 5 (runs last, bounded R2 budget): Drain durable validation outbox (FIFO, exclusive lease, LIMIT 3 => <= 387 R2 ops)
    */
   async scheduled(_event: ScheduledEvent, env: Env, _ctx: ExecutionContext): Promise<void> {
+    if (_event.cron === '* * * * *') return dispatchSciScapePdfs(env);
     // A separate invocation keeps PDF repairs out of the housekeeping R2 budget.
     if (_event.cron === '*/5 * * * *') return processBylinePdfs(env);
     const now = Date.now();

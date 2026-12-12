@@ -82,6 +82,23 @@ After deployment, the five-minute Worker schedule checks up to 100 pending PDFs 
 
 Monitor the queue with `SELECT pdf_state, count(*) FROM byline_corrections GROUP BY pdf_state`. Rows without a PDF have state `none`. Unexpected templates, missing pins, conflicting changes and three failed attempts leave the original in place for `review`. Check those rows against the source before making any further corrections. After the queue drains, the five-minute trigger can be retired independently of the ten-minute housekeeping schedule.
 
+## Full PDFs for SciScape imports
+
+Apply migration 0017 after 0016. It records a job for each eligible unclaimed, published v1 import and adds triggers for future imports. The source must have a full lowercase SCI digest in the SciScape link and a matching catalog reference. Records awaiting byline repair stay in `waiting` until that job finishes. The earlier byline log tracks its own repair only. Check `sciscape_pdf_jobs` for the final file.
+
+The minute schedule sends up to `SCISCAPE_PDFS_PER_MINUTE` jobs to the existing ingest queue. The default is 5 and the cap is 10. Set it to 0 to pause dispatch. In-flight jobs can finish. The Worker needs the `SCISCAPE_BROWSER` [Browser Run binding](https://developers.cloudflare.com/browser-run/puppeteer/). Check browser capacity, usage charges and the target D1 and R2 bindings before deployment. At five jobs per minute, 31,313 candidates take at least 4.35 days. Actual counts depend on the live database and stored files.
+
+For an existing PDF the consumer checks the object pin, archive producer, paper ID, template, source digest and page numbers. It accepts only matching summaries up to 16 pages and 256 KiB. Metadata-only imports with no file also qualify. The browser opens SciScape's viewer and reads its verified download. A PDF must pass structural validation, be at most 16 MiB and identify the same SCI publication and renderer in its XMP metadata. The Worker writes a content-addressed R2 object, checks its bytes and rechecks eligibility in the D1 transaction updating both PDF references. The previous object stays in R2. Authors and model disclosures stay unchanged.
+
+```sql
+SELECT state, reason, count(*) AS papers
+FROM sciscape_pdf_jobs GROUP BY state, reason;
+```
+
+A lost delivery becomes eligible again after 15 minutes. Rendering and storage errors retry up to five total attempts. Inspect `review` rows against the original file, source and job digest before retrying. For a resolved transient issue, bind the specific paper ID to `UPDATE sciscape_pdf_jobs SET state='queued', attempts=0, due=0, reason=NULL WHERE state='review' AND id=?`. The consumer repeats all checks. Staged objects can remain unreferenced if the paper changes during rendering.
+
+Run `node --test scripts/sciscape-pdfs.test.mjs` for offline coverage. For a local smoke test, apply migrations locally, start `wrangler dev --local --test-scheduled`, ingest a known SciScape record into the local database and request `/cdn-cgi/handler/scheduled?cron=*+*+*+*+*` on that server. This step opens the live SciScape viewer in a local browser. Compare the bytes served at `/pdf/<id>v1` with the viewer's download.
+
 ## Reviewing historical imports
 
 Use the manual path below for additional records that migration 0016 skipped. The scan identifies possible synthetic first authors. Only a source comparison can settle ambiguous cases.
