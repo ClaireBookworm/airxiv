@@ -1,3 +1,4 @@
+import { modelDisclosure, renderByline } from '../lib/models';
 import type { PaperRow, SessionData } from '../types';
 import type { PopulatedCategoryCounts, SubjectListingResult } from '../db/papers';
 import { fileAccess } from '../lib/access';
@@ -163,6 +164,7 @@ export function renderRow(
       ? highlightWithMark(paper.title, ctx.highlightTerms ?? [])
       : escHtml(paper.title);
 
+  const byline = renderByline(modelDisclosure(paper.ai_models_json), authorsHtml);
   let extraMain = '';
   if (ctx.mode === 'search') {
     const src = resolveSource(paper.journal_ref, paper.comments);
@@ -216,7 +218,7 @@ export function renderRow(
         <td class="xr-id">${idCell}</td>
         <td class="xr-main">
           <a class="xr-title" href="/abs/${escAttr(paper.id)}">${withdrawnPrefix}${titleHtml}</a>
-          <div class="xr-auth">${authorsHtml}</div>
+          ${byline ? `<div class="xr-auth">${byline}</div>` : ''}
           ${extraMain}
         </td>
         <td class="xr-subj">${subjCell}</td>

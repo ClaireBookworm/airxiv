@@ -14,13 +14,15 @@
     "test:visual": "node scripts/visual-diff.mjs"
   },
   "dependencies": {
-    "hono": "^4.7.0"
+    "hono": "^4.7.0",
+    "pdf-lib": "^1.17.1"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250408.0",
+    "@types/node": "^18.19.130",
+    "pixelmatch": "^6.0.0",
     "playwright-core": "^1.51.1",
     "pngjs": "^7.0.0",
-    "pixelmatch": "^6.0.0",
     "typescript": "^5.8.2",
     "wrangler": "^4.10.0"
   }

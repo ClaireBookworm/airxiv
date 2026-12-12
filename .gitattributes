@@ -1,0 +1,2 @@
+# The readable cleanup SQL and reproducible generator live in scripts/.
+migrations/0016_remove_synthetic_bylines.sql linguist-generated=true

@@ -502,6 +502,44 @@ body[id^="browse-"] #content {
   font-size: 13px;
 }
 
+/* The byline and metadata table share links, but only the latter labels the models. */
+#abs .paper-credits {
+  margin: .5em 20px;
+  font-size: medium;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#abs-outer #abs .paper-credits .authors {
+  margin: 0;
+  font-size: inherit;
+}
+
+.model-credit + .authors::before {
+  content: "·";
+  color: #5a6676;
+  margin-inline: .55em;
+}
+
+#abs .metatable .ai-models .label {
+  white-space: nowrap;
+}
+
+#abs .metatable .tablecell:not(.label) {
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 768px) {
+  #abs-outer #abs .paper-credits {
+    margin: 1em 1em .75em;
+    font-size: .9em;
+  }
+
+  #abs-outer #abs .metatable {
+    margin-inline: 1em;
+  }
+}
+
 /* ---- the ledger ------------------------------------------------------ */
 .xr {
   width: 100%;
@@ -526,7 +564,7 @@ body[id^="browse-"] #content {
 }
 
 .xr-col-subj {
-  width: 7.75rem;
+  width: 8.25rem;
 }
 
 .xr-col-files {
@@ -601,9 +639,12 @@ body[id^="browse-"] #content {
   color: var(--x-btn-hover);
 }
 
+.xr-auth + .xr-prov {
+  margin-left: 8px;
+}
+
 .xr-prov {
   display: inline;
-  margin-left: 8px;
   font-size: 12px;
   line-height: 1.4;
   color: var(--x-ink3);
@@ -988,8 +1029,13 @@ body#home4 {
     padding: 6px 0;
   }
 
-  .xr-files {
+  .xr td.xr-files {
     text-align: left;
+  }
+
+  .xr-auth + .xr-prov {
+    display: block;
+    margin-left: 0;
   }
 
   .xs {

@@ -1,3 +1,4 @@
+import { parseModels, validateModels } from '../lib/models';
 import { Hono } from 'hono';
 import type { Env, PaperRow, SubmissionRow, UserRow } from '../types';
 import { checkRateLimit, constantTimeEqual, getSession, randomToken, readBoundedForm } from '../lib/auth';
@@ -108,9 +109,9 @@ submitRoutes.post('/submit/replace/:paperId{.+}', async (c) => {
   const inserted = await c.env.DB.prepare(
     `INSERT INTO submissions (
       id, user_id, status, target_paper_id, target_base_version, primary_category, cross_categories_json,
-      title, authors_json, abstract, comments, report_no, journal_ref, doi, msc_class, acm_class, license_uri
+      title, authors_json, ai_models_json, abstract, comments, report_no, journal_ref, doi, msc_class, acm_class, license_uri
     )
-    SELECT ?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+    SELECT ?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
     WHERE (SELECT COUNT(*) FROM submissions WHERE user_id = ? AND status IN ('draft', 'files_uploaded')) < ?
     RETURNING id`
   )
@@ -123,6 +124,7 @@ submitRoutes.post('/submit/replace/:paperId{.+}', async (c) => {
       JSON.stringify(crossCats),
       paper.title,
       paper.authors_json,
+      paper.ai_models_json,
       paper.abstract,
       paper.comments ?? '',
       paper.report_no ?? '',
@@ -199,6 +201,11 @@ submitRoutes.post('/submit/:id/publish', async (c) => {
     .map((s) => s.trim())
     .filter(Boolean)
     .slice(0, 10);
+  const modelNames = body.ai_models === undefined
+    ? parseModels(submission.ai_models_json)
+    : body.ai_models.split(',').map((name) => name.trim()).filter(Boolean);
+  const modelsCheck = validateModels(modelNames);
+  const aiModelsJson = JSON.stringify(modelsCheck.ok ? modelsCheck.models : modelNames);
   const rawTitle = stripXmlControlChars(body.title ?? '').trim();
   const rawAbstract = stripXmlControlChars(body.abstract ?? '').trim();
   // Parse structured indexed author rows (`author_name_i`, `author_affiliation_i`, `author_orcid_i`) first
@@ -257,6 +264,7 @@ submitRoutes.post('/submit/:id/publish', async (c) => {
     cross_categories_json: JSON.stringify(crossCategories),
     title: rawTitle,
     authors_json: JSON.stringify(authorsList),
+    ai_models_json: aiModelsJson,
     abstract: rawAbstract,
     comments,
     report_no: reportNo,
@@ -324,13 +332,14 @@ submitRoutes.post('/submit/:id/publish', async (c) => {
       : validateAuthorsInput(rawAuthorItems);
   const authors = authorsCheck.ok ? authorsCheck.authors : [];
 
-  if (!authorsCheck.ok) {
+  const metadataError = !modelsCheck.ok ? modelsCheck.error : !authorsCheck.ok ? authorsCheck.error : null;
+  if (metadataError) {
     return c.html(
       renderSubmitWizardPage({
         submission: buildMergedDraft(safeRev, rawAuthorItems),
         session,
         presignEnabled,
-        error: authorsCheck.error,
+        error: metadataError,
       }),
       400
     );
@@ -341,7 +350,7 @@ submitRoutes.post('/submit/:id/publish', async (c) => {
 
     const saved = await c.env.DB.prepare(
       `UPDATE submissions
-       SET primary_category = ?, cross_categories_json = ?, title = ?, authors_json = ?,
+       SET primary_category = ?, cross_categories_json = ?, title = ?, authors_json = ?, ai_models_json = ?,
            abstract = ?, comments = ?, report_no = ?, journal_ref = ?, doi = ?, license_uri = ?,
            policy_accepted = ?, author_certified = ?, draft_rev = draft_rev + 1, updated_at = datetime('now')
        WHERE id = ? AND user_id = ? AND status IN ('draft', 'files_uploaded') AND draft_rev = ?
@@ -352,6 +361,7 @@ submitRoutes.post('/submit/:id/publish', async (c) => {
         JSON.stringify(crossCategories),
         title,
         JSON.stringify(authors),
+        aiModelsJson,
         abstract,
         comments,
         reportNo,
@@ -374,6 +384,7 @@ submitRoutes.post('/submit/:id/publish', async (c) => {
         cross_categories_json: JSON.stringify(crossCategories),
         title,
         authors_json: JSON.stringify(authors),
+        ai_models_json: aiModelsJson,
         abstract,
         comments,
         report_no: reportNo,
@@ -423,6 +434,7 @@ submitRoutes.post('/submit/:id/publish', async (c) => {
     cross_categories_json: JSON.stringify(crossCategories),
     title,
     authors_json: JSON.stringify(authors),
+    ai_models_json: aiModelsJson,
     abstract,
     comments,
     report_no: reportNo,
@@ -540,6 +552,7 @@ submitRoutes.post('/submit/:id/publish', async (c) => {
       crossCategoriesJson: JSON.stringify(crossCategories),
       title,
       authorsJson: JSON.stringify(authors),
+      aiModelsJson,
       abstract,
       comments,
       reportNo,
@@ -558,6 +571,7 @@ submitRoutes.post('/submit/:id/publish', async (c) => {
         cross_categories_json: JSON.stringify(crossCategories),
         title,
         authors_json: JSON.stringify(authors),
+        ai_models_json: aiModelsJson,
         abstract,
         comments,
         report_no: reportNo,

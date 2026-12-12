@@ -23,7 +23,7 @@
    paper it starts at the margin like the rest, the abstract inset as on screen. The
    ancestor outranks abs.css, which loads later. */
 #content-inner #abs h1.title,
-#content-inner #abs div.authors,
+#content-inner #abs .paper-credits,
 #content-inner #abs div.dateline,
 #content-inner #abs div.metatable {
   margin-left: 0;

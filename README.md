@@ -42,7 +42,7 @@ A pixel-exact rebuild of **arxiv.org** running 100% on the Cloudflare developer 
 
 ```bash
 npm install
-npx wrangler d1 migrations apply arxiv-db --local
+npm run db:migrate:local
 npm run dev          # Starts full local Workers + D1 + R2 + KV + Queues on http://127.0.0.1:8787
 npm run test:e2e     # Runs full E2E auth, 6.5 MB multipart R2 upload, Range streaming & API checks
 npm run test:visual  # Runs Playwright pixelmatch comparison against live https://arxiv.org
@@ -58,3 +58,54 @@ export CLOUDFLARE_API_TOKEN="your-cloudflare-api-token"
 ```
 
 The script automatically provisions `arxiv-db` (D1), `arxiv-pdfs` (R2), `SESSIONS_KV` + `CACHE_KV` (KV), and `arxiv-ingest-queue` (Queues), updates `wrangler.jsonc`, applies remote D1 migrations, and deploys the Worker + static assets to Cloudflare's global edge.
+
+## Optional AI model disclosures
+
+**Before deploying**, stop the legacy importer, back up D1 and retain the original R2 objects. Apply migrations 0015 and 0016 in order. The Cloudflare deployment script runs both. Allow time for the full-text index rebuild and the [byline cleanup](#automatic-byline-cleanup). Migration 0015 adds empty model arrays to drafts, papers and versions. It also retires first-author model counts.
+
+The web form accepts comma-separated model names. JSON publication and batch ingestion accept `"ai_models": ["Example A", "Example B"]` independently of `authors`. Use only explicitly disclosed names. Omission preserves draft or existing import values and defaults to `[]` for new records. Send `[]` to clear a disclosure. Names are deduplicated case-insensitively. The limit is 32 names of up to 160 characters each, without commas or control characters.
+
+- JSON paper and search responses include `ai_models`. Atom exposes one `airxiv:ai_model` per model.
+- Use `/search/?searchtype=model&query=Example+A`, `/api/v1/search?field=model&q=Example+A` or `/api/query?search_query=model:Example+A` for exact, case-insensitive lookup. All-fields search also indexes model names.
+- The register at `/home3` counts disclosed models on published papers. Authors, citations and creator exports retain the source byline. Batch imports may have no authors.
+- Stop any external importer that generates author names. A matching legacy batch payload is returned in `rejected` even with an explicit `ai_models` array. Check the source, correct the byline, and supply an explicit array (empty when unknown) when resubmitting. Never copy the guessed name into the model field.
+
+## Automatic byline cleanup
+
+Migration 0016 removes the first credit from eligible imports in both `papers` and `paper_versions`. It updates author search and OAI datestamps. All remaining authors keep their order and metadata. Removing a sole synthetic credit leaves an empty byline. The migration leaves `ai_models` empty for a separate source-based backfill.
+
+The December 11, 2026 public snapshot contained 44,488 records. The [reconstructed rules](src/lib/legacy-byline.ts) reproduced 42,596 first credits. A hash match is evidence of a batch pattern and can coincide with a real credit. The migration excludes [2512.41577](https://aixiv.science/abs/aixiv.251217.000003) because the source names Gemini 3 Pro. The remaining 42,595 entries are candidates. Individual source declarations were unavailable for many papers.
+
+The [cleanup SQL](scripts/apply-byline-cleanup.sql) requires the audited ID, source label, URL and exact first credit without extra metadata. It skips claimed, seed, unpublished, disclosed, multi-version and inconsistent records. The correction log keeps the original byline and PDF reference. Live counts depend on these checks. To reproduce the generated migration from the audit bundle, run `node scripts/build-byline-migration.mjs papers.jsonl` with Node 22.18+ and compare its output to `migrations/0016_remove_synthetic_bylines.sql`. The generator verifies the snapshot digest before emitting SQL.
+
+After deployment, the five-minute Worker schedule checks up to 100 pending PDFs per run. Only the recognized one-page AI-RXIV archival template with the matching ID, byline and author metadata qualifies. The Worker stages a content-addressed copy, verifies the bytes, then switches both pointers in a single D1 batch after rechecking ownership and object pins. The original object remains in R2. PDFs may still display the old byline while pending. Previously cached immutable downloads may persist.
+
+Monitor the queue with `SELECT pdf_state, count(*) FROM byline_corrections GROUP BY pdf_state`. Rows without a PDF have state `none`. Unexpected templates, missing pins, conflicting changes and three failed attempts leave the original in place for `review`. Check those rows against the source before making any further corrections. After the queue drains, the five-minute trigger can be retired independently of the ten-minute housekeeping schedule.
+
+## Reviewing historical imports
+
+Use the manual path below for additional records that migration 0016 skipped. The scan identifies possible synthetic first authors. Only a source comparison can settle ambiguous cases.
+
+1. Take a D1 backup and retain original R2 objects. Use Node 22.18+ and a private working directory for the review files. Run the read-only scan after migration. Use `--local` for local D1, or `--remote` to inspect the configured live database.
+
+   ```sh
+   node scripts/cleanup-imports.mjs --scan --local > candidates.jsonl
+   ```
+
+2. Compare the source bylines with the candidates. Copy only confirmed removals to a small `reviewed.jsonl` batch. Preserve complete records. Check sole authors particularly carefully since their removal yields an empty byline. The scan skips user-owned papers, seeds, existing disclosures, and first authors with extra metadata. Handle multi-version papers and conflicting snapshots separately.
+3. For records without PDFs, generate SQL locally. For a confirmed original manuscript, set `"keep_source_pdf": true` on that review row to leave its bytes unchanged.
+
+   ```sh
+   node scripts/cleanup-imports.mjs --reviewed reviewed.jsonl > corrections.sql
+   ```
+
+   For generated archival PDFs, append `--stage-pdfs` before the redirect. **This flag writes new objects** to the configured R2 bucket using `R2_ENDPOINT`, `R2_BUCKET_NAME`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`. It checks the pinned file and the one-page AI-RXIV template, removes the prefix from the byline and PDF author metadata, validates the result and reads back the staged bytes. It refuses unrecognized templates. Use a test bucket for rehearsals. Never mix D1 and R2 environments.
+4. Inspect the SQL and staged copies. Apply each complete batch together to the same database after review. For local D1, run the following command.
+
+   ```sh
+   npx wrangler d1 execute ai-rxiv-db --local --file corrections.sql
+   ```
+
+5. Verify the current record, v1, PDF, author search and Atom feed against the review file. The SQL checks the original state before updating, so stale plans can skip rows. Rescan and investigate remaining candidates. The normal triggers update FTS and OAI indexes. The homepage cache expires after 60 seconds. Keep the backup and original object keys for rollback.
+
+Run `node --test scripts/cleanup-imports.test.mjs` for offline migration and PDF tests. The end-to-end suite exercises model search, publishing and version history. Set a local `INGEST_API_KEY` for the additional batch tests.

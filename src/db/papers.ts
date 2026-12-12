@@ -87,7 +87,7 @@ export async function getPaperById(
       .first<PaperVersionRow>(),
     env.DB.prepare(
       `SELECT paper_id, version, submitted_at, size_bytes, pdf_r2_key, src_r2_key, pdf_sha256,
-              source_type, validation_status, NULL AS title, NULL AS authors_json, NULL AS abstract,
+              source_type, validation_status, NULL AS title, NULL AS authors_json, ai_models_json, NULL AS abstract,
               comments, license_uri, doi, journal_ref, report_no, primary_category, categories_json,
               pdf_etag, pdf_pages
        FROM paper_versions
@@ -118,6 +118,7 @@ export async function getPaperById(
           ...paper,
           title: activeV.title || paper.title,
           authors_json: activeV.authors_json || paper.authors_json,
+          ai_models_json: activeV.ai_models_json,
           abstract: activeV.abstract || paper.abstract,
           primary_category: activeV.primary_category ?? (version === paper.latest_version ? paper.primary_category : ''),
           categories_json: vCategoriesJson,
@@ -686,6 +687,12 @@ function fieldToSqlCondition(
       binds.push(cleanDoi);
       return `p.doi = ?`;
     }
+    case 'model': {
+      binds.push(trimmed.replace(/^"(.*)"$/, '$1'));
+      return `p.ai_models_json <> '[]' AND EXISTS (
+        SELECT 1 FROM json_each(p.ai_models_json) m WHERE m.value = ? COLLATE NOCASE
+      )`;
+    }
     case 'author':
     case 'author_id': {
       const parts = trimmed
@@ -995,6 +1002,7 @@ export async function searchPapers(db: D1Database, params: SearchParams): Promis
           !looksLikePaperId &&
           primaryTextTerm.operator !== 'NOT' &&
           primaryTextTerm.field !== 'paper_id' &&
+          primaryTextTerm.field !== 'model' &&
           primaryTextTerm.field !== 'doi'
         ) {
           // Build the EXACT same normalized, field-qualified FTS query used by fieldToSqlCondition so
@@ -1528,6 +1536,7 @@ export interface ApprovedPublishMetadata {
   crossCategoriesJson: string;
   title: string;
   authorsJson: string;
+  aiModelsJson: string;
   abstract: string;
   comments: string;
   reportNo: string;
@@ -1577,6 +1586,7 @@ export async function publishSubmission(
       approved.crossCategoriesJson,
       approved.title,
       approved.authorsJson,
+      approved.aiModelsJson,
       approved.abstract,
       approved.comments,
       approved.reportNo,
@@ -1591,7 +1601,7 @@ export async function publishSubmission(
     if (approved.expectedPdfKey !== undefined) binds.push(approved.expectedPdfKey);
     lockedSub = await env.DB.prepare(
       `UPDATE submissions
-       SET primary_category = ?, cross_categories_json = ?, title = ?, authors_json = ?,
+       SET primary_category = ?, cross_categories_json = ?, title = ?, authors_json = ?, ai_models_json = ?,
            abstract = ?, comments = ?, report_no = ?, journal_ref = ?, doi = ?, license_uri = ?,
            policy_accepted = 1, author_certified = 1,
            status = 'publishing', publish_claim_id = ?, draft_rev = draft_rev + 1, updated_at = datetime('now')
@@ -1853,7 +1863,7 @@ export async function publishSubmission(
         ),
         env.DB.prepare(
           `UPDATE papers
-           SET latest_version = ?, title = ?, abstract = ?, authors_json = ?, authors_text = ?,
+           SET latest_version = ?, title = ?, abstract = ?, authors_json = ?, ai_models_json = ?, authors_text = ?,
                primary_category = ?, categories_json = ?, categories_text = ?,
                comments = ?, journal_ref = ?, report_no = ?, doi = COALESCE(NULLIF(?, ''), doi),
                msc_class = ?, acm_class = ?,
@@ -1866,6 +1876,7 @@ export async function publishSubmission(
           lockedSub.title,
           lockedSub.abstract,
           lockedSub.authors_json,
+          lockedSub.ai_models_json,
           authorsText,
           lockedSub.primary_category,
           JSON.stringify(allCats),
@@ -1895,10 +1906,10 @@ export async function publishSubmission(
         env.DB.prepare(
           `INSERT INTO paper_versions (
              paper_id, version, submitted_at, size_bytes, pdf_r2_key, src_r2_key,
-             pdf_sha256, pdf_etag, pdf_pages, source_type, validation_status, title, authors_json, abstract,
+             pdf_sha256, pdf_etag, pdf_pages, source_type, validation_status, title, authors_json, ai_models_json, abstract,
              comments, license_uri, doi, journal_ref, report_no, primary_category, categories_json
            )
-           SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'valid', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+           SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'valid', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
            WHERE ${claimGuard}`
         ).bind(
           existing.id,
@@ -1913,6 +1924,7 @@ export async function publishSubmission(
           finalSrcKey ? 'pdftex' : 'pdf',
           lockedSub.title,
           lockedSub.authors_json,
+          lockedSub.ai_models_json,
           lockedSub.abstract,
           lockedSub.comments || null,
           lockedSub.license_uri,
@@ -1992,7 +2004,6 @@ export async function publishSubmission(
         ...bumpHomeRollup(
           env.DB,
           {
-            authors_json: lockedSub.authors_json,
             journal_ref: lockedSub.journal_ref || null,
             comments: lockedSub.comments || null,
             announced_date: announcedDate,
@@ -2019,13 +2030,13 @@ export async function publishSubmission(
       env.DB.prepare(
         `INSERT INTO papers (
           id, yymm, seq_num, latest_version, title, abstract,
-          authors_json, authors_text, primary_category, categories_json, categories_text,
+          authors_json, ai_models_json, authors_text, primary_category, categories_json, categories_text,
           comments, journal_ref, report_no, doi, msc_class, acm_class, license_uri,
           submitter_user_id, submitter_name, submitter_email,
           submitted_at, updated_at, announced_date, oai_datestamp, status, is_seed,
           has_pdf, has_html, has_src, pdf_size_bytes, pdf_pages, pdf_sha256, pdf_r2_key, src_r2_key
         )
-        SELECT ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', 0, 1, 0, ?, ?, ?, ?, ?, ?
+        SELECT ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', 0, 1, 0, ?, ?, ?, ?, ?, ?
         WHERE ${claimGuard}`
       ).bind(
         paperId,
@@ -2034,6 +2045,7 @@ export async function publishSubmission(
         lockedSub.title,
         lockedSub.abstract,
         lockedSub.authors_json,
+        lockedSub.ai_models_json,
         authorsText,
         lockedSub.primary_category,
         JSON.stringify(allCats),
@@ -2064,10 +2076,10 @@ export async function publishSubmission(
       env.DB.prepare(
         `INSERT INTO paper_versions (
            paper_id, version, submitted_at, size_bytes, pdf_r2_key, src_r2_key,
-           pdf_sha256, pdf_etag, pdf_pages, source_type, validation_status, title, authors_json, abstract,
+           pdf_sha256, pdf_etag, pdf_pages, source_type, validation_status, title, authors_json, ai_models_json, abstract,
            comments, license_uri, doi, journal_ref, report_no, primary_category, categories_json
          )
-         SELECT ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, 'valid', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+         SELECT ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, 'valid', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
          WHERE ${claimGuard}`
       ).bind(
         paperId,
@@ -2081,6 +2093,7 @@ export async function publishSubmission(
         srcKey ? 'pdftex' : 'pdf',
         lockedSub.title,
         lockedSub.authors_json,
+        lockedSub.ai_models_json,
         lockedSub.abstract,
         lockedSub.comments || null,
         lockedSub.license_uri,
@@ -2132,7 +2145,6 @@ export async function publishSubmission(
       bumpHomeRollup(
         env.DB,
         {
-          authors_json: lockedSub.authors_json,
           journal_ref: lockedSub.journal_ref || null,
           comments: lockedSub.comments || null,
           announced_date: announcedDate,
@@ -2227,10 +2239,10 @@ export async function withdrawPaper(
     env.DB.prepare(
       `INSERT OR IGNORE INTO paper_versions (
          paper_id, version, submitted_at, size_bytes, pdf_r2_key, source_type, validation_status,
-         title, authors_json, abstract, comments, license_uri, doi, journal_ref, report_no,
+         title, authors_json, ai_models_json, abstract, comments, license_uri, doi, journal_ref, report_no,
          primary_category, categories_json
        )
-       SELECT ?, ?, ?, 0, NULL, 'withdrawn', 'valid', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+       SELECT ?, ?, ?, 0, NULL, 'withdrawn', 'valid', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
        WHERE EXISTS (SELECT 1 FROM papers WHERE id = ? AND status = 'withdrawn' AND latest_version = ?)`
     ).bind(
       paperId,
@@ -2238,6 +2250,7 @@ export async function withdrawPaper(
       nowIso,
       existing.title,
       existing.authors_json,
+      existing.ai_models_json,
       existing.abstract,
       cleanReason,
       existing.license_uri,
@@ -2275,6 +2288,7 @@ export async function ingestPaperBatch(
     title: string;
     abstract: string;
     authors: { name: string; affiliation?: string }[];
+    aiModels?: string[];
     primaryCategory: string;
     categories: string[];
     comments?: string | null;
@@ -2327,7 +2341,7 @@ export async function ingestPaperBatch(
       ingest_token: string | null;
       status: string;
       pdf_sha256: string | null;
-      authors_json: string;
+      ai_models_json: string;
       journal_ref: string | null;
       comments: string | null;
       submitted_at: string;
@@ -2337,7 +2351,7 @@ export async function ingestPaperBatch(
   const idList = uniqueItems.map((i) => i.id);
   const ph = idList.map(() => '?').join(',');
   const existingRows = await env.DB.prepare(
-    `SELECT id, submitter_user_id, latest_version, categories_json, announced_date, updated_at, ingest_token, status, pdf_sha256, authors_json, journal_ref, comments, submitted_at FROM papers WHERE id IN (${ph})`
+    `SELECT id, submitter_user_id, latest_version, categories_json, announced_date, updated_at, ingest_token, status, pdf_sha256, ai_models_json, journal_ref, comments, submitted_at FROM papers WHERE id IN (${ph})`
   )
     .bind(...idList)
     .all<{
@@ -2350,7 +2364,7 @@ export async function ingestPaperBatch(
       ingest_token: string | null;
       status: string;
       pdf_sha256: string | null;
-      authors_json: string;
+      ai_models_json: string;
       journal_ref: string | null;
       comments: string | null;
       submitted_at: string;
@@ -2379,6 +2393,8 @@ export async function ingestPaperBatch(
     const seqMatch = input.id.match(/^(\d{4})\.(\d{4,6})$/);
     const seq = seqMatch ? Number(seqMatch[2]) : 0;
 
+    // Omitted fields on a metadata-only overwrite preserve an existing disclosure.
+    const modelsJson = input.aiModels === undefined ? existing?.ai_models_json ?? '[]' : JSON.stringify(input.aiModels);
     const versions = input.versions ?? [
       { version: 1, submittedAt: input.submittedAt, sizeBytes: input.pdfSizeBytes ?? 0 },
     ];
@@ -2479,12 +2495,12 @@ export async function ingestPaperBatch(
         env.DB.prepare(
           `INSERT INTO papers (
             id, yymm, seq_num, latest_version, title, abstract,
-            authors_json, authors_text, primary_category, categories_json, categories_text,
+            authors_json, ai_models_json, authors_text, primary_category, categories_json, categories_text,
             comments, journal_ref, report_no, msc_class, acm_class, doi, license_uri,
             submitter_name, submitted_at, updated_at, announced_date, oai_datestamp, status, is_seed,
             has_pdf, has_html, has_src, pdf_size_bytes, pdf_pages, pdf_sha256, pdf_r2_key, src_r2_key,
             blog_links_count, dblp_url
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         ).bind(
           input.id,
           yymm,
@@ -2493,6 +2509,7 @@ export async function ingestPaperBatch(
           input.title,
           input.abstract,
           JSON.stringify(input.authors),
+          modelsJson,
           input.authors.map((a) => a.name).join(', '),
           input.primaryCategory,
           JSON.stringify(allCats),
@@ -2530,9 +2547,9 @@ export async function ingestPaperBatch(
           env.DB.prepare(
             `INSERT INTO paper_versions (
                paper_id, version, submitted_at, size_bytes, pdf_r2_key, src_r2_key, pdf_sha256,
-               pdf_etag, pdf_pages, source_type, validation_status, title, authors_json, abstract,
+               pdf_etag, pdf_pages, source_type, validation_status, title, authors_json, ai_models_json, abstract,
                comments, license_uri, doi, journal_ref, report_no, primary_category, categories_json
-             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pdftex', 'valid', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pdftex', 'valid', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
           ).bind(
             input.id,
             v.version,
@@ -2545,6 +2562,7 @@ export async function ingestPaperBatch(
             isLatestV ? pdfPages : 0,
             input.title,
             JSON.stringify(input.authors),
+            modelsJson,
             input.abstract,
             isLatestV ? (input.comments ?? null) : null,
             input.licenseUri ?? 'https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/',
@@ -2583,7 +2601,7 @@ export async function ingestPaperBatch(
         env.DB.prepare(
           `UPDATE papers
            SET latest_version = MAX(latest_version, ?),
-               title = ?, abstract = ?, authors_json = ?, authors_text = ?,
+               title = ?, abstract = ?, authors_json = ?, ai_models_json = ?, authors_text = ?,
                primary_category = ?, categories_json = ?, categories_text = ?,
                comments = COALESCE(?, comments), journal_ref = COALESCE(?, journal_ref),
                doi = COALESCE(?, doi),
@@ -2611,6 +2629,7 @@ export async function ingestPaperBatch(
           input.title,
           input.abstract,
           JSON.stringify(input.authors),
+          modelsJson,
           input.authors.map((a) => a.name).join(', '),
           input.primaryCategory,
           JSON.stringify(allCats),
@@ -2658,10 +2677,10 @@ export async function ingestPaperBatch(
           env.DB.prepare(
             `INSERT OR IGNORE INTO paper_versions (
                paper_id, version, submitted_at, size_bytes, pdf_r2_key, src_r2_key, pdf_sha256,
-               pdf_etag, pdf_pages, source_type, validation_status, title, authors_json, abstract,
+               pdf_etag, pdf_pages, source_type, validation_status, title, authors_json, ai_models_json, abstract,
                comments, license_uri, doi, journal_ref, report_no, primary_category, categories_json
              )
-             SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pdftex', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${owGuard}`
+             SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pdftex', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${owGuard}`
           ).bind(
             input.id,
             v.version,
@@ -2675,6 +2694,7 @@ export async function ingestPaperBatch(
             isLatestV && pdfMode === -1 ? 'rejected' : 'valid',
             input.title,
             JSON.stringify(input.authors),
+            modelsJson,
             input.abstract,
             isLatestV ? (input.comments ?? null) : null,
             input.licenseUri ?? 'https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/',
@@ -2692,7 +2712,7 @@ export async function ingestPaperBatch(
             env.DB.prepare(
               `UPDATE paper_versions
                SET size_bytes = CASE WHEN size_bytes = 0 THEN ? ELSE size_bytes END, pdf_r2_key = ?, pdf_sha256 = COALESCE(?, pdf_sha256), pdf_etag = COALESCE(NULLIF(TRIM(pdf_etag), ''), ?), pdf_pages = ?, validation_status = 'valid',
-                   title = ?, authors_json = ?, abstract = ?, primary_category = ?, categories_json = ?,
+                   title = ?, authors_json = ?, ai_models_json = ?, abstract = ?, primary_category = ?, categories_json = ?,
                    comments = COALESCE(?, comments), journal_ref = COALESCE(?, journal_ref),
                    doi = COALESCE(?, doi), report_no = COALESCE(?, report_no)
                WHERE paper_id = ? AND version = ? AND ${owGuard}`
@@ -2704,6 +2724,7 @@ export async function ingestPaperBatch(
               isLatestV ? pdfPages : 0,
               input.title,
               JSON.stringify(input.authors),
+              modelsJson,
               input.abstract,
               input.primaryCategory,
               JSON.stringify(allCats),
@@ -2731,13 +2752,14 @@ export async function ingestPaperBatch(
           paperStmts.push(
             env.DB.prepare(
               `UPDATE paper_versions
-               SET title = ?, authors_json = ?, abstract = ?, primary_category = ?, categories_json = ?,
+               SET title = ?, authors_json = ?, ai_models_json = ?, abstract = ?, primary_category = ?, categories_json = ?,
                    comments = COALESCE(?, comments), journal_ref = COALESCE(?, journal_ref),
                    doi = COALESCE(?, doi), report_no = COALESCE(?, report_no)
                WHERE paper_id = ? AND version = ? AND ${owGuard}`
             ).bind(
               input.title,
               JSON.stringify(input.authors),
+              modelsJson,
               input.abstract,
               input.primaryCategory,
               JSON.stringify(allCats),
@@ -2829,7 +2851,6 @@ export async function ingestPaperBatch(
           ...bumpHomeRollup(
             env.DB,
             {
-              authors_json: JSON.stringify(input.authors),
               journal_ref: input.journalRef ?? null,
               comments: input.comments ?? null,
               announced_date: effectiveAnnouncedDate,
