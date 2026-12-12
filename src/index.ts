@@ -18,7 +18,7 @@ import {
   type SearchTerm,
 } from './db/papers';
 import { consumeSciScapePdf, dispatchSciScapePdfs } from './db/sciscape-pdfs';
-import { processBylinePdfs } from './db/byline-pdfs';
+import { consumeBylinePdfs, dispatchBylinePdfs } from './db/byline-pdfs';
 import { getHomeData } from './db/home';
 import { ARCHIVE_MAP, ARXIV_GROUPS, CATEGORY_MAP, GROUP_MAP, GROUP_SEARCH_KEY } from './lib/taxonomy';
 import { SEED_PAPERS } from './db/seed-data';
@@ -1224,6 +1224,12 @@ export default {
    */
   async queue(batch: MessageBatch<IngestQueueMessage>, env: Env): Promise<void> {
     for (const msg of batch.messages) {
+      if (msg.body?.jobType === 'byline_pdf') {
+        const { paperIds, jobId } = msg.body;
+        if (Array.isArray(paperIds) && jobId) await consumeBylinePdfs(env, paperIds, jobId);
+        msg.ack();
+        continue;
+      }
       if (msg.body?.jobType === 'sciscape_pdf') {
         const { paperId, jobId } = msg.body;
         if (paperId && jobId) await consumeSciScapePdf(env, paperId, jobId);
@@ -1544,9 +1550,12 @@ export default {
    * - Phase 5 (runs last, bounded R2 budget): Drain durable validation outbox (FIFO, exclusive lease, LIMIT 3 => <= 387 R2 ops)
    */
   async scheduled(_event: ScheduledEvent, env: Env, _ctx: ExecutionContext): Promise<void> {
-    if (_event.cron === '* * * * *') return dispatchSciScapePdfs(env);
-    // A separate invocation keeps PDF repairs out of the housekeeping R2 budget.
-    if (_event.cron === '*/5 * * * *') return processBylinePdfs(env);
+    if (_event.cron === '* * * * *') {
+      await Promise.all([dispatchSciScapePdfs(env), dispatchBylinePdfs(env)]);
+      return;
+    }
+    // Ignore late invocations of the retired five-minute repair schedule.
+    if (_event.cron === '*/5 * * * *') return;
     const now = Date.now();
     const cronClaim = `cr_${randomToken(12)}`;
     const doneGuard = `EXISTS (SELECT 1 FROM multipart_uploads WHERE upload_id = ? AND status = 'aborted' AND claim_token = ?)`;

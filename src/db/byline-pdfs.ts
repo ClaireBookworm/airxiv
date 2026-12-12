@@ -40,23 +40,57 @@ async function stage(bucket: R2Bucket, job: Job) {
   return { key, hash, etag: copy.httpEtag, size: bytes.length };
 }
 
-export async function processBylinePdfs({ DB, PDF_BUCKET }: Pick<Env, 'DB' | 'PDF_BUCKET'>) {
-  const { results } = await DB.prepare(
-    "SELECT id,credit,old_key,old_etag,old_sha,attempts FROM byline_corrections WHERE pdf_state='pending' ORDER BY attempts,id LIMIT 100"
-  ).all<Job>();
+// Each message handles at most ten small files sequentially. Independent
+// messages can run concurrently without holding a thousand PDFs in memory.
+const groupSize = 10;
+
+export async function dispatchBylinePdfs(env: Env) {
+  const rate = Number(env.BYLINE_PDFS_PER_MINUTE);
+  if (!env.INGEST_QUEUE || !Number.isInteger(rate) || rate < 1) return;
+  const token = crypto.randomUUID();
+  const { results } = await env.DB.prepare(`
+    UPDATE byline_corrections SET pdf_token=?,pdf_due=unixepoch()+900
+    WHERE id IN (SELECT id FROM byline_corrections
+      WHERE pdf_state='pending' AND pdf_due<=unixepoch()
+      ORDER BY pdf_due,attempts,id LIMIT ?)
+    RETURNING id`).bind(token, Math.min(rate, 100 * groupSize)).all<{ id: string }>();
+  const batch = [];
+  for (let i = 0; i < results.length; i += groupSize) {
+    const paperIds = results.slice(i, i + groupSize).map(r => r.id);
+    batch.push({
+      body: { jobType: 'byline_pdf' as const, jobId: token, paperIds },
+      delaySeconds: Math.floor(i * 60 / results.length),
+    });
+  }
+  if (batch.length) await env.INGEST_QUEUE.sendBatch(batch);
+}
+
+export async function consumeBylinePdfs(
+  { DB, PDF_BUCKET }: Pick<Env, 'DB' | 'PDF_BUCKET'>, ids: string[], token: string,
+) {
+  if (!ids.length || ids.length > groupSize) return;
+  // Rotate the lease on receipt. Redeliveries and late writes from a worker
+  // whose lease expired cannot claim or publish the same group again.
+  const lease = crypto.randomUUID();
+  const { results } = await DB.prepare(`
+    UPDATE byline_corrections SET pdf_token=?,pdf_due=unixepoch()+900
+    WHERE pdf_state='pending' AND pdf_token=? AND id IN (SELECT value FROM json_each(?))
+    RETURNING id,credit,old_key,old_etag,old_sha,attempts`)
+    .bind(lease, token, JSON.stringify(ids)).all<Job>();
 
   for (const job of results) {
     try {
       const copy = await stage(PDF_BUCKET, job);
       if (!copy) {
-        await DB.prepare("UPDATE byline_corrections SET pdf_state='review' WHERE id=? AND pdf_state='pending'")
-          .bind(job.id).run();
+        await DB.prepare(`UPDATE byline_corrections SET pdf_state='review',pdf_token=NULL
+          WHERE id=? AND pdf_state='pending' AND pdf_token=?`)
+          .bind(job.id, lease).run();
         continue;
       }
       // One D1 transaction. Recheck the parent and version pins together before
       // moving either pointer. The old key stays in the correction log for rollback.
       await DB.batch([
-        DB.prepare(`UPDATE byline_corrections SET pdf_state=CASE WHEN EXISTS (
+        DB.prepare(`UPDATE byline_corrections SET pdf_token=NULL,pdf_state=CASE WHEN EXISTS (
           SELECT 1 FROM papers p JOIN paper_versions v ON p.id=v.paper_id AND v.version=1
           WHERE p.id=byline_corrections.id AND p.latest_version=1 AND p.status='published'
             AND p.submitter_user_id IS NULL AND p.is_seed=0
@@ -67,8 +101,8 @@ export async function processBylinePdfs({ DB, PDF_BUCKET }: Pick<Env, 'DB' | 'PD
             AND (p.pdf_sha256 IS NULL OR p.pdf_sha256=old_sha)
             AND (v.pdf_sha256 IS NULL OR v.pdf_sha256=old_sha)
           ) THEN 'applying' ELSE 'review' END
-          WHERE id=? AND pdf_state='pending' AND old_key=? AND old_etag=? AND old_sha IS ?`)
-          .bind(job.id, job.old_key, job.old_etag, job.old_sha),
+          WHERE id=? AND pdf_state='pending' AND pdf_token=? AND old_key=? AND old_etag=? AND old_sha IS ?`)
+          .bind(job.id, lease, job.old_key, job.old_etag, job.old_sha),
         DB.prepare(`UPDATE paper_versions SET pdf_r2_key=?,pdf_sha256=?,pdf_etag=?,size_bytes=?,pdf_pages=1
           WHERE version=1 AND paper_id=(SELECT id FROM byline_corrections WHERE id=? AND pdf_state='applying')`)
           .bind(copy.key, copy.hash, copy.etag, copy.size, job.id),
@@ -81,9 +115,9 @@ export async function processBylinePdfs({ DB, PDF_BUCKET }: Pick<Env, 'DB' | 'PD
       ]);
     } catch (err) {
       console.error('[byline PDF]', job.id, err);
-      await DB.prepare(`UPDATE byline_corrections SET attempts=attempts+1,
+      await DB.prepare(`UPDATE byline_corrections SET attempts=attempts+1,pdf_token=NULL,pdf_due=unixepoch()+60,
           pdf_state=CASE WHEN attempts>=2 THEN 'review' ELSE 'pending' END
-        WHERE id=? AND attempts=? AND pdf_state='pending'`).bind(job.id, job.attempts).run();
+        WHERE id=? AND pdf_token=? AND pdf_state='pending'`).bind(job.id, lease).run();
     }
   }
 }

@@ -22,17 +22,30 @@ const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('h
 export async function dispatchSciScapePdfs(env: Env) {
   const limit = Number(env.SCISCAPE_PDFS_PER_MINUTE);
   if (!env.INGEST_QUEUE || !env.SCISCAPE_BROWSER || !Number.isInteger(limit) || limit < 1) return;
-  const count = Math.min(limit, 10);
+  // Reserve up to five slots for fresh imports. The initial backfill fills
+  // the rest of the batch, so total dispatch never exceeds 100 per tick.
+  const count = Math.min(limit, 100);
   const { results } = await env.DB.prepare(`
     UPDATE sciscape_pdf_jobs SET token=lower(hex(randomblob(16))), state='sent', due=unixepoch()+900
-    WHERE id IN (SELECT id FROM sciscape_pdf_jobs
-      WHERE state IN ('queued','sent','running') AND due<=unixepoch()
-      ORDER BY due,id LIMIT ?)
-    RETURNING id,token`).bind(count).all<{ id: string; token: string }>();
+    WHERE id IN (
+      SELECT id FROM (
+        SELECT id FROM sciscape_pdf_jobs
+        WHERE backfill=0 AND state IN ('queued','sent','running') AND due<=unixepoch()
+        ORDER BY due,id LIMIT 5
+      )
+      UNION ALL
+      SELECT id FROM (
+        SELECT id FROM sciscape_pdf_jobs
+        WHERE backfill=1 AND state IN ('queued','sent','running') AND due<=unixepoch()
+        ORDER BY due,id LIMIT ?
+      )
+      LIMIT ?
+    )
+    RETURNING id,token`).bind(count, count).all<{ id: string; token: string }>();
   if (results.length) {
     await env.INGEST_QUEUE.sendBatch(results.map(({ id, token }, i) => ({
       body: { jobType: 'sciscape_pdf' as const, paperId: id, jobId: token },
-      delaySeconds: Math.floor(i * 60 / count),
+      delaySeconds: Math.floor(i * 60 / results.length),
     })));
   }
 }

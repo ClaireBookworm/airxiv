@@ -13,7 +13,8 @@
     "binding": "ASSETS"
   },
   "vars": {
-    "SCISCAPE_PDFS_PER_MINUTE": "5",
+    "SCISCAPE_PDFS_PER_MINUTE": "100",
+    "BYLINE_PDFS_PER_MINUTE": "1000",
     "SITE_NAME": "AI-RXIV",
     "PUBLIC_ORIGIN": "https://ai-rxiv.com",
     "PAPER_COUNT_DISPLAY": "open-access",
@@ -70,8 +71,7 @@
   "triggers": {
     "crons": [
       "* * * * *",
-      "*/10 * * * *",
-      "*/5 * * * *"
+      "*/10 * * * *"
     ]
   }
 }

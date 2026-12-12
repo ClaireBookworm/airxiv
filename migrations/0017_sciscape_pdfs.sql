@@ -25,6 +25,7 @@ WHERE p.status='published' AND p.latest_version=1 AND p.is_seed=0 AND p.submitte
 CREATE TABLE sciscape_pdf_jobs (
   id TEXT PRIMARY KEY REFERENCES papers(id) ON DELETE CASCADE,
   digest TEXT NOT NULL,
+  backfill INTEGER NOT NULL DEFAULT 0,
   state TEXT NOT NULL DEFAULT 'queued',
   due INTEGER NOT NULL DEFAULT 0,
   token TEXT,
@@ -33,19 +34,39 @@ CREATE TABLE sciscape_pdf_jobs (
   old_key TEXT, old_etag TEXT, old_sha TEXT, old_size INTEGER,
   new_key TEXT, new_sha TEXT
 ) WITHOUT ROWID;
-CREATE INDEX sciscape_pdf_due ON sciscape_pdf_jobs(due,id)
+CREATE INDEX sciscape_pdf_due ON sciscape_pdf_jobs(backfill,due,id)
   WHERE state IN ('queued','sent','running');
 
--- Let 0016 finish its smaller byline repair first. Its fallback stays usable
--- during the render and is retained in R2 after the switch.
-INSERT INTO sciscape_pdf_jobs(id,digest,state)
-SELECT s.id,s.digest,CASE WHEN b.pdf_state='pending' THEN 'waiting' ELSE 'queued' END
-FROM sciscape_pdf_sources s LEFT JOIN byline_corrections b ON b.id=s.id;
+-- Existing imports get the initial backfill rate. New imports use the
+-- lower ongoing rate even when they arrive during the backfill.
+INSERT INTO sciscape_pdf_jobs(id,digest,backfill)
+SELECT id,digest,1 FROM sciscape_pdf_sources;
 
-CREATE TRIGGER sciscape_after_repair AFTER UPDATE OF pdf_state ON byline_corrections
-WHEN NEW.pdf_state IN ('corrected','review')
+-- Lease byline work in small groups. Repair other archives first so the
+-- SciScape renderer has time to replace overlapping summaries directly.
+ALTER TABLE byline_corrections ADD COLUMN pdf_token TEXT;
+ALTER TABLE byline_corrections ADD COLUMN pdf_due INTEGER NOT NULL DEFAULT 0;
+UPDATE byline_corrections SET pdf_due=unixepoch()
+  WHERE pdf_state='pending' AND id IN (SELECT id FROM sciscape_pdf_jobs);
+CREATE INDEX byline_pdf_due ON byline_corrections(pdf_due,attempts,id)
+  WHERE pdf_state='pending';
+
+-- Reserve the placeholder only while a render is in flight. The separate
+-- byline repair can still run before dispatch or after a failed render.
+-- Its writes all require pdf_state='pending', including for in-flight jobs.
+CREATE TRIGGER sciscape_reserve_pdf AFTER UPDATE OF state ON sciscape_pdf_jobs
+WHEN NEW.state='running'
 BEGIN
-  UPDATE sciscape_pdf_jobs SET state='queued' WHERE id=NEW.id AND state='waiting';
+  UPDATE byline_corrections SET pdf_state='rendering',pdf_token=NULL,pdf_due=0
+    WHERE id=NEW.id AND pdf_state='pending';
+END;
+
+CREATE TRIGGER sciscape_release_pdf AFTER UPDATE OF state ON sciscape_pdf_jobs
+WHEN NEW.state IN ('done','review','queued','sent') AND OLD.state IN ('running','applying')
+BEGIN
+  UPDATE byline_corrections
+    SET pdf_state=CASE WHEN NEW.state='done' THEN 'replaced' ELSE 'pending' END
+    WHERE id=NEW.id AND pdf_state='rendering';
 END;
 
 CREATE TRIGGER sciscape_on_import AFTER INSERT ON paper_versions WHEN NEW.version=1
@@ -59,6 +80,7 @@ CREATE TRIGGER sciscape_on_metadata
 AFTER UPDATE OF comments,journal_ref,pdf_etag,validation_status ON paper_versions
 WHEN NEW.version=1 AND NOT EXISTS (SELECT 1 FROM sciscape_pdf_jobs WHERE id=NEW.paper_id)
 BEGIN
-  INSERT OR IGNORE INTO sciscape_pdf_jobs(id,digest)
-    SELECT id,digest FROM sciscape_pdf_sources WHERE id=NEW.paper_id;
+  INSERT OR IGNORE INTO sciscape_pdf_jobs(id,digest,backfill)
+    SELECT id,digest,EXISTS (SELECT 1 FROM byline_corrections WHERE id=NEW.paper_id)
+    FROM sciscape_pdf_sources WHERE id=NEW.paper_id;
 END;

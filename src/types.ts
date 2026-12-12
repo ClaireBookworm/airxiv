@@ -6,6 +6,7 @@ export interface Env {
   CACHE_KV: KVNamespace;
   SCISCAPE_BROWSER?: import('@cloudflare/puppeteer').BrowserWorker;
   SCISCAPE_PDFS_PER_MINUTE?: string;
+  BYLINE_PDFS_PER_MINUTE?: string;
   INGEST_QUEUE?: Queue<IngestQueueMessage>;
   SITE_NAME: string;
   PAPER_COUNT_DISPLAY: string;
@@ -28,8 +29,9 @@ export interface Env {
 
 export interface IngestQueueMessage {
   jobId?: string;
-  jobType: 'sciscape_pdf' | 'validate_pdf' | 'index_paper' | 'bulk_ingest' | 'reclaim_r2' | 'expire_upload';
+  jobType: 'byline_pdf' | 'sciscape_pdf' | 'validate_pdf' | 'index_paper' | 'bulk_ingest' | 'reclaim_r2' | 'expire_upload';
   paperId?: string;
+  paperIds?: string[];
   version?: number;
   r2Key?: string;
   uploadId?: string;

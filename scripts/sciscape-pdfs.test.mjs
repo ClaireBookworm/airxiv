@@ -4,13 +4,19 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import { PDFDocument, PDFName } from 'pdf-lib';
-import { processBylinePdfs } from '../src/db/byline-pdfs.ts';
+import { dispatchBylinePdfs, consumeBylinePdfs } from '../src/db/byline-pdfs.ts';
 import { consumeSciScapePdf, dispatchSciScapePdfs, checkSciScapePdf } from '../src/db/sciscape-pdfs.ts';
 
 const id = '2611.70775';
 const digest = 'a5131355b9615ad61701e5d9153c945a9c7131afa9f7fc74727e0c5924dba0c6';
 const comment = 'SciScape (sciscape.io) | TESS | https://sciscape.io/p/' + digest;
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+
+async function processBylinePdfs(env) {
+  const pending = [];
+  await dispatchBylinePdfs({ ...env, INGEST_QUEUE: { sendBatch: batch => pending.push(...batch) } });
+  for (const { body } of pending) await consumeBylinePdfs(env, body.paperIds, body.jobId);
+}
 
 async function archival(generated, pages = 1, source = digest) {
   const doc = await PDFDocument.create();
@@ -94,7 +100,7 @@ function setup({ file, future = false, comments = comment, before = '' } = {}) {
       },
     },
     INGEST_QUEUE: { sendBatch: batch => messages.push(...batch.map(m => m.body)) },
-    SCISCAPE_BROWSER: {}, SCISCAPE_PDFS_PER_MINUTE: '5',
+    SCISCAPE_BROWSER: {}, SCISCAPE_PDFS_PER_MINUTE: '100', BYLINE_PDFS_PER_MINUTE: '1000',
   };
   const row = table => db.prepare('SELECT * FROM ' + table).get();
   const job = () => row('sciscape_pdf_jobs');
@@ -108,8 +114,7 @@ function setup({ file, future = false, comments = comment, before = '' } = {}) {
 test('0016 finishes first, then both pointers switch once and the fallback remains intact', async () => {
   const original = await archival(true);
   const { db, env, objects, messages, dispatch, row, job } = setup({ file: original });
-  assert.equal(job().state, 'waiting');
-  assert.equal(await dispatch(), undefined);
+  assert.equal(job().backfill, 1);
   await processBylinePdfs(env);
   const fallback = row('papers').pdf_r2_key;
   assert.match(fallback, /^corrections\//);
@@ -229,4 +234,122 @@ test('the post-migration R2 pin backfill makes a legacy file eligible', async ()
   assert.equal(job(), undefined);
   db.exec("UPDATE paper_versions SET pdf_etag='pin'");
   assert.equal(job().state, 'queued');
+  assert.equal(job().backfill, 1);
+});
+
+test('a pending byline repair never throttles or overwrites a full download', async () => {
+  const { env, dispatch, row, job } = setup({ file: await archival(true) });
+  assert.equal(row('byline_corrections').pdf_state, 'pending');
+  await consumeSciScapePdf(env, id, await dispatch(), async () => {
+    assert.equal(row('byline_corrections').pdf_state, 'rendering');
+    await processBylinePdfs(env);
+    assert.equal(row('papers').pdf_r2_key, 'original');
+    return rendered();
+  });
+  assert.equal(job().state, 'done');
+  assert.equal(row('byline_corrections').pdf_state, 'replaced');
+  await processBylinePdfs(env);
+  assert.equal(row('papers').pdf_r2_key, job().new_key);
+});
+
+test('unsuccessful downloads release pending fallback repairs', async () => {
+  const { env, dispatch, row, job } = setup({ file: await archival(true) });
+  await consumeSciScapePdf(env, id, await dispatch(), async () => Buffer.from('invalid'));
+  assert.equal(job().state, 'review');
+  assert.equal(row('byline_corrections').pdf_state, 'pending');
+  await processBylinePdfs(env);
+  assert.equal(row('byline_corrections').pdf_state, 'corrected');
+  assert.match(row('papers').pdf_r2_key, /^corrections\//);
+});
+
+test('a full minute staggers 100 jobs and falls back to five for future imports', async () => {
+  const { env, db } = setup();
+  const batches = [];
+  env.INGEST_QUEUE.sendBatch = batch => batches.push(batch);
+  const add = db.prepare(`INSERT INTO papers
+    (id,yymm,title,abstract,authors_json,authors_text,primary_category,categories_json,categories_text,
+     comments,journal_ref,submitter_name,submitted_at,updated_at,announced_date,has_pdf)
+    SELECT ?,yymm,title,abstract,authors_json,authors_text,primary_category,categories_json,categories_text,
+      comments,journal_ref,submitter_name,submitted_at,updated_at,announced_date,0 FROM papers WHERE id=?`);
+  for (let i = 0; i < 119; i++) add.run('2611.' + (30000 + i), id);
+  db.exec(`INSERT INTO paper_versions(paper_id,version,submitted_at)
+    SELECT id,1,submitted_at FROM papers WHERE id LIKE '2611.3%';
+    UPDATE sciscape_pdf_jobs SET backfill=1 WHERE id BETWEEN '2611.30000' AND '2611.30098'`);
+  const tick = () => dispatchSciScapePdfs(env);
+  await tick();
+  const batch = batches[0];
+  assert.equal(batch.length, 100);
+  assert.equal(new Set(batch.map(m => m.body.paperId)).size, 100);
+  assert.equal(batch.filter(m => m.body.paperId >= '2611.30099' && m.body.paperId !== id).length, 5);
+  assert.deepEqual(batch.map(m => m.delaySeconds), Array.from({ length: 100 }, (_, i) => Math.floor(i * 0.6)));
+  await tick();
+  assert.equal(batches[1].length, 10);
+  await tick();
+  assert.deepEqual(batches[2].map(m => m.delaySeconds), [0, 12, 24, 36, 48]);
+  await dispatchSciScapePdfs({ ...env, SCISCAPE_PDFS_PER_MINUTE: '2' });
+  assert.equal(batches[3].length, 2);
+});
+
+test('1,000 byline repairs fit in one batch of 100 messages and expired leases are recoverable', async () => {
+  const { env, db } = setup({ file: await archival(true) });
+  const batches = [];
+  env.INGEST_QUEUE.sendBatch = batch => batches.push(batch);
+  db.exec(`WITH RECURSIVE rows(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM rows WHERE i<1000)
+    INSERT INTO byline_corrections(id,credit,old_authors,new_authors,pdf_state)
+      SELECT 'archive-'||i,'Model','[]','[]','pending' FROM rows`);
+  await dispatchBylinePdfs({ ...env, BYLINE_PDFS_PER_MINUTE: '0' });
+  assert.equal(batches.length, 0);
+  await dispatchBylinePdfs(env);
+  const first = batches[0];
+  assert.equal(first.length, 100);
+  assert.ok(first.every(m => m.body.paperIds.length === 10 && m.body.jobType === 'byline_pdf'));
+  assert.equal(new Set(first.flatMap(m => m.body.paperIds)).size, 1000);
+  assert.equal(first[99].delaySeconds, 59);
+  await dispatchBylinePdfs(env);
+  const next = batches[1][0].body;
+  assert.deepEqual(next.paperIds, [id]);
+  await dispatchBylinePdfs(env);
+  assert.equal(batches.length, 2);
+  db.prepare('UPDATE byline_corrections SET pdf_due=0 WHERE id=?').run(id);
+  await dispatchBylinePdfs(env);
+  await consumeBylinePdfs(env, next.paperIds, next.jobId);
+  const state = () => db.prepare('SELECT pdf_state FROM byline_corrections WHERE id=?').get(id).pdf_state;
+  assert.equal(state(), 'pending');
+  await consumeBylinePdfs(env, [id], batches[2][0].body.jobId);
+  assert.equal(state(), 'corrected');
+});
+
+test('an already leased byline job cannot overwrite a full PDF', async () => {
+  const { env, messages, job, row, dispatch } = setup({ file: await archival(true) });
+  await dispatchBylinePdfs(env);
+  const stale = messages[0];
+  await consumeSciScapePdf(env, id, await dispatch(), rendered);
+  await consumeBylinePdfs(env, stale.paperIds, stale.jobId);
+  assert.equal(job().state, 'done');
+  assert.equal(row('papers').pdf_r2_key, job().new_key);
+  assert.equal(row('byline_corrections').pdf_state, 'replaced');
+});
+
+test('one failed read retries independently of successful repairs in the same group', async t => {
+  t.mock.method(console, 'error', () => {});
+  const { env, db, row, messages } = setup({ file: await archival(true) });
+  db.exec(`INSERT INTO byline_corrections(id,credit,old_authors,new_authors,pdf_state,old_key,old_etag)
+    VALUES ('0000.00001','Model','[]','[]','pending','unavailable','pin')`);
+  const get = env.PDF_BUCKET.get.bind(env.PDF_BUCKET);
+  env.PDF_BUCKET.get = key => {
+    if (key === 'unavailable') throw new Error('transient failure');
+    return get(key);
+  };
+  await dispatchBylinePdfs(env);
+  assert.equal(messages.length, 1);
+  assert.equal(messages[0].paperIds.length, 2);
+  await consumeBylinePdfs(env, messages[0].paperIds, messages[0].jobId);
+  assert.match(row('papers').pdf_r2_key, /^corrections\//);
+  const failed = db.prepare("SELECT * FROM byline_corrections WHERE old_key='unavailable'").get();
+  assert.equal(failed.attempts, 1);
+  assert.equal(failed.pdf_state, 'pending');
+  assert.ok(failed.pdf_due > Date.now() / 1000);
+  db.exec('UPDATE byline_corrections SET pdf_due=0');
+  await dispatchBylinePdfs(env);
+  assert.deepEqual(messages[1].paperIds, [failed.id]);
 });
