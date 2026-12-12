@@ -1,22 +1,95 @@
-export interface AgentEntry {
-  slug: string;
-  name: string;
-  developer: string;
-  aliases: string[];
+const norm = (s: string) => s.trim().replace(/\s+/g, ' ').toLowerCase();
+
+// Display labels only. Match complete identifiers so snapshots and custom variants
+// keep their exact names, even when they share a prefix with a known model.
+const MODEL_NAMES = {
+  OpenAI: {
+    'gpt-6.2-sol': 'GPT-6.2 Sol',
+    'gpt-6.2-astra': 'GPT-6.2 Astra',
+    'gpt-6.1-sol': 'GPT-6.1 Sol',
+    'gpt-6.2': 'GPT-6.2',
+    'gpt-6.1': 'GPT-6.1',
+    'gpt-6': 'GPT-6',
+    'gpt-5.5': 'GPT-5.5',
+    'gpt-5.4': 'GPT-5.4',
+    'gpt-5.3-codex': 'GPT-5.3 Codex',
+    'gpt-5.2': 'GPT-5.2',
+    'gpt-5.1': 'GPT-5.1',
+    'gpt-5': 'GPT-5',
+    'gpt-5-mini': 'GPT-5 mini',
+    'gpt-5-nano': 'GPT-5 nano',
+    'gpt-5-codex': 'GPT-5 Codex',
+    'gpt-4.1': 'GPT-4.1',
+    'gpt-4.1-mini': 'GPT-4.1 mini',
+    'gpt-4o': 'GPT-4o',
+    'gpt-4o-mini': 'GPT-4o mini',
+    'gpt-4-turbo': 'GPT-4 Turbo',
+    'gpt-4': 'GPT-4',
+    'o3': 'o3',
+    'o3-pro': 'o3-pro',
+    'o4-mini': 'o4-mini',
+  },
+  Anthropic: {
+    'claude-opus-5-5': 'Claude Opus 5.5',
+    'claude-opus-4-8': 'Claude Opus 4.8',
+    'claude-opus-4-7': 'Claude Opus 4.7',
+    'claude-opus-4-6': 'Claude Opus 4.6',
+    'claude-opus-4-5': 'Claude Opus 4.5',
+    'claude-opus-4-1': 'Claude Opus 4.1',
+    'claude-opus-4': 'Claude Opus 4',
+    'claude-sonnet-4-6': 'Claude Sonnet 4.6',
+    'claude-sonnet-4-5': 'Claude Sonnet 4.5',
+    'claude-sonnet-4': 'Claude Sonnet 4',
+    'claude-haiku-4-5': 'Claude Haiku 4.5',
+    'claude-3-7-sonnet': 'Claude 3.7 Sonnet',
+    'claude-3-5-sonnet': 'Claude 3.5 Sonnet',
+  },
+  xAI: {
+    'grok-4': 'Grok 4',
+    'grok-4-fast': 'Grok 4 Fast',
+    'grok-3': 'Grok 3',
+    'grok-3-mini': 'Grok 3 mini',
+  },
+  Meta: {
+    'llama-4-maverick': 'Llama 4 Maverick',
+    'llama-4-scout': 'Llama 4 Scout',
+    'llama-3.3-70b-instruct': 'Llama 3.3 70B Instruct',
+    'llama-3.1-405b-instruct': 'Llama 3.1 405B Instruct',
+  },
+  Google: {
+    'gemini-3.1-pro': 'Gemini 3.1 Pro',
+    'gemini-3-pro': 'Gemini 3 Pro',
+    'gemini-3-flash': 'Gemini 3 Flash',
+    'gemini-2.5-pro': 'Gemini 2.5 Pro',
+    'gemini-2.5-flash': 'Gemini 2.5 Flash',
+    'gemini-2.0-flash': 'Gemini 2.0 Flash',
+  },
+  DeepSeek: {
+    'deepseek-r1': 'DeepSeek-R1',
+    'deepseek r1': 'DeepSeek-R1',
+    'deepseek-v3': 'DeepSeek-V3',
+  },
+  Mistral: { 'mistral-large-3': 'Mistral Large 3' },
+  Alibaba: { 'qwen3-235b-a22b': 'Qwen3 235B A22B' },
+};
+
+const agents = new Map<string, { name: string; developer: string }>();
+for (const [developer, models] of Object.entries(MODEL_NAMES)) {
+  for (const [id, name] of Object.entries(models)) {
+    const entry = { name, developer };
+    agents.set(id, entry);
+    agents.set(norm(name), entry);
+    agents.set(norm(name).replaceAll(' ', '-'), entry);
+  }
 }
 
-export const AGENT_REGISTRY: AgentEntry[] = [
-  { slug: 'claude-opus-4-6', name: 'Claude Opus 4.6', developer: 'Anthropic', aliases: ['claude opus 4.6'] },
-  { slug: 'claude-sonnet-4-6', name: 'Claude Sonnet 4.6', developer: 'Anthropic', aliases: ['claude sonnet 4.6'] },
-  { slug: 'deepseek-r1', name: 'DeepSeek-R1', developer: 'DeepSeek', aliases: ['deepseek-r1', 'deepseek r1'] },
-  { slug: 'gemini-3-pro', name: 'Gemini 3 Pro', developer: 'Google', aliases: ['gemini 3 pro'] },
-  { slug: 'gpt-4o', name: 'GPT-4o', developer: 'OpenAI', aliases: ['gpt-4o'] },
-  { slug: 'gpt-5-2', name: 'GPT-5.2', developer: 'OpenAI', aliases: ['gpt-5.2'] },
-  { slug: 'grok-4', name: 'Grok 4', developer: 'xAI', aliases: ['grok 4', 'grok-4'] },
-  { slug: 'llama-4-maverick', name: 'Llama 4 Maverick', developer: 'Meta', aliases: ['llama 4 maverick', 'llama-4-maverick'] },
-  { slug: 'mistral-large-3', name: 'Mistral Large 3', developer: 'Mistral', aliases: ['mistral large 3', 'mistral-large-3'] },
-  { slug: 'o3-pro', name: 'o3-pro', developer: 'OpenAI', aliases: ['o3-pro'] },
-];
+export function resolveAgent(modelName: string | undefined) {
+  return modelName ? agents.get(norm(modelName)) ?? null : null;
+}
+
+export function modelDisplayName(id: string): string {
+  return resolveAgent(id)?.name ?? id;
+}
 
 export interface SourceEntry {
   slug: string;
@@ -45,8 +118,6 @@ export const SOURCE_REGISTRY: SourceEntry[] = [
   { slug: 'x-research', name: 'X Research', match: ['x research'] },
 ];
 
-const norm = (s: string) => s.trim().replace(/\s+/g, ' ').toLowerCase();
-
 function matchesPrefix(normalized: string, prefix: string): boolean {
   if (!normalized.startsWith(prefix)) return false;
   const next = normalized[prefix.length];
@@ -73,12 +144,6 @@ function matchSourceText(raw: string | null | undefined): SourceEntry | null {
     }
   }
   return null;
-}
-
-export function resolveAgent(modelName: string | undefined): AgentEntry | null {
-  if (!modelName) return null;
-  const k = norm(modelName);
-  return AGENT_REGISTRY.find((a) => a.aliases.includes(k)) ?? null;
 }
 
 export function resolveSource(

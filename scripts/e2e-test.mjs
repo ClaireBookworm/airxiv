@@ -549,7 +549,7 @@ async function run() {
       cross_categories: 'cs.DC',
       title: `Cloudflare R2 Massive PDF Benchmark ${uniq}`,
       authors: 'Alan Turing, Ada Lovelace',
-      ai_models: `Model-${uniq}, Second model, second model`,
+      ai_models: `Model-${uniq}, gpt-6.2-sol, GPT-6.2-SOL`,
       abstract: 'Empirical evaluation of zero-egress sharded R2 multipart PDF streaming and D1 FTS5 indexing.',
       comments: '6.5 MB test PDF',
       license_uri: 'https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/',
@@ -567,7 +567,7 @@ async function run() {
 
   const model = `Model-${uniq}`;
   const first = searchJson.items.find((p) => p.id === newPaperId);
-  assert.deepEqual(first.ai_models, [model, 'Second model']);
+  assert.deepEqual(first.ai_models, [model, 'gpt-6.2-sol']);
   assert.deepEqual(first.authors.map((a) => a.name), ['Alan Turing', 'Ada Lovelace']);
   const modelSearch = async (field) => (await req(jar, `/api/v1/search?field=${field}&q=${encodeURIComponent(model)}&order=`)).json();
   assert.ok((await modelSearch('model')).items.some((p) => p.id === newPaperId));
@@ -577,11 +577,13 @@ async function run() {
   const modelLink = 'searchtype=model&amp;query=' + encodeURIComponent(model);
   const metadata = abs.split('<div class="metatable">')[1]?.split('</table>')[0];
   assert.ok(metadata?.includes('AI models:') && metadata.includes(modelLink));
+  const displayLink = 'searchtype=model&amp;query=gpt-6.2-sol">GPT-6.2 Sol</a>';
+  assert.ok(metadata.includes(displayLink));
   function checkByline(html, className) {
     const byline = html.split(`<div class="${className}">`)[1]?.split('</div>')[0];
     assert.ok(byline?.includes(modelLink));
     assert.ok(byline.indexOf(modelLink) < byline.indexOf('searchtype=author'));
-    assert.ok(byline.includes('Second model') && !byline.includes('(AI model'));
+    assert.ok(byline.includes(displayLink) && !byline.includes('(AI model'));
     assert.ok(!byline.split('<span class="authors">')[1].includes(modelLink));
   }
   checkByline(abs, 'paper-credits');
@@ -604,7 +606,7 @@ async function run() {
   const replSubId = replInit.headers.get('location').split('/').pop();
 
   const replacementForm = await (await req(jar, `/submit/${replSubId}`)).text();
-  assert.ok(replacementForm.includes(`value="${model}, Second model"`));
+  assert.ok(replacementForm.includes(`value="${model}, gpt-6.2-sol"`));
   const replPub = await req(jar, `/submit/${replSubId}/publish`, {
     method: 'POST',
     body: new URLSearchParams({
@@ -628,7 +630,7 @@ async function run() {
   assert.deepEqual(v2Meta.ai_models, []);
   assert.ok(!(await modelSearch('model')).items.some((p) => p.id === newPaperId));
   const v1Meta = await (await req(jar, `/api/v1/papers/${newPaperId}v1`)).json();
-  assert.deepEqual(v1Meta.ai_models, [model, 'Second model']);
+  assert.deepEqual(v1Meta.ai_models, [model, 'gpt-6.2-sol']);
   const v1Feed = await (await req(jar, `/api/query?id_list=${newPaperId}v1`)).text();
   assert.ok(v1Feed.includes('>' + model + '</airxiv:ai_model>'));
   const cleared = await (await req(jar, absUrl)).text();

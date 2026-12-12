@@ -1,6 +1,7 @@
 import type { SessionData } from '../types';
 import type { PopulatedCategoryCounts, SearchResult, SearchTerm } from '../db/papers';
 import { escAttr, escHtml } from '../lib/format';
+import { modelDisplayName } from '../lib/provenance';
 import { ARCHIVE_MAP, ARXIV_GROUPS, CATEGORY_MAP, GROUP_MAP } from '../lib/taxonomy';
 import { renderPage } from './layout';
 import { getArchiveDisplayName, renderRow } from './list';
@@ -65,6 +66,7 @@ export interface SimpleSearchPageProps {
 
 export function renderSimpleSearchPage(props: SimpleSearchPageProps): string {
   const { query, searchtype, abstracts, order, size, archive, hasExecuted, result, session, hasContact } = props;
+  const queryLabel = searchtype === 'model' ? modelDisplayName(query) : query;
   const actionPath = archive ? `/search/${encodeURIComponent(archive)}` : '/search';
   const scopeName = getScopeDisplayName(archive);
 
@@ -107,7 +109,7 @@ export function renderSimpleSearchPage(props: SimpleSearchPageProps): string {
         ? ` &middot; field: ${escHtml(FIELD_LABELS.get(searchtype) ?? searchtype)}`
         : '';
 
-    const countHtml = `${countRange} for <q>${escHtml(query)}</q>${scopeSuffix}${fieldSuffix}`;
+    const countHtml = `${countRange} for <q>${escHtml(queryLabel)}</q>${scopeSuffix}${fieldSuffix}`;
 
     const sortHtml = SORT_LINKS.map(([val, lbl]) =>
       val === order
@@ -160,7 +162,7 @@ ${result.papers
   .join('\n')}
     </tbody>
   </table>`
-        : `  <p class="xb-empty">No papers matched <q>${escHtml(query)}</q>. Try broader terms or <a href="/search/advanced">advanced search</a>.</p>`;
+        : `  <p class="xb-empty">No papers matched <q>${escHtml(queryLabel)}</q>. Try broader terms or <a href="/search/advanced">advanced search</a>.</p>`;
 
     bodyHtml = `  <div class="xb-bar">
     <span class="xb-count">${countHtml}</span>

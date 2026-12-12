@@ -1,4 +1,5 @@
 import { escHtml } from './format';
+import { modelDisplayName } from './provenance';
 
 // Only disclosed model identifiers belong here. Authors are never a fallback.
 export function validateModels(raw: unknown): { ok: true; models: string[] } | { ok: false; error: string } {
@@ -31,7 +32,7 @@ export function modelDisclosure(json: string): { label: string; linksHtml: strin
   const names = parseModels(json);
   if (!names.length) return null;
   const links = names.map((name) =>
-    `<a title="Search by AI model" href="/search/?searchtype=model&amp;query=${encodeURIComponent(name)}">${escHtml(name)}</a>`
+    `<a title="Search by AI model" href="/search/?searchtype=model&amp;query=${encodeURIComponent(name)}">${escHtml(modelDisplayName(name))}</a>`
   );
   return { label: names.length === 1 ? 'AI model' : 'AI models', linksHtml: links.join(', ') };
 }

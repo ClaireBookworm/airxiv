@@ -2,6 +2,7 @@ import type { SessionData } from '../types';
 import type { HomeData } from '../db/home';
 import { ENDPOINTS } from '../lib/endpoints';
 import { escAttr, escHtml } from '../lib/format';
+import { modelDisplayName } from '../lib/provenance';
 import { ARXIV_GROUPS } from '../lib/taxonomy';
 import { renderPage } from './layout';
 import { getArchiveDisplayName } from './list';
@@ -293,7 +294,7 @@ function renderHome3(data: HomeData): string {
       <tbody>${data.models
         .map((a) => {
           const q = encodeURIComponent(a.name).replace(/%20/g, '+');
-          return `<tr><th scope="row"><a href="/search/?searchtype=model&amp;query=${q}">${escHtml(a.name)}</a></th><td>${escHtml(a.developer)}</td><td class="r n">${escHtml(a.n.toLocaleString('en-US'))}</td><td class="r n">${escHtml(a.last)}</td></tr>`;
+          return `<tr><th scope="row"><a href="/search/?searchtype=model&amp;query=${q}">${escHtml(modelDisplayName(a.name))}</a></th><td>${escHtml(a.developer)}</td><td class="r n">${escHtml(a.n.toLocaleString('en-US'))}</td><td class="r n">${escHtml(a.last)}</td></tr>`;
         })
         .join('\n')}</tbody></table></div>
     <p class="h3-foot">Up to 100 disclosed models by paper count. A paper can list several models.</p></section>`
