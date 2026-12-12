@@ -446,7 +446,7 @@ export function renderHomeConcept(
     mode: 'browse',
     session,
     hasContact,
-    extraHead: '\n  <link rel="stylesheet" href="/static/design-system/home-concepts.css?v=5">',
+    extraHead: '\n  <link rel="stylesheet" href="/static/design-system/home-concepts.css?v=6">',
     content,
   });
 }

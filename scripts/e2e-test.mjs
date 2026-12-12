@@ -574,7 +574,13 @@ async function run() {
   assert.ok((await modelSearch('all')).items.some((p) => p.id === newPaperId));
   assert.ok(!(await modelSearch('author')).items.some((p) => p.id === newPaperId));
   const abs = await (await req(jar, absUrl)).text();
-  assert.ok(abs.includes('searchtype=model&amp;query=' + encodeURIComponent(model)));
+  const modelLink = 'searchtype=model&amp;query=' + encodeURIComponent(model);
+  const metadata = abs.split('<div class="metatable">')[1]?.split('</table>')[0];
+  assert.ok(metadata?.includes('AI models:') && metadata.includes(modelLink));
+  assert.ok(!abs.split('<blockquote class="abstract">')[0].includes(modelLink));
+  const results = await (await req(jar, `/search/?searchtype=model&query=${encodeURIComponent(model)}`)).text();
+  assert.ok(results.includes('value="model">AI model</option>'));
+  assert.match(results, /class="xr-prov">Submitted [^<]*<span class="xr-models">AI models:/);
   const streamedHead = await req(jar, `/pdf/${newPaperId}`, { method: 'HEAD' });
   assert.equal(streamedHead.status, 200);
   assert.equal(Number(streamedHead.headers.get('content-length')), bigPdfSize);

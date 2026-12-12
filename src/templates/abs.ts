@@ -1,4 +1,4 @@
-import { renderModels } from '../lib/models';
+import { modelDisclosure } from '../lib/models';
 import type { PaperRow, PaperVersionRow, SessionData } from '../types';
 import { fileAccess } from '../lib/access';
 import {
@@ -36,6 +36,7 @@ export interface AbsPageProps {
 export function renderAbsPage(props: AbsPageProps): string {
   const { paper, versions, activeVersion, browseContext, prevId, nextId, session, origin, hasContact } = props;
   const authors = parseAuthors(paper.authors_json);
+  const models = modelDisclosure(paper.ai_models_json);
   const categories = parseCategories(paper.categories_json);
   const primaryArchive = getArchiveForCategory(paper.primary_category);
   const group = getGroupForCategory(paper.primary_category);
@@ -225,7 +226,6 @@ export function renderAbsPage(props: AbsPageProps): string {
     ${withdrawnNotice}
     <h1 class="title"><span class="descriptor">Title:</span>${escHtml(paper.title)}</h1>
     ${authorsHtml ? `<div class="authors"><span class="descriptor">Authors:</span>${authorsHtml}</div>` : ''}
-    ${renderModels(paper.ai_models_json)}
     <div id="download-button-info" hidden>View a PDF of the paper titled ${escHtml(paper.title)}</div>
     ${
       access.pdf
@@ -261,6 +261,13 @@ export function renderAbsPage(props: AbsPageProps): string {
             ? `<tr>
           <td class="tablecell label">Journal&nbsp;reference:</td>
           <td class="tablecell jref">${escHtml(paper.journal_ref)}</td>
+        </tr>`
+            : ''
+        }${
+          models
+            ? `<tr class="ai-models">
+          <td class="tablecell label">${models.label}:</td>
+          <td class="tablecell">${models.linksHtml}</td>
         </tr>`
             : ''
         }${

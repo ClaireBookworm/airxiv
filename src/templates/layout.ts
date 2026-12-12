@@ -141,7 +141,7 @@ export function renderPage(opts: LayoutOptions): string {
   <link rel="stylesheet" type="text/css" media="screen" href="/static/browse/css/browse_search.css" />
   <link rel="stylesheet" href="/static/design-system/design-system-components.css">
   <link rel="stylesheet" href="/static/design-system/fonts.css">${opts.extraHead ?? ''}
-  <link rel="stylesheet" href="/static/design-system/ai-rxiv-theme.css?v=5"></head>
+  <link rel="stylesheet" href="/static/design-system/ai-rxiv-theme.css?v=6"></head>
 
 <body${bodyAttr}><div class="flex-wrap-footer">
     <a href="#content" class="ds-skip-link">Skip to main content</a>
@@ -173,7 +173,7 @@ ${footerHtml}  </div>${switcherHtml}
     <link rel="stylesheet" href="/static/base/css/arxivstyle.css" />
     <link rel="stylesheet" href="/static/design-system/design-system-components.css">
     <link rel="stylesheet" href="/static/design-system/fonts.css">${opts.extraHead ?? ''}
-    <link rel="stylesheet" href="/static/design-system/ai-rxiv-theme.css?v=5">
+    <link rel="stylesheet" href="/static/design-system/ai-rxiv-theme.css?v=6">
   </head>
   <body>
   <a href="#main-container" class="ds-skip-link">Skip to main content</a>

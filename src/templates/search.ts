@@ -10,13 +10,14 @@ export const VERIFIED_FIELDS: ReadonlyArray<readonly [string, string]> = [
   ['all', 'All fields'],
   ['title', 'Title'],
   ['author', 'Author(s)'],
-  ['model', 'AI model (exact name)'],
+  ['model', 'AI model'],
   ['abstract', 'Abstract'],
   ['paper_id', 'AI-RXIV identifier'],
 ];
 
 export const VERIFIED_FIELD_SET = new Set<string>(VERIFIED_FIELDS.map(([k]) => k));
 const FIELD_LABELS = new Map<string, string>(VERIFIED_FIELDS);
+FIELD_LABELS.set('model', 'AI model (exact name)');
 
 const SORT_LINKS: ReadonlyArray<readonly [string, string]> = [
   ['-announced_date_first', 'newest'],

@@ -767,7 +767,14 @@ body#home3 #content .h3-console a {
 }
 
 #home3 .h3-r-sys {
-  width: 38%;
+  width: auto;
+}
+
+#home3 .h3-reg tbody th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  padding-block: 6px;
 }
 
 #home3 .h3-r-dev {
@@ -779,7 +786,7 @@ body#home3 #content .h3-console a {
 }
 
 #home3 .h3-r-last {
-  width: 24%;
+  width: 6rem;
 }
 
 #home3 .h3-e-m,
@@ -900,6 +907,8 @@ html[data-palette="red"] #home3 .h3-p tbody tr:hover {
 
   #home3 .c-utc,
   #home3 .c-cat,
+  #home3 .h3-r-dev,
+  #home3 .h3-r-last,
   #home3 .h3-reg th:nth-child(2),
   #home3 .h3-reg td:nth-child(2),
   #home3 .h3-reg .r:nth-child(4) {

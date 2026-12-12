@@ -502,6 +502,25 @@ body[id^="browse-"] #content {
   font-size: 13px;
 }
 
+/* Keep model names and long source URLs inside the paper metadata column. */
+#abs .metatable .ai-models .label {
+  white-space: nowrap;
+}
+
+#abs .metatable .tablecell:not(.label) {
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 768px) {
+  #abs-outer #abs .authors {
+    margin-bottom: .75em;
+  }
+
+  #abs-outer #abs .metatable {
+    margin-inline: 1em;
+  }
+}
+
 /* ---- the ledger ------------------------------------------------------ */
 .xr {
   width: 100%;
@@ -526,7 +545,7 @@ body[id^="browse-"] #content {
 }
 
 .xr-col-subj {
-  width: 7.75rem;
+  width: 8.25rem;
 }
 
 .xr-col-files {
@@ -601,12 +620,26 @@ body[id^="browse-"] #content {
   color: var(--x-btn-hover);
 }
 
+.xr-auth + .xr-prov {
+  margin-left: 8px;
+}
+
 .xr-prov {
   display: inline;
-  margin-left: 8px;
   font-size: 12px;
   line-height: 1.4;
   color: var(--x-ink3);
+}
+
+.xr-models {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.xr-search .xr-models::before {
+  content: " · ";
+  white-space: pre;
 }
 
 .xr-subj b {
@@ -988,8 +1021,21 @@ body#home4 {
     padding: 6px 0;
   }
 
-  .xr-files {
+  .xr td.xr-files {
     text-align: left;
+  }
+
+  .xr-auth + .xr-prov {
+    display: block;
+    margin-left: 0;
+  }
+
+  .xr-search .xr-models {
+    display: block;
+  }
+
+  .xr-search .xr-models::before {
+    content: none;
   }
 
   .xs {

@@ -27,11 +27,11 @@ export function parseModels(json: string): string[] {
   }
 }
 
-export function renderModels(json: string): string {
+export function modelDisclosure(json: string): { label: string; linksHtml: string } | null {
   const names = parseModels(json);
-  if (!names.length) return '';
+  if (!names.length) return null;
   const links = names.map((name) =>
     `<a href="/search/?searchtype=model&amp;query=${encodeURIComponent(name)}">${escHtml(name)}</a>`
   );
-  return `<div class="ai-models">AI model${names.length > 1 ? 's' : ''}: ${links.join(', ')}</div>`;
+  return { label: names.length === 1 ? 'AI model' : 'AI models', linksHtml: links.join(', ') };
 }
