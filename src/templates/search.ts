@@ -10,6 +10,7 @@ export const VERIFIED_FIELDS: ReadonlyArray<readonly [string, string]> = [
   ['all', 'All fields'],
   ['title', 'Title'],
   ['author', 'Author(s)'],
+  ['model', 'AI model (exact name)'],
   ['abstract', 'Abstract'],
   ['paper_id', 'AI-RXIV identifier'],
 ];

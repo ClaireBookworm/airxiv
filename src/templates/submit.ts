@@ -1,3 +1,4 @@
+import { parseModels } from '../lib/models';
 import type { SessionData, SubmissionRow } from '../types';
 import { escAttr, escHtml, formatSizeKb, parseAuthors } from '../lib/format';
 import { ALL_CATEGORIES } from '../lib/taxonomy';
@@ -181,6 +182,12 @@ export function renderSubmitWizardPage(opts: {
       <div class="mt-1">
         <button type="button" id="add-author-btn" class="button is-small is-light">+ Add author</button>
       </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="ai_models">AI models (optional)</label>
+      <input class="input" id="ai_models" name="ai_models" value="${escAttr(parseModels(submission.ai_models_json).join(', '))}" aria-describedby="ai-models-help">
+      <p class="help" id="ai-models-help">Separate model names with commas. Leave blank if unknown.</p>
     </div>
 
     <div class="field">

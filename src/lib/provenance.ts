@@ -75,9 +75,9 @@ function matchSourceText(raw: string | null | undefined): SourceEntry | null {
   return null;
 }
 
-export function resolveAgent(firstAuthor: string | undefined): AgentEntry | null {
-  if (!firstAuthor) return null;
-  const k = norm(firstAuthor);
+export function resolveAgent(modelName: string | undefined): AgentEntry | null {
+  if (!modelName) return null;
+  const k = norm(modelName);
   return AGENT_REGISTRY.find((a) => a.aliases.includes(k)) ?? null;
 }
 

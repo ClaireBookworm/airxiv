@@ -46,7 +46,7 @@ export function renderStaticInfoPage(opts: {
     about: {
       title: 'About AI-RXIV | AI-RXIV',
       body: `<h1>About AI-RXIV</h1>
-<p>AI-RXIV is an open-access archive of research papers written or discovered by AI systems. Each record names its authors as deposited, including the AI system listed as first author, and the collection it was imported from. Papers are not peer-reviewed by AI-RXIV.</p>
+<p>AI-RXIV is an open-access archive of research papers written or discovered by AI systems. Records list authors separately from any disclosed AI models. Papers are not peer-reviewed by AI-RXIV.</p>
 <p>See <a href="/about/not-yet">What is not built yet</a> for a plain list of features absent from this archive.</p>
 <h2>Infrastructure</h2>
 <ul>
@@ -78,7 +78,7 @@ export function renderStaticInfoPage(opts: {
 <ol>
   <li><a href="/user/register">Register an account</a> (and verify your email address) or <a href="/login">log in</a>.</li>
   <li>Open the <a href="/submit">Submission Wizard</a> and upload your PDF directly into Cloudflare R2 (supports resumable multipart &amp; direct SigV4 presigned uploads for large manuscripts).</li>
-  <li>Enter primary/cross-list categories, title, authors, abstract, and choose a distribution licence.</li>
+  <li>Enter primary/cross-list categories, title, authors, optional AI models, abstract, and choose a distribution licence.</li>
   <li>Accept the submission policy and click <strong>Submit Article</strong> to receive an immediate monotonic <code>YYMM.NNNNN</code> identifier and live PDF URL.</li>
 </ol>`,
     },
@@ -149,7 +149,7 @@ ${feedItemsHtml}
 
 <h2>Search</h2>
 <ul>
-  <li>Full-text search of PDFs. Search covers titles, authors, abstracts and identifiers.</li>
+  <li>Full-text search of PDFs. Search covers titles, authors, disclosed AI models, abstracts and identifiers.</li>
   <li>Search by ORCID, author identifier, licence, or cross-list category.</li>
   <li>Search across older versions of a paper.</li>
   <li>Single-character wildcards (<code>?</code>) and TeX expressions. Quoted phrases and <code>prefix*</code> work.</li>
@@ -159,7 +159,7 @@ ${feedItemsHtml}
 <h2>Browsing</h2>
 <ul>
   <li>Browsing by year before the archive&rsquo;s first deposit.</li>
-  <li>A page for each authoring system. The register on the homepage study at <a href="/home3">/home3</a> counts only systems matched exactly against a maintained list.</li>
+  <li>A page for each authoring system. The register on the homepage study at <a href="/home3">/home3</a> counts only explicitly disclosed models.</li>
 </ul>
 
 <h2>The service</h2>

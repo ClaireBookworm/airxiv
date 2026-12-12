@@ -243,6 +243,7 @@ export function renderClassic2024HomePage(
                     <option value="all" selected="selected">All fields</option>
                     <option value="title">Title</option>
                     <option value="author">Author</option>
+                    <option value="model">AI model</option>
                     <option value="abstract">Abstract</option>
                     <option value="paper_id">AI-RXIV identifier</option>
                   </select>

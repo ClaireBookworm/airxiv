@@ -1,3 +1,5 @@
+import { matchesLegacyByline } from '../lib/legacy-byline';
+import { parseModels, validateModels } from '../lib/models';
 import { Hono, type Context } from 'hono';
 import type { Env, PaperRow, SessionData, UserRow } from '../types';
 import {
@@ -54,6 +56,7 @@ const MAX_ACTIVE_UPLOADS_PER_USER = 10;
 const MAX_PENDING_RECLAIMS_PER_USER = 20;
 
 interface EditableSubmissionRow {
+  ai_models_json: string;
   id: string;
   draft_rev: number;
   pdf_r2_key: string | null;
@@ -177,7 +180,7 @@ async function getOrCreateEditableSubmission(
     .bind(id, userId, user?.default_category || 'cs.AI', userId, MAX_ACTIVE_DRAFTS_PER_USER)
     .first<{ id: string }>();
   if (!inserted) return null;
-  return { id, draft_rev: 1, pdf_r2_key: null, pdf_size_bytes: 0, src_r2_key: null, src_size_bytes: 0 };
+  return { id, ai_models_json: '[]', draft_rev: 1, pdf_r2_key: null, pdf_size_bytes: 0, src_r2_key: null, src_size_bytes: 0 };
 }
 
 async function getOwnedEditableSubmission(
@@ -187,7 +190,7 @@ async function getOwnedEditableSubmission(
 ): Promise<EditableSubmissionRow | null> {
   if (!submissionId || submissionId.length > 64) return null;
   return env.DB.prepare(
-    `SELECT id, draft_rev, pdf_r2_key, pdf_size_bytes, src_r2_key, src_size_bytes
+    `SELECT id, draft_rev, ai_models_json, pdf_r2_key, pdf_size_bytes, src_r2_key, src_size_bytes
      FROM submissions
      WHERE id = ? AND user_id = ? AND status IN ('draft', 'files_uploaded')`
   )
@@ -330,6 +333,7 @@ apiRoutes.get('/api/v1/search', async (c) => {
       version: p.latest_version,
       title: p.title,
       authors: parseAuthors(p.authors_json),
+      ai_models: parseModels(p.ai_models_json),
       abstract: p.abstract,
       primaryCategory: p.primary_category,
       categories: parseCategories(p.categories_json),
@@ -361,6 +365,7 @@ apiRoutes.get('/api/v1/papers/:id{.+}', async (c) => {
     title: paper.title,
     abstract: paper.abstract,
     authors: parseAuthors(paper.authors_json),
+    ai_models: parseModels(paper.ai_models_json),
     primaryCategory: paper.primary_category,
     categories: parseCategories(paper.categories_json),
     comments: paper.comments,
@@ -407,6 +412,7 @@ apiRoutes.post('/api/v1/papers', async (c) => {
     crossCategories?: string[];
     title?: string;
     authors?: unknown[];
+    ai_models?: unknown;
     abstract?: string;
     comments?: string;
     reportNo?: string;
@@ -486,6 +492,8 @@ apiRoutes.post('/api/v1/papers', async (c) => {
     return c.json({ error: authorsCheck.error }, 400);
   }
   const authors = authorsCheck.authors;
+  const models = validateModels(body.ai_models);
+  if (!models.ok) return c.json({ error: models.error }, 400);
 
   if (!title || !abstract || authors.length === 0) {
     return c.json({ error: 'title, abstract, and non-empty authors array are required' }, 400);
@@ -508,6 +516,7 @@ apiRoutes.post('/api/v1/papers', async (c) => {
       crossCategoriesJson: JSON.stringify(crossCategories),
       title,
       authorsJson: JSON.stringify(authors),
+      aiModelsJson: body.ai_models === undefined ? sub.ai_models_json : JSON.stringify(models.models),
       abstract,
       comments,
       reportNo,
@@ -2583,6 +2592,7 @@ apiRoutes.post('/api/v1/ingest/batch', async (c) => {
       title: string;
       abstract: string;
       authors: unknown[];
+      ai_models?: unknown;
       primaryCategory: string;
       categories?: string[];
       comments?: string;
@@ -2625,11 +2635,17 @@ apiRoutes.post('/api/v1/ingest/batch', async (c) => {
       CATEGORY_MAP.has(cat)
     );
     const authorsCheck = validateAuthorsInput(p.authors ?? []);
-    if (!authorsCheck.ok) {
+    const models = validateModels(p.ai_models);
+    if (!authorsCheck.ok || !models.ok) {
       rejected.push(String(p.id ?? 'invalid'));
       continue;
     }
     const cleanAuthors = authorsCheck.authors;
+    // Hold legacy payloads for review. An explicit [] also confirms a reviewed byline.
+    if (p.ai_models === undefined && await matchesLegacyByline(p.id, cleanAuthors[0]?.name, p.comments, p.journalRef)) {
+      rejected.push(p.id);
+      continue;
+    }
     const parsedSubAt = p.submittedAt ? new Date(p.submittedAt) : null;
     const safeSubmittedAt = parsedSubAt && !Number.isNaN(parsedSubAt.getTime()) ? parsedSubAt.toISOString() : nowIso;
     const safeAnnouncedDate =
@@ -2649,7 +2665,8 @@ apiRoutes.post('/api/v1/ingest/batch', async (c) => {
       id: p.id.trim(),
       title: stripXmlControlChars(p.title).trim().slice(0, 500),
       abstract: stripXmlControlChars(p.abstract).trim().slice(0, 10_000),
-      authors: cleanAuthors.length > 0 ? cleanAuthors : [{ name: session?.username || 'AI-RXIV Ingest' }],
+      authors: cleanAuthors,
+      aiModels: p.ai_models === undefined ? undefined : models.models,
       primaryCategory: p.primaryCategory.trim(),
       categories: cleanCats.length > 0 ? cleanCats : [p.primaryCategory.trim()],
       comments: p.comments ? stripXmlControlChars(p.comments).trim().slice(0, 500) : null,
@@ -2732,7 +2749,7 @@ apiRoutes.get('/api/query', async (c) => {
       for (const p of paperRows.results ?? []) paperMap.set(p.id, p);
 
       const versionedSpecs = parsedSpecs.filter((s) => s.reqVer !== null && paperMap.has(s.baseId));
-      const verMap = new Map<string, { title: string | null; authors_json: string | null; abstract: string | null; comments: string | null; submitted_at: string; primary_category: string | null; categories_json: string | null; doi: string | null; journal_ref: string | null; source_type: string; validation_status: string }>();
+      const verMap = new Map<string, { title: string | null; authors_json: string | null; ai_models_json: string; abstract: string | null; comments: string | null; submitted_at: string; primary_category: string | null; categories_json: string | null; doi: string | null; journal_ref: string | null; source_type: string; validation_status: string }>();
       if (versionedSpecs.length > 0) {
         const pairSet = new Map<string, { id: string; v: number }>();
         for (const s of versionedSpecs) {
@@ -2740,7 +2757,7 @@ apiRoutes.get('/api/query', async (c) => {
         }
         // Join strictly on exact requested `(paper_id, version)` PK pairs (max 50 rows — NEVER fetches 10,000 history rows!)
         const verRows = await c.env.DB.prepare(
-          `SELECT pv.paper_id, pv.version, pv.title, pv.authors_json, pv.abstract, pv.comments, pv.submitted_at,
+          `SELECT pv.paper_id, pv.version, pv.title, pv.authors_json, pv.ai_models_json, pv.abstract, pv.comments, pv.submitted_at,
                   pv.primary_category, pv.categories_json, pv.doi, pv.journal_ref, pv.source_type, pv.validation_status
            FROM json_each(?) j
            JOIN paper_versions pv
@@ -2754,6 +2771,7 @@ apiRoutes.get('/api/query', async (c) => {
             version: number;
             title: string | null;
             authors_json: string | null;
+            ai_models_json: string;
             abstract: string | null;
             comments: string | null;
             submitted_at: string;
@@ -2784,6 +2802,7 @@ apiRoutes.get('/api/query', async (c) => {
             latest_version: s.reqVer,
             title: v.title || p.title,
             authors_json: v.authors_json || p.authors_json,
+            ai_models_json: v.ai_models_json,
             abstract: v.abstract || p.abstract,
             comments: isLatestVer ? (v.comments ?? p.comments) : v.comments,
             updated_at: v.submitted_at || p.updated_at,
@@ -2800,12 +2819,13 @@ apiRoutes.get('/api/query', async (c) => {
   } else {
     let field = 'all';
     let q = searchQuery.trim();
-    const m = q.match(/^(all|ti|au|abs|co|jr|rn|cat):(.+)$/i);
+    const m = q.match(/^(all|ti|au|model|abs|co|jr|rn|cat):(.+)$/i);
     if (m) {
       const prefixMap: Record<string, string> = {
         all: 'all',
         ti: 'title',
         au: 'author',
+        model: 'model',
         abs: 'abstract',
         co: 'comments',
         jr: 'journal_ref',
@@ -2837,6 +2857,7 @@ apiRoutes.get('/api/query', async (c) => {
     <title>${escHtml(p.title)}</title>
     <summary>${escHtml(p.abstract)}</summary>
 ${authors.map((a) => `    <author><name>${escHtml(a.name)}</name></author>`).join('\n')}
+${parseModels(p.ai_models_json).map((m) => `    <airxiv:ai_model xmlns:airxiv="https://ai-rxiv.org/schemas/atom">${escHtml(m)}</airxiv:ai_model>`).join('\n')}
 ${p.comments ? `    <airxiv:comment xmlns:airxiv="https://ai-rxiv.org/schemas/atom">${escHtml(p.comments)}</airxiv:comment>` : ''}
 ${p.journal_ref ? `    <airxiv:journal_ref xmlns:airxiv="https://ai-rxiv.org/schemas/atom">${escHtml(p.journal_ref)}</airxiv:journal_ref>` : ''}
     <link href="${escHtml(origin)}/abs/${escHtml(p.id)}v${p.latest_version}" rel="alternate" type="text/html"/>

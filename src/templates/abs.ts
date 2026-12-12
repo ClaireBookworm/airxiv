@@ -1,3 +1,4 @@
+import { renderModels } from '../lib/models';
 import type { PaperRow, PaperVersionRow, SessionData } from '../types';
 import { fileAccess } from '../lib/access';
 import {
@@ -223,7 +224,8 @@ export function renderAbsPage(props: AbsPageProps): string {
   ${dateline}</div>
     ${withdrawnNotice}
     <h1 class="title"><span class="descriptor">Title:</span>${escHtml(paper.title)}</h1>
-    <div class="authors"><span class="descriptor">Authors:</span>${authorsHtml}</div>
+    ${authorsHtml ? `<div class="authors"><span class="descriptor">Authors:</span>${authorsHtml}</div>` : ''}
+    ${renderModels(paper.ai_models_json)}
     <div id="download-button-info" hidden>View a PDF of the paper titled ${escHtml(paper.title)}</div>
     ${
       access.pdf

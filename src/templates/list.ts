@@ -1,3 +1,4 @@
+import { renderModels } from '../lib/models';
 import type { PaperRow, SessionData } from '../types';
 import type { PopulatedCategoryCounts, SubjectListingResult } from '../db/papers';
 import { fileAccess } from '../lib/access';
@@ -216,7 +217,8 @@ export function renderRow(
         <td class="xr-id">${idCell}</td>
         <td class="xr-main">
           <a class="xr-title" href="/abs/${escAttr(paper.id)}">${withdrawnPrefix}${titleHtml}</a>
-          <div class="xr-auth">${authorsHtml}</div>
+          ${authorsHtml ? `<div class="xr-auth">${authorsHtml}</div>` : ''}
+          ${renderModels(paper.ai_models_json)}
           ${extraMain}
         </td>
         <td class="xr-subj">${subjCell}</td>

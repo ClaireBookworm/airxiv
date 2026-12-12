@@ -46,6 +46,7 @@ export interface PaperRow {
   latest_version: number;
   title: string;
   abstract: string;
+  ai_models_json: string;
   authors_json: string;
   authors_text: string;
   primary_category: string;
@@ -93,6 +94,7 @@ export interface PaperVersionRow {
   source_type: string;
   validation_status: string;
   title: string | null;
+  ai_models_json: string;
   authors_json: string | null;
   abstract: string | null;
   comments: string | null;
@@ -157,6 +159,7 @@ export interface SubmissionRow {
   primary_category: string;
   cross_categories_json: string;
   title: string;
+  ai_models_json: string;
   authors_json: string;
   abstract: string;
   comments: string;

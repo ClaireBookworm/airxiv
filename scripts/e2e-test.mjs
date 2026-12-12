@@ -549,6 +549,7 @@ async function run() {
       cross_categories: 'cs.DC',
       title: `Cloudflare R2 Massive PDF Benchmark ${uniq}`,
       authors: 'Alan Turing, Ada Lovelace',
+      ai_models: `Model-${uniq}, Second model, second model`,
       abstract: 'Empirical evaluation of zero-egress sharded R2 multipart PDF streaming and D1 FTS5 indexing.',
       comments: '6.5 MB test PDF',
       license_uri: 'https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/',
@@ -564,6 +565,16 @@ async function run() {
   const searchJson = await (await req(jar, `/api/v1/search?q=${encodeURIComponent(uniq)}`)).json();
   assert.ok(searchJson.items.some((x) => x.id === newPaperId), 'Published paper must appear in FTS5 search');
 
+  const model = `Model-${uniq}`;
+  const first = searchJson.items.find((p) => p.id === newPaperId);
+  assert.deepEqual(first.ai_models, [model, 'Second model']);
+  assert.deepEqual(first.authors.map((a) => a.name), ['Alan Turing', 'Ada Lovelace']);
+  const modelSearch = async (field) => (await req(jar, `/api/v1/search?field=${field}&q=${encodeURIComponent(model)}&order=`)).json();
+  assert.ok((await modelSearch('model')).items.some((p) => p.id === newPaperId));
+  assert.ok((await modelSearch('all')).items.some((p) => p.id === newPaperId));
+  assert.ok(!(await modelSearch('author')).items.some((p) => p.id === newPaperId));
+  const abs = await (await req(jar, absUrl)).text();
+  assert.ok(abs.includes('searchtype=model&amp;query=' + encodeURIComponent(model)));
   const streamedHead = await req(jar, `/pdf/${newPaperId}`, { method: 'HEAD' });
   assert.equal(streamedHead.status, 200);
   assert.equal(Number(streamedHead.headers.get('content-length')), bigPdfSize);
@@ -577,6 +588,8 @@ async function run() {
   assert.equal(replInit.status, 302, 'Replace init must redirect to replacement draft');
   const replSubId = replInit.headers.get('location').split('/').pop();
 
+  const replacementForm = await (await req(jar, `/submit/${replSubId}`)).text();
+  assert.ok(replacementForm.includes(`value="${model}, Second model"`));
   const replPub = await req(jar, `/submit/${replSubId}/publish`, {
     method: 'POST',
     body: new URLSearchParams({
@@ -586,6 +599,7 @@ async function run() {
       primary_category: 'cs.AI',
       title: `Cloudflare R2 Massive PDF Benchmark ${uniq} (Revised v2)`,
       authors: 'Alan Turing, Ada Lovelace',
+      ai_models: '',
       abstract: 'Updated v2 abstract confirming immutable version history.',
       comments: 'Revised v2',
       license_uri: 'https://ai-rxiv.org/licenses/nonexclusive-distrib/1.0/',
@@ -595,6 +609,14 @@ async function run() {
   assert.equal(replPub.status, 302);
   const v2Meta = await (await req(jar, `/api/v1/papers/${encodeURIComponent(newPaperId)}`)).json();
   assert.equal(v2Meta.latestVersion, 2, 'Paper must advance to v2 on replacement');
+
+  assert.deepEqual(v2Meta.ai_models, []);
+  assert.ok(!(await modelSearch('model')).items.some((p) => p.id === newPaperId));
+  const v1Meta = await (await req(jar, `/api/v1/papers/${newPaperId}v1`)).json();
+  assert.deepEqual(v1Meta.ai_models, [model, 'Second model']);
+  const v1Feed = await (await req(jar, `/api/query?id_list=${newPaperId}v1`)).text();
+  assert.ok(v1Feed.includes('>' + model + '</airxiv:ai_model>'));
+  assert.ok(!(await (await req(jar, absUrl)).text()).includes('class="ai-models"'));
 
   // Withdraw paper
   const withdrawRes = await req(jar, `/user/withdraw/${encodeURIComponent(newPaperId)}`, {
@@ -642,12 +664,14 @@ async function run() {
       crossCategories: ['cs.LG'],
       title: `Autonomous Agent API Paper ${uniq}`,
       authors: [{ name: 'Agent Researcher' }],
+      ai_models: ['Example model'],
       abstract: 'Published end-to-end via Personal Bearer API Key and POST /api/v1/papers.',
       policyAccepted: true,
     }),
   });
   assert.equal(agentPubRes.status, 201, `Agent POST /api/v1/papers expected 201, got ${agentPubRes.status}`);
   const agentPubJson = await agentPubRes.json();
+  assert.deepEqual((await (await req(jar, `/api/v1/papers/${agentPubJson.id}`)).json()).ai_models, ['Example model']);
   assert.ok(agentPubJson.ok && agentPubJson.id && agentPubJson.pdfUrl);
 
   // Test DELETE /api/v1/submissions/:id on an abandoned draft with an attached PDF (clean R2 reclaim)
@@ -708,6 +732,32 @@ async function run() {
     assert.equal(batchRes.status, 200);
     const batchJson = await batchRes.json();
     assert.equal(batchJson.ingested, 1);
+    assert.deepEqual((await (await req(jar, `/api/v1/papers/${batchId}`)).json()).ai_models, []);
+
+    if (!IS_PROD_TARGET) {
+      const ingest = async (extra) => (await req(jar, '/api/v1/ingest/batch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${INGEST_KEY}` },
+        body: JSON.stringify({ allowOverwrite: true, papers: [{
+          id: batchId, title: 'Model disclosure test', abstract: 'Batch metadata.',
+          authors: [{ name: 'Grok 4' }], primaryCategory: 'hep-th', ...extra,
+        }] }),
+      })).json();
+      const read = async () => (await req(jar, `/api/v1/papers/${batchId}v1`)).json();
+      assert.ok((await ingest({ ai_models: 'invalid' })).rejected.includes(batchId));
+      assert.ok((await ingest({ ai_models: [12] })).rejected.includes(batchId));
+      assert.equal((await ingest({ ai_models: [model, model] })).ingested, 1);
+      assert.equal((await ingest({})).ingested, 1);
+      assert.deepEqual((await read()).ai_models, [model]);
+      const register = (await (await req(jar, '/home3')).text()).split('id="register"')[1]?.split('</section>')[0];
+      assert.ok(register?.includes(`searchtype=model&amp;query=${model}`));
+      assert.ok(!register.includes('Grok 4'));
+      const feed = await (await req(jar, `/api/query?search_query=model:${model}`)).text();
+      assert.ok(feed.includes(`/abs/${batchId}v1`));
+      assert.equal((await ingest({ authors: [], ai_models: [] })).ingested, 1);
+      assert.deepEqual((await read()).authors, []);
+      assert.deepEqual((await read()).ai_models, []);
+    }
 
     // Duplicate ID without allowOverwrite MUST be rejected in conflicts!
     const dupRes = await req(jar, '/api/v1/ingest/batch', {

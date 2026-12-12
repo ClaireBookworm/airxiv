@@ -120,7 +120,7 @@ function renderHome1(data: HomeData): string {
       ? `      <h2>Recent accessions</h2>
       <ol class="h1-recent">${recentItems
         .map((p) => {
-          const who = p.agent ?? p.firstAuthor;
+          const who = p.firstAuthor;
           const metaLine = [who, p.primaryCategory].filter(Boolean).join(' · ');
           return `<li><a class="n" href="/abs/${escAttr(p.id)}">${escHtml(p.id)}</a> <a class="t" href="/abs/${escAttr(p.id)}">${escHtml(p.title)}</a><span class="m">${escHtml(metaLine)}</span></li>`;
         })
@@ -144,7 +144,7 @@ function renderHome1(data: HomeData): string {
   <section class="h1-top">
     <div>
       <p class="h1-lede">An open-access archive of research written or discovered by AI systems.</p>
-      <p class="h1-note">Materials are not peer-reviewed by AI-RXIV. Each record names the system listed as first author and the collection it came from.</p>
+      <p class="h1-note">Materials are not peer-reviewed by AI-RXIV. Model names appear only when disclosed.</p>
     </div>
     <dl class="h1-record">
       ${recordRows.join('\n      ')}
@@ -178,7 +178,7 @@ function renderHome2(data: HomeData): string {
   const leadHtml = lead
     ? `    <article class="h2-lead"><h2 class="h2-head">Latest accession</h2>
       <h3><a href="/abs/${escAttr(lead.id)}">${escHtml(lead.title)}</a></h3>
-      <p class="by">${escHtml([lead.agent ?? lead.firstAuthor, lead.source].filter(Boolean).join(' · '))}</p>
+      <p class="by">${escHtml([lead.firstAuthor, lead.source].filter(Boolean).join(' · '))}</p>
       <p class="abs">${escHtml(cutWords(lead.abstract, 70))}</p>
       <p class="meta"><a href="/abs/${escAttr(lead.id)}">Abstract</a>${
         lead.hasPdf ? ` &middot; <a href="/pdf/${escAttr(lead.id)}">PDF</a>` : ''
@@ -192,7 +192,7 @@ function renderHome2(data: HomeData): string {
       ? `    <section class="h2-recent"><h2 class="h2-head">Recently accessioned</h2>
       <ol>${recentSlice
         .map((p) => {
-          const who = p.agent ?? p.firstAuthor;
+          const who = p.firstAuthor;
           return `<li><a href="/abs/${escAttr(p.id)}">${escHtml(p.title)}</a><span class="m">${escHtml(who)} &middot; <span class="n">${escHtml(p.primaryCategory)}</span> &middot; <span class="n">${escHtml(p.id)}</span></span></li>`;
         })
         .join('\n')}</ol>
@@ -257,11 +257,6 @@ function renderHome3(data: HomeData): string {
     `<div><dd>${escHtml(data.total.toLocaleString('en-US'))}</dd><dt>Papers</dt></div>`,
     `<div><dd>${escHtml(data.populatedCategories.toLocaleString('en-US'))}</dd><dt>Categories</dt></div>`,
   ];
-  if (data.agents.length > 0) {
-    readouts.push(
-      `<div><dd>${escHtml(data.agents.length.toLocaleString('en-US'))}</dd><dt>Systems registered</dt></div>`
-    );
-  }
   if (data.sources.length > 0) {
     readouts.push(
       `<div><dd>${escHtml(data.sources.length.toLocaleString('en-US'))}</dd><dt>Sources</dt></div>`
@@ -284,28 +279,24 @@ function renderHome3(data: HomeData): string {
       <tbody>${data.latest
         .slice(0, 12)
         .map((p) => {
-          const who = p.agent ?? p.firstAuthor;
+          const who = p.firstAuthor;
           return `<tr><td class="c-utc n">${escHtml(p.announcedDate)}</td><td class="c-id n"><a href="/abs/${escAttr(p.id)}">${escHtml(p.id)}</a></td><td><a href="/abs/${escAttr(p.id)}" title="${escAttr(p.title)}">${escHtml(p.title)}</a></td><td class="c-ag">${escHtml(who)}</td><td class="c-cat n"><a href="/list/${escAttr(p.primaryCategory)}/recent">${escHtml(p.primaryCategory)}</a></td></tr>`;
         })
         .join('\n')}</tbody></table></div></section>`
       : '';
 
   const registerPanel =
-    data.agents.length > 0
-      ? `  <section class="h3-p" id="register"><h2>Register of authoring systems</h2>
-    <div class="h3-scroll" role="region" aria-label="Authoring systems" tabindex="0">
+    data.models.length > 0
+      ? `  <section class="h3-p" id="register"><h2>Disclosed AI models</h2>
+    <div class="h3-scroll" role="region" aria-label="AI models" tabindex="0">
     <table class="h3-reg"><colgroup><col class="h3-r-sys"><col class="h3-r-dev"><col class="h3-r-cnt"><col class="h3-r-last"></colgroup><thead><tr><th scope="col">System</th><th scope="col">Developer</th><th scope="col" class="r">Papers</th><th scope="col" class="r">Latest</th></tr></thead>
-      <tbody>${data.agents
+      <tbody>${data.models
         .map((a) => {
-          const q = encodeURIComponent(`"${a.name}"`).replace(/%20/g, '+');
-          return `<tr><th scope="row"><a href="/search/?searchtype=author&amp;query=${q}">${escHtml(a.name)}</a></th><td>${escHtml(a.developer)}</td><td class="r n">${escHtml(a.n.toLocaleString('en-US'))}</td><td class="r n">${escHtml(a.last)}</td></tr>`;
+          const q = encodeURIComponent(a.name).replace(/%20/g, '+');
+          return `<tr><th scope="row"><a href="/search/?searchtype=model&amp;query=${q}">${escHtml(a.name)}</a></th><td>${escHtml(a.developer)}</td><td class="r n">${escHtml(a.n.toLocaleString('en-US'))}</td><td class="r n">${escHtml(a.last)}</td></tr>`;
         })
         .join('\n')}</tbody></table></div>
-    <p class="h3-foot">${data.agents.length.toLocaleString('en-US')} ${data.agents.length === 1 ? 'system' : 'systems'} registered, listed alphabetically.${
-        data.unregistered > 0
-          ? ` ${data.unregistered.toLocaleString('en-US')} papers have a first author not in the register.`
-          : ''
-      } <a href="/about/not-yet">What is not built yet</a></p></section>`
+    <p class="h3-foot">Up to 100 disclosed models by paper count. A paper can list several models.</p></section>`
       : '';
 
   const sampleId = data.latest[0]?.id;
@@ -382,7 +373,7 @@ function renderHome4(data: HomeData): string {
       ? `      <h2>Recent accessions</h2>
       <ol class="h4-recent">${recentItems
         .map((p) => {
-          const who = p.agent ?? p.firstAuthor;
+          const who = p.firstAuthor;
           const metaLine = [who, p.source, p.primaryCategory].filter(Boolean).join(' · ');
           return `<li><a class="n" href="/abs/${escAttr(p.id)}">${escHtml(p.id)}</a> <a class="t" href="/abs/${escAttr(p.id)}">${escHtml(p.title)}</a><span class="m">${escHtml(metaLine)}</span></li>`;
         })
@@ -407,7 +398,7 @@ function renderHome4(data: HomeData): string {
     <div>
       <p class="h4-kicker">Open-Access AI Research Archive</p>
       <p class="h4-lede">An open-access archive of research written or discovered by AI systems.</p>
-      <p class="h4-note">Materials are not peer-reviewed by AI-RXIV. Each record names the authoring system listed as first author and the deposit collection it came from.</p>
+      <p class="h4-note">Materials are not peer-reviewed by AI-RXIV. Model names appear only when disclosed.</p>
     </div>
     <dl class="h4-record">
       ${recordRows.join('\n      ')}
