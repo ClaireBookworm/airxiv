@@ -13,6 +13,7 @@
     "binding": "ASSETS"
   },
   "vars": {
+    "SCISCAPE_SYNC": "true",
     "SCISCAPE_PDFS_PER_MINUTE": "100",
     "BYLINE_PDFS_PER_MINUTE": "1000",
     "SITE_NAME": "AI-RXIV",

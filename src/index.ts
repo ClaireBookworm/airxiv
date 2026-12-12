@@ -17,6 +17,7 @@ import {
   validatePaperVersionInR2,
   type SearchTerm,
 } from './db/papers';
+import { syncSciScape } from './db/sciscape-sync';
 import { consumeSciScapePdf, dispatchSciScapePdfs } from './db/sciscape-pdfs';
 import { consumeBylinePdfs, dispatchBylinePdfs } from './db/byline-pdfs';
 import { getHomeData } from './db/home';
@@ -1551,6 +1552,7 @@ export default {
    */
   async scheduled(_event: ScheduledEvent, env: Env, _ctx: ExecutionContext): Promise<void> {
     if (_event.cron === '* * * * *') {
+      if (env.SCISCAPE_SYNC === 'true') _ctx.waitUntil(syncSciScape(env));
       await Promise.all([dispatchSciScapePdfs(env), dispatchBylinePdfs(env)]);
       return;
     }

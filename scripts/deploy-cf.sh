@@ -389,6 +389,8 @@ CLOUDFLARE_ACCOUNT_ID="$CLOUDFLARE_ACCOUNT_ID" CLOUDFLARE_API_TOKEN="$CLOUDFLARE
   console.log("    Byline corrections by PDF state", cleanup);
   const sciscape = await q("SELECT state, count(*) AS n FROM sciscape_pdf_jobs GROUP BY state");
   console.log("    SciScape PDFs by state", sciscape);
+  const sync = await q("SELECT state, count(*) AS n FROM sciscape_catalog GROUP BY state");
+  console.log("    SciScape catalog by state", sync);
   const jobCols = (await q("PRAGMA table_info(ingest_jobs)")).map((r) => r.name);
   if (!jobCols.includes("broker_managed")) {
     throw new Error("Missing required ingest_jobs.broker_managed column: " + JSON.stringify(jobCols));

@@ -270,8 +270,8 @@ test('a full minute staggers 100 jobs and falls back to five for future imports'
     (id,yymm,title,abstract,authors_json,authors_text,primary_category,categories_json,categories_text,
      comments,journal_ref,submitter_name,submitted_at,updated_at,announced_date,has_pdf)
     SELECT ?,yymm,title,abstract,authors_json,authors_text,primary_category,categories_json,categories_text,
-      comments,journal_ref,submitter_name,submitted_at,updated_at,announced_date,0 FROM papers WHERE id=?`);
-  for (let i = 0; i < 119; i++) add.run('2611.' + (30000 + i), id);
+      substr(comments,1,length(comments)-52)||?,journal_ref,submitter_name,submitted_at,updated_at,announced_date,0 FROM papers WHERE id=?`);
+  for (let i = 0; i < 119; i++) add.run('2611.' + (30000 + i), i.toString(16).padStart(52, '0'), id);
   db.exec(`INSERT INTO paper_versions(paper_id,version,submitted_at)
     SELECT id,1,submitted_at FROM papers WHERE id LIKE '2611.3%';
     UPDATE sciscape_pdf_jobs SET backfill=1 WHERE id BETWEEN '2611.30000' AND '2611.30098'`);

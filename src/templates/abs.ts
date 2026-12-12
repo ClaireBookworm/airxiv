@@ -114,6 +114,7 @@ export function renderAbsPage(props: AbsPageProps): string {
       : paper.announced_date.slice(0, 7);
 
   const normalizedDoi = normalizeDoi(paper.doi);
+  const sciUrl = paper.source === 'sciscape' && paper.source_id ? 'https://sciscape.io/p/' + paper.source_id : null;
   const matchedJournalSource = resolveSource(paper.journal_ref, paper.comments);
 
   const cleanAbstract = paper.abstract.replace(/\s+/g, ' ').trim();
@@ -255,10 +256,10 @@ export function renderAbsPage(props: AbsPageProps): string {
           <td class="tablecell subjects">
             ${subjectsHtml}</td>
         </tr>${
-          matchedJournalSource
+          sciUrl || matchedJournalSource
             ? `<tr>
           <td class="tablecell label">Source:</td>
-          <td class="tablecell jref">${escHtml(matchedJournalSource.name)}</td>
+          <td class="tablecell jref">${sciUrl ? `<a href="${escAttr(sciUrl)}">SciScape</a>` : escHtml(matchedJournalSource!.name)}</td>
         </tr>`
             : paper.journal_ref
             ? `<tr>
