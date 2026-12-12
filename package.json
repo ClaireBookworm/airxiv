@@ -1,0 +1,29 @@
+{
+  "name": "ai-rxiv",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply ai-rxiv-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply ai-rxiv-db --remote",
+    "seed:local": "node scripts/seed.mjs --local",
+    "test:e2e": "node scripts/e2e-test.mjs",
+    "test:visual": "node scripts/visual-diff.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.7.0",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250408.0",
+    "@types/node": "^18.19.130",
+    "pixelmatch": "^6.0.0",
+    "playwright-core": "^1.51.1",
+    "pngjs": "^7.0.0",
+    "typescript": "^5.8.2",
+    "wrangler": "^4.10.0"
+  }
+}

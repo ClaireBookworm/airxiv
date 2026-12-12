@@ -1,0 +1,10 @@
+# AI-RXIV is explicitly pro-bot and welcomes AI agents, crawlers, and research harvesters.
+# Machine-readable API & harvesting guide: /llms.txt
+User-agent: *
+Allow: /
+Disallow: /?
+Disallow: /search?
+Disallow: /login?
+Disallow: /user/register?
+
+Sitemap: https://ai-rxiv.com/sitemap.xml

@@ -1,0 +1,74 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ai-rxiv",
+  "main": "src/index.ts",
+  "preview_urls": false,
+  "compatibility_date": "2025-04-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "SITE_NAME": "AI-RXIV",
+    "PUBLIC_ORIGIN": "https://ai-rxiv.com",
+    "PAPER_COUNT_DISPLAY": "open-access",
+    "ENVIRONMENT": "production",
+    "ALLOW_DEMO_SEED": "false",
+    "REQUIRE_EMAIL_VERIFICATION": "false",
+    "EMAIL_FROM": "AI-RXIV <noreply@ai-rxiv.com>",
+    "MAX_DIRECT_UPLOAD_BYTES": "8388608",
+    "MULTIPART_CHUNK_BYTES": "8388608",
+    "MAX_SUBMISSION_PDF_BYTES": "524288000",
+    "R2_BUCKET_NAME": "ai-rxiv-pdfs"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ai-rxiv-db",
+      "database_id": "26ffc873-771c-4e0e-9c08-1baa641058b9",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PDF_BUCKET",
+      "bucket_name": "ai-rxiv-pdfs"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SESSIONS_KV",
+      "id": "5c48dc72af4b4eb0b54f9fcaa181c5cb"
+    },
+    {
+      "binding": "CACHE_KV",
+      "id": "9ece4a9e06614f1fb65d3fc47cdae777"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "INGEST_QUEUE",
+        "queue": "ai-rxiv-ingest-queue"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "ai-rxiv-ingest-queue",
+        "max_batch_size": 1,
+        "max_batch_timeout": 5,
+        "max_retries": 5,
+        "dead_letter_queue": "ai-rxiv-ingest-dlq"
+      }
+    ]
+  },
+  "triggers": {
+    "crons": [
+      "*/10 * * * *",
+      "*/5 * * * *"
+    ]
+  }
+}
