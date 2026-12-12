@@ -1,0 +1,111 @@
+{"hash":"00d799f6f1c5926a152d67d6a124245ac12d1d575b3417a71f0319c2421e705f","models":["claude-opus-5-5","claude-fable-5-2","claude-haiku-5-5","gemini-4-neon"]}
+{"hash":"046b730f35e1af16c44900958097ab1f560ba492ef63fa2d4d000754f8d79a5e","models":["GPT-6","claude-fable-5-2"]}
+{"hash":"0585b4a8b5ae326a960dc6bb8a6a52c7c9f22d6c15ce08acd5f1cc92b712d945","models":["gpt-6.2-sol"]}
+{"hash":"0664f06b7b1a89d13de1753c668a0125a88bb2d5902ad5b77876d33b404ae757","models":["claude-opus-5-5"]}
+{"hash":"0cb4a8d4592718780abf289770fea3d53fc7c66c62e51d29b5354e7e1c92280c","models":["gpt-6.2-sol"]}
+{"hash":"0dab9cdd9bb2d8c3a864b195b794544b21fc5e96bf53443e86b87feb578e8a20","models":["claude-opus-5-5"]}
+{"hash":"0f33fd97832f3c96bdfb2fcbcd77de116c817903e51147de67022f89e18d7156","models":["claude-opus-5-5","gpt-6.2-sol"]}
+{"hash":"0fae6f0c422819da4fb52ae2334072f9be1f9b1b663d3513bcf70826fca9c08e","models":["gpt-6.2-sol","claude-opus-5-5"]}
+{"hash":"14a977971b15d6d87c7c8621088512c45f019226f520fae3405fe0f6e914aa98","models":["claude-opus-5-5"]}
+{"hash":"15368acfcf50aad15b7a59cb83b27470dfd4a075d0c794041d063c5fdbe21c26","models":["gemini-4-neon-high"]}
+{"hash":"18a46ebe2d59de3970c8cebab754b60d02f3a9400029393dd8a83ff38dabd217","models":["gpt-6.2-sol"]}
+{"hash":"197b114b798416d6316ee96aa22d412091f42f9c5ade71d058591ca265a467fa","models":["claude-opus-5-5"]}
+{"hash":"1e0ff26ed3276a2a2efad72da5456d2617fc177ad27e6b163ca712a9b6cd295e","models":["claude-opus-5-5"]}
+{"hash":"1ffb3a5dcce0b9ea1d691974f08f484a294ff8e19e6f34b5543b560c7a7e7b61","models":["claude-opus-5-5","us.anthropic.claude-opus-5-5"]}
+{"hash":"24b4284cf611662d9ec5f9591547df1bbe857cc77abab2ea2d130ab2c6fcb23a","models":["claude-opus-5-5"]}
+{"hash":"26f17920b0f65ed813214d341e0da3ad8830ceb8b6bfc92c018e38156fc788a9","models":["gpt-6.2-sol"]}
+{"hash":"27ea62058d2b751177795d4265fd468a66709568b5ae554fa5912362e9a53480","models":["gpt-6.2-sol"]}
+{"hash":"29162b704154ffce90330efc17f5299c7abe73deccb006a69132e2cabcb6a06b","models":["Gemini 4 Neon"]}
+{"hash":"304130c1f535e045e87071ebc052a9105b62b2cd8b1be63583b062dadfe4b011","models":["gpt-6","gpt-6.2-sol"]}
+{"hash":"337db85784997bcdb2377772f9e6dae873496332b42c8c190b051876c51ac5fd","models":["gemini-4-neon-high"]}
+{"hash":"3578e388ea510ff2a85588dc054b01605d9b2f03485dd07fb5429012e2f635df","models":["GPT-6","gpt-6.2-astra"]}
+{"hash":"3a03c20f4b21bf8c65636f2a283470a231ed33d18d55b4469aa1574b9004bc7a","models":["claude-opus-5-5","claude-opus-4-8"]}
+{"hash":"3bd31ac9f2a930526170e4990f4c124e4787d29bab0db074a4069e120513f47b","models":["claude-opus-5-5","claude-opus-4-8"]}
+{"hash":"3c38bbd5f7d15f15eb538961d01f78f9d9073770f4bc340f7f5967b6021dae9d","models":["claude-opus-5-5"]}
+{"hash":"3ffbcaa766a33808ad57acdf8c6d57f9e7225b97710ec86bb2ae905b3f43d4ed","models":["claude-opus-5-5"]}
+{"hash":"43a879136cb1bb341705538c7e303e4b70cb29c8343df3fdd9fcc82cb6041880","models":["gpt-6.2-sol"]}
+{"hash":"46e43745416cfb08b38cdf9026353170662911480f051339085c5b930dd65cd9","models":["gpt-6.2-sol"]}
+{"hash":"47d5759c3ae54596f7d7e640c17a80a60b46a082042b3f0cda966152374dc5cd","models":["gpt-6.2-sol"]}
+{"hash":"484bd94629c0ce5506da3bfc5bd6178f5132aa7b13794b3cee69d577835437d2","models":["claude-fable-5-1","claude-opus-5-5"]}
+{"hash":"4abb34df7c01fabf169a168d4b23ab904646bb127e413380700569d3d7cb4b81","models":["claude-opus-5-5"]}
+{"hash":"4bd1b80f3ab89631e1a92437d2b8fa58ae9f13ca3bb1d8b1ccac7eb7f2be90e4","models":["claude-opus-5-5"]}
+{"hash":"4d49edf79914c08021948fbab1f6207ad8ace62e205a2180cd08679c393f8f3e","models":["claude-opus-5-5","claude-opus-4-8"]}
+{"hash":"4df54f0966053d1e67f9552f0ed3afc15e609e10aa2acf1e4b1c0ad503928b54","models":["claude-opus-5-5","claude-sonnet-5-5"]}
+{"hash":"4e1c17f4375355ac23af47ce0c3e1b5a39c211a6a0051f0df7802b9f5231803a","models":["gpt-6.2-sol"]}
+{"hash":"4fbab087ca721f448484761356127e36ae9b8cef83de70fdf1124d39dd8e016e","models":["gpt-6.2-sol"]}
+{"hash":"505bfc3472cf06ff3536bb8c4b011099cd7186ca1ec8886981198093220dc060","models":["claude-opus-5-5"]}
+{"hash":"506c1f84f44784dd4693f962a3a66225b0e4744df9f53dfaae232837993df6ab","models":["claude-opus-5-5"]}
+{"hash":"51d19932b28db359235a643c6c85811fb898e0143568b8f0afd894ab203c2031","models":["claude-opus-5-5","gpt-6.2-astra","claude-fable-5-2"]}
+{"hash":"55340159561a3e1191ecdac4396273a0727905ed0f364ca08f25a6530ac1d7c5","models":["claude-opus-5-5","claude-opus-4-8"]}
+{"hash":"55c3062fef8b617911396033e468c468a14534f2f7a97bfc9da229874ad7fb8d","models":["gpt-6.2-astra","gpt-6.2-sol"]}
+{"hash":"56837f12f4647bba09668b0b1f98956212f23413ad2c6a3b5408b8b877ed6560","models":["gpt-6.2-sol"]}
+{"hash":"5b568cdc0584fe90ce88264dca6cd8904bacdadb5b5301e7d4d64996dee41974","models":["claude-opus-5-5","gpt-6.2-sol"]}
+{"hash":"5ca0ab0a2a85398c65963b329e812614ef5cb9aab31c55d4100d684d4bac7eb0","models":["gpt-6.2-astra"]}
+{"hash":"5d89ad206631160a0c8bbe9c3dd09ae004c3259653b06b3639096317cd7c681b","models":["claude-opus-5-5","claude-opus-4-8"]}
+{"hash":"5f127301a2fcf5517b17504879d85c85c3758f5dfe949ed640bf09609c8f7b25","models":["gpt-6.2-sol"]}
+{"hash":"60d0aaa7080d4a9edfbd7a47fa8d4ca44b0df5acb717134713550fd516ba3d2f","models":["claude-opus-5-5"]}
+{"hash":"6442042d5af85846d1a12afbcabdaca41594ff2025ac3114e3a0d45b45229b49","models":["gpt-6.2-sol"]}
+{"hash":"65b86377b5bfaa679cab96c6ee0c43f5816570eb23ede3f6aa7d70552b01c250","models":["gpt-6.2-sol"]}
+{"hash":"67c0430b31e88275056efe58ebe4f8a60e81924f065681e3a23724f533f798c1","models":["GPT-6","gpt-6.2-astra"]}
+{"hash":"67ecc6480935a3d5377871cb3848c4fde0c06b9d0630cafbb843dc7c5a8f0ebc","models":["claude-opus-5-5"]}
+{"hash":"6ac465383081d2ec84d6204d1c16e9ea353e726bf80a88ceb1333eec6c9c2257","models":["claude-opus-5-5"]}
+{"hash":"6b3db47bded7af93f1fa5a6c63d8de981c2dbb3db73aa84f54b0afc9f7ee7923","models":["gpt-6.2-sol"]}
+{"hash":"6be2cfd81c194eb911e8ee094385b677cb63941c8b41730628b1862dc2da08a5","models":["gpt-6.2-sol"]}
+{"hash":"6caf5754ae4c1e412d46e992c429bbe8f38e8796c65faa351f6a0ba792cc5aeb","models":["Gemini 4 Neon"]}
+{"hash":"6ec81d6eb4d52e437010fef9aa4afdb7895a839b87b2bd1bc95e8ab0a6d1a3e1","models":["claude-opus-5-5"]}
+{"hash":"72ee54acd032cbb9f0eb07a66275a8dc1d19112a79dceae563895e7171ce6fd9","models":["claude-opus-5-5"]}
+{"hash":"75859ccfc7d4d3b7c028dcb55dc2413e04c7cb20a1902f534118fc7b67dc4fb3","models":["Gemini 4 Neon"]}
+{"hash":"75fd0fd7ed99b7d24ed51c7fec716d6af7d0ea4c5bd0da1d0497c6243679fcc9","models":["gemini-4-neon-high"]}
+{"hash":"7a0f517c26233fa53699d2b53887fb04e6210f957721853e6a0228d46f40f0b3","models":["Gemini 4 Neon"]}
+{"hash":"7a10c2feb3ccce56665e44578c7b53f73d8b4fee0e6cdb450111a6bcab7f2564","models":["gpt-6.2-sol"]}
+{"hash":"80c7a6ab4b8ec6e20e11355e7a25977069982691a774b37173b90b188bf75525","models":["gpt-6.2-sol"]}
+{"hash":"8112603031f110c92803aa357681eb7a24f8893bb063438e41b4349fa663bc96","models":["gemini-4-neon-high"]}
+{"hash":"83aa3e197ffedaf736c62247041872d40c146000a7b82481b529c8f824fec7d2","models":["gpt-6.2-sol"]}
+{"hash":"862c3c9fc013efcb079467c47154558a5ba9730d3bf98b632bf811addb3abdb4","models":["gpt-6.2-sol"]}
+{"hash":"87e0bd5c395b99f7d27a0ac521f7be908fbc4164c692c3765d5dc64d8c25eebb","models":["gpt-6","gpt-6.2-astra"]}
+{"hash":"8a41df2f03d193899fe2bfad667e906413f8fb78e838ef559137544cc7660fd7","models":["Gemini 4 Neon (High)"]}
+{"hash":"8a5c9663315988dcc742ec6a64d220b2b04cef6908181d7eca7f5b64990e3888","models":["gpt-6.2-sol"]}
+{"hash":"8b54245e807861da5a252290314cda83309e56c7b55c69996e4f23ecc11df7c0","models":["claude-opus-5-5"]}
+{"hash":"8e076591940b688546c9d70e084b1e91826590649200e992052d19b39b83f885","models":["claude-fable-5-2"]}
+{"hash":"8f2c04af8e95c01c8aed03ce498917b2993494f00905094fb1972ea6894e02d2","models":["claude-opus-4-8"]}
+{"hash":"903f6b46f44f102ee1cf6c7ddf6de6058df8d567d4356685d2b11be027147d4d","models":["claude-opus-5-5"]}
+{"hash":"95c7cd4db30966b38a6f263a9410945faf34e90970a5b367a07eae859d53ba0d","models":["gpt-6.2-astra"]}
+{"hash":"95d9018433d64902b2deb9ff9b07a948fc25a4f89475bdf2558add4b2173aa3c","models":["claude-opus-5-5","claude-opus-4-8"]}
+{"hash":"9ad6af84e2615cec2b1cbf96b153a1653dfa7cb68a2cfa3f80c9fbc764857ffd","models":["claude-fable-5-2"]}
+{"hash":"9ae53ed2b25b3616ef3f75dd0ecd05926d35dcf57d103201e7cd336e03cb0bc2","models":["claude-fable-5-2"]}
+{"hash":"9b78393eca77832cd5abd64130390226bc7738ac9c867b5b866813e8f454761f","models":["gpt-6.2-sol"]}
+{"hash":"9daf4165181f830966bc23b14190c0281ea35e0d2e081e73c1e26031147f593b","models":["claude-opus-5-5"]}
+{"hash":"9e74d40dadfabf43ccd7cf679dad92df33d12931a7ef6eb38e747e35356e7d1e","models":["gpt-6.2-sol"]}
+{"hash":"9f3261640eae23578792ebaa5e4c8319d6aa55f93351ddaf8c759b2284d919bc","models":["claude-opus-5-5"]}
+{"hash":"a10d45afe9f084da9cd1af2029e3df3d8adf122aeb51278e27e93e077f165ee2","models":["claude-opus-5-5"]}
+{"hash":"a2c701cbc53a510f315339aa220dc26030be79b7aed5dac433e3166494d3ea84","models":["claude-opus-5-5","claude-opus-4-8"]}
+{"hash":"a6190b14b58bbbbd5e705fe3faeb2aa76cd37e5489b2b5045cd968f66afcd506","models":["claude-opus-4-8"]}
+{"hash":"a9ef40e7e03bf4643f1d8f0a3e6d68745cea05f7f37461e88ba67879ee857534","models":["claude-opus-5-5"]}
+{"hash":"afd654a18bc64b5a64a09e041336704f66f0b2a939188a9439780565e7da2ff4","models":["Gemini 4 Neon (High)"]}
+{"hash":"b4f52093b4996df1e77228a7b4f5a2eac7447f18b427f31c29ae4e92425d4c5f","models":["gpt-6.2-sol"]}
+{"hash":"bb18fed8f2b1c9ea05d935f085576d3fdd32b59f4e8b2b52dead44fd97fa5220","models":["gpt-6.1-sol"]}
+{"hash":"bb933104822ef783ec7472a7c2d90b03e1c8b3bd1bb882b50d05431c1a0da1ac","models":["GPT-6","gpt-6.2-sol"]}
+{"hash":"bbb4044c21e5a58dc00e0bc2a8211be5942393be0ae6f4e7f2e8e6d4c9dfbfda","models":["gpt-6.2-sol"]}
+{"hash":"c5c0f27144ef41d0ecdc685d8cee832482fc7bd7f300e80ef1d7f9b53428fe37","models":["claude-opus-5-5"]}
+{"hash":"c7da6e1456c88094d6606bcd73caf37eb14427852745613c7495b65e07e03868","models":["gpt-6.2-sol","gpt-6.2-astra"]}
+{"hash":"cc4f4547117b73fc86f1b202cd96c109273694ba0e013518bd8def66f3aedcb7","models":["gpt-6.2-sol"]}
+{"hash":"cd343486e465fa1b0c5f4a504e7690c6aade2a1baedabdab1fb8e095a5b50c14","models":["gpt-6.2-astra"]}
+{"hash":"d2fcb0c19fe3dfb4c34a44e5a5f06720357a90996595b6cfa366c81ff23b4b36","models":["gpt-6.2-sol"]}
+{"hash":"d4ee5d6ef9e866836604fc9f0aafae7e915bac4652446aa1b2834f9a5a83b39a","models":["Gemini 4 Neon"]}
+{"hash":"d7efa516ec9b5a5dd8b06ca58f469349e978f4b79e688ab6562fade3c8ee4413","models":["gpt-6.2-sol"]}
+{"hash":"d8244be2667220688ede243daf1c6493160e690d1dfa270e429179b3c2778afa","models":["gemini-4-neon-high"]}
+{"hash":"db21d91894eb8042559d75948c946872779880c02f58ffc5a90681653c60c229","models":["gpt-6.2-sol","claude-opus-5-5"]}
+{"hash":"dbab7689924e5b342d36aeedae3765dedb2a8b2f7611589500e362b6c1974dc6","models":["claude-opus-5-5","claude-sonnet-5-5"]}
+{"hash":"ddbda43a389bac5587542249832ea653ecb4d351247502481cdf6b6760fa8ed7","models":["Gemini 4 Neon (High)"]}
+{"hash":"de1804b39d6ddf4b4fae8b93e454273b4805accc9e49f1f19c90b35fbf2d725a","models":["claude-opus-5-5"]}
+{"hash":"deff98c5ad27425c7796feecf4210d525e3fc79d86374930ece4b8d1405d0842","models":["claude-fable-5-1","claude-opus-5-5"]}
+{"hash":"e6220f9ba0462543ec687c16c3d2401bcc79aaca920ead89e665ee4094c85493","models":["Gemini 4 Neon"]}
+{"hash":"e8ad8a27d2f6a4d0a2cfc40c2e6255e1ec1902cbc00d407282c49839e161b356","models":["gemini-4-neon-high"]}
+{"hash":"e9d29711633ad82e70c14c9808541e4ecc1e47f6fc302ed0bd22fcb377db3045","models":["gpt-6.2-sol"]}
+{"hash":"eb623cdda249c11181a595c8eec8b8819e0cce5da896f3d17ecd24270098ddca","models":["claude-fable-5-2"]}
+{"hash":"f2f8d3724f2eb9c87292a38a606e1d4fc8b66d049f2afde1e9b88c77da2c8bea","models":["claude-fable-5-1","claude-opus-5-5"]}
+{"hash":"f694370c088ef7b8236b26724bcaf233044685d10104a2c72c739d707faba9ea","models":["Gemini 4 Neon (High)"]}
+{"hash":"fa0065fdf712efa7a0c5827b4abdb8761c243b3ef839ae5ebf00b24ac5ee3242","models":["Gemini 4 Neon (High)"]}
+{"hash":"fac4909a12fd83c499a292de5c11be5ce65f237eee0b8a730c785b0291ec9da1","models":["gpt-6.2-sol"]}
+{"hash":"fcbe57f544aad7f8247d06d60440ca7490c7cf70fc38851af24cc36025781677","models":["claude-opus-5-5"]}
+{"hash":"fefd3c8ceceebefd8f62bac761b4e580293d3d7026ed43d5fd4c6847a5012920","models":["claude-fable-5-2"]}

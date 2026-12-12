@@ -36,7 +36,7 @@ export interface AbsPageProps {
 export function renderAbsPage(props: AbsPageProps): string {
   const { paper, versions, activeVersion, browseContext, prevId, nextId, session, origin, hasContact } = props;
   const authors = parseAuthors(paper.authors_json);
-  const models = modelDisclosure(paper.ai_models_json);
+  const models = modelDisclosure(paper.ai_models_json, authors);
   const categories = parseCategories(paper.categories_json);
   const primaryArchive = getArchiveForCategory(paper.primary_category);
   const group = getGroupForCategory(paper.primary_category);

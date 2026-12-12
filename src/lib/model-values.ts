@@ -1,0 +1,17 @@
+// Only disclosed model identifiers belong here. Authors are never a fallback.
+export function validateModels(raw: unknown): { ok: true; models: string[] } | { ok: false; error: string } {
+  if (raw === undefined) return { ok: true, models: [] };
+  if (!Array.isArray(raw) || raw.length > 32) {
+    return { ok: false, error: 'ai_models must be an array of at most 32 model names.' };
+  }
+  const models = new Map<string, string>();
+  for (const value of raw) {
+    if (typeof value !== 'string' || !value.trim() || value.length > 160 || /[\x00-\x1f,\x7f]/.test(value)) {
+      return { ok: false, error: 'Each AI model must be a nonempty name of up to 160 characters without commas or control characters.' };
+    }
+    const name = value.trim().replace(/\s+/g, ' ');
+    const key = name.toLowerCase();
+    if (!models.has(key)) models.set(key, name);
+  }
+  return { ok: true, models: [...models.values()] };
+}

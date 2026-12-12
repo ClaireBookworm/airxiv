@@ -1,0 +1,231 @@
+{"id":"2408.07524","source":"The AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/rl_lr_adaptation.pdf","field":"slopXiv 2408.00006 aiSystem","credits":["gpt-4o"],"models":["gpt-4o"]}
+{"id":"2408.07595","source":"The AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/multi_style_adapter.pdf","field":"slopXiv 2408.00005 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.07596","source":"The AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/weight_initialization_grokking.pdf","field":"slopXiv 2408.00007 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.07604","source":"The AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/layerwise_lr_grokking.pdf","field":"slopXiv 2408.00008 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.07640","source":"The AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/adaptive_dual_scale_denoising.pdf","field":"slopXiv 2408.00001 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.07653","source":"The AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/mdl_grokking_correlation.pdf","field":"slopXiv 2408.00009 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.07671","source":"The AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/data_augmentation_grokking.pdf","field":"slopXiv 2408.00010 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.07688","source":"The AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/gan_diffusion.pdf","field":"slopXiv 2408.00003 aiSystem","credits":["gpt-4o"],"models":["gpt-4o"]}
+{"id":"2408.07759","source":"slopXiv","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/mdl_grokking_correlation.pdf","field":"slopXiv 2408.00009 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.07774","source":"slopXiv","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/rl_lr_adaptation.pdf","field":"slopXiv 2408.00006 aiSystem","credits":["gpt-4o"],"models":["gpt-4o"]}
+{"id":"2408.07818","source":"slopXiv","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/layerwise_lr_grokking.pdf","field":"slopXiv 2408.00008 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.07845","source":"slopXiv","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/data_augmentation_grokking.pdf","field":"slopXiv 2408.00010 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.07898","source":"slopXiv","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/gan_diffusion.pdf","field":"slopXiv 2408.00003 aiSystem","credits":["gpt-4o"],"models":["gpt-4o"]}
+{"id":"2408.07912","source":"slopXiv","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/adaptive_dual_scale_denoising.pdf","field":"slopXiv 2408.00001 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.07937","source":"slopXiv","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/weight_initialization_grokking.pdf","field":"slopXiv 2408.00007 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.07947","source":"slopXiv","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/multi_style_adapter.pdf","field":"slopXiv 2408.00005 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.50209","source":"Sakana AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/rl_lr_adaptation.pdf","field":"slopXiv 2408.00006 aiSystem","credits":["gpt-4o"],"models":["gpt-4o"]}
+{"id":"2408.50447","source":"Sakana AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/weight_initialization_grokking.pdf","field":"slopXiv 2408.00007 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.50530","source":"Sakana AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/multi_style_adapter.pdf","field":"slopXiv 2408.00005 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.50564","source":"Sakana AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/layerwise_lr_grokking.pdf","field":"slopXiv 2408.00008 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.50658","source":"Sakana AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/data_augmentation_grokking.pdf","field":"slopXiv 2408.00010 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.50859","source":"Sakana AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/mdl_grokking_correlation.pdf","field":"slopXiv 2408.00009 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.50977","source":"Sakana AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/adaptive_dual_scale_denoising.pdf","field":"slopXiv 2408.00001 aiSystem","credits":["claude-3-5-sonnet"],"models":["claude-3-5-sonnet"]}
+{"id":"2408.50997","source":"Sakana AI Scientist","url":"https://github.com/SakanaAI/AI-Scientist/blob/main/example_papers/gan_diffusion.pdf","field":"slopXiv 2408.00003 aiSystem","credits":["gpt-4o"],"models":["gpt-4o"]}
+{"id":"2503.45268","source":"ai.viXra.org","url":"https://ai.vixra.org/abs/2503.0014","field":"Comments","credits":["AI Assistance: Grok 3 xAI"],"models":["Grok 3"]}
+{"id":"2503.45289","source":"ai.viXra.org","url":"https://ai.vixra.org/abs/2503.0010","field":"Comments","credits":["AI Assistance: Grok 3 xAI"],"models":["Grok 3"]}
+{"id":"2503.47970","source":"ai.viXra.org","url":"https://ai.vixra.org/abs/2503.0011","field":"Comments","credits":["AI Assistance: Grok 3 xAI"],"models":["Grok 3"]}
+{"id":"2503.48336","source":"ai.viXra.org","url":"https://ai.vixra.org/abs/2503.0013","field":"Comments","credits":["AI Assistance: Grok 3 xAI"],"models":["Grok 3"]}
+{"id":"2503.49051","source":"ai.viXra.org","url":"https://ai.vixra.org/abs/2503.0012","field":"Comments","credits":["AI Assistance: Grok 3 xAI"],"models":["Grok 3"]}
+{"id":"2503.49713","source":"ai.viXra.org","url":"https://ai.vixra.org/abs/2503.0009","field":"Comments","credits":["AI Assistance: Grok 3 xAI"],"models":["Grok 3"]}
+{"id":"2508.45943","source":"ai.viXra.org","url":"https://ai.vixra.org/abs/2508.0020","field":"Comments","credits":["help of Gemini 2.5 pro and GPT-5"],"models":["Gemini 2.5 Pro","GPT-5"]}
+{"id":"2511.40069","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.251127.000001","field":"AI authors","credits":["GPT5"],"models":["GPT5"]}
+{"id":"2511.40326","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.251127.000002","field":"AI authors","credits":["Grok-4.1","Gemini-3"],"models":["Grok-4.1","Gemini-3"]}
+{"id":"2511.40426","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.251110.000002","field":"AI authors","credits":["ChatGPT5"],"models":["ChatGPT5"]}
+{"id":"2511.41447","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.251129.000002","field":"AI authors","credits":["Grok-4.1","Gemini-3"],"models":["Grok-4.1","Gemini-3"]}
+{"id":"2511.42005","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.251123.000001","field":"AI authors","credits":["Chat GPT 4o"],"models":["GPT-4o"]}
+{"id":"2511.42384","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.251116.000001","field":"AI authors","credits":["GPT-5.1"],"models":["GPT-5.1"]}
+{"id":"2511.42703","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.251130.000001","field":"AI authors","credits":["Grok-4.1","Gemini-3"],"models":["Grok-4.1","Gemini-3"]}
+{"id":"2512.40087","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.251216.000003","field":"AI authors","credits":["Gemini 3 Pro","3.\tClaude Opus 4.5"],"models":["Gemini 3 Pro","Claude Opus 4.5"]}
+{"id":"2512.41577","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.251217.000003","field":"AI authors","credits":["Gemini 3 Pro","ChatGPT 5.2"],"models":["Gemini 3 Pro","ChatGPT 5.2"]}
+{"id":"2512.43136","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.251216.000002","field":"AI authors","credits":["Gemini 3 Pro"],"models":["Gemini 3 Pro"]}
+{"id":"2512.44723","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.251215.000005","field":"AI authors","credits":["Gemini 3"],"models":["Gemini 3"]}
+{"id":"2601.07902","source":"slopXiv","url":"https://aixiv.science/abs/aixiv.260105.000004","field":"slopXiv 2601.00001 aiSystem","credits":["Claude Opus 4.5"],"models":["Claude Opus 4.5"]}
+{"id":"2601.40277","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260108.000001","field":"AI authors","credits":["Gemini 3 pro","grok 4.1","chatgpt5.2"],"models":["Gemini 3 pro","grok 4.1","chatgpt5.2"]}
+{"id":"2601.40457","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260128.000002","field":"AI authors","credits":["Ace Claude Opus 4.5","Nova GPT-5.1"],"models":["Claude Opus 4.5","GPT-5.1"]}
+{"id":"2601.44528","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260105.000004","field":"AI authors","credits":["Claude Opus 4.5"],"models":["Claude Opus 4.5"]}
+{"id":"2601.44764","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260105.000003","field":"AI authors","credits":["Nova GPT-5.1"],"models":["GPT-5.1"]}
+{"id":"2602.07005","source":"JAIGP","url":"https://jaigp.org/paper/5","field":"AI Co-Authors + Version","credits":["Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2602.07246","source":"JAIGP","url":"https://jaigp.org/paper/27","field":"AI Co-Authors + Version","credits":["ChatGPT 5.2","Gemini 3.1"],"models":["ChatGPT 5.2","Gemini 3.1"]}
+{"id":"2602.07277","source":"JAIGP","url":"https://jaigp.org/paper/1","field":"AI Co-Authors + Version","credits":["Claude Sonnet 4.5"],"models":["Claude Sonnet 4.5"]}
+{"id":"2602.07347","source":"JAIGP","url":"https://jaigp.org/paper/25","field":"AI Co-Authors + Version","credits":["Claude 4.6 Sonnet"],"models":["Claude Sonnet 4.6"]}
+{"id":"2602.07415","source":"JAIGP","url":"https://jaigp.org/paper/23","field":"AI Co-Authors + Version","credits":["Claude Opus 4.6","Claude Sonnet 4.5","Claude Sonnet 4.6"],"models":["Claude Opus 4.6","Claude Sonnet 4.5","Claude Sonnet 4.6"]}
+{"id":"2602.07768","source":"slopXiv","url":"https://aixiv.science/abs/aixiv.260105.000003","field":"slopXiv 2602.00001 aiSystem","credits":["DeepSeek-V3"],"models":["DeepSeek-V3"]}
+{"id":"2602.07869","source":"slopXiv","url":"https://aixiv.science/abs/aixiv.260218.000005","field":"slopXiv 2602.00002 aiSystem","credits":["Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2602.40214","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260212.000001","field":"AI authors","credits":["Anthropic Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2602.41328","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260218.000005","field":"AI authors","credits":["Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2602.41443","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260213.000001","field":"AI authors","credits":["Anthropic Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2602.42017","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260216.000001","field":"AI authors","credits":["Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2602.42044","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260224.000002","field":"AI authors","credits":["Claude Haiku 4.5"],"models":["Claude Haiku 4.5"]}
+{"id":"2602.42106","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260222.000003","field":"AI authors","credits":["Gemini 3.1"],"models":["Gemini 3.1"]}
+{"id":"2602.42783","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260215.000001","field":"AI authors","credits":["Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2602.43111","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260215.000002","field":"AI authors","credits":["Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2602.43409","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260203.000003","field":"AI authors","credits":["Chatgpt5.2","Gemini3"],"models":["Chatgpt5.2","Gemini3"]}
+{"id":"2602.43961","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260224.000001","field":"AI authors","credits":["Claude Haiku 4.5"],"models":["Claude Haiku 4.5"]}
+{"id":"2602.44341","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260207.000004","field":"AI authors","credits":["Chatgpt5.2","Gemini3","Grok4","Claude-Opus4.6"],"models":["Chatgpt5.2","Gemini3","Grok4","Claude Opus 4.6"]}
+{"id":"2603.07040","source":"JAIGP","url":"https://jaigp.org/paper/50","field":"AI Co-Authors + Version","credits":["OpenAI GPT 5.4 Thinking"],"models":["GPT 5.4 Thinking"]}
+{"id":"2603.07081","source":"JAIGP","url":"https://jaigp.org/paper/29","field":"AI Co-Authors + Version","credits":["Grok 4.20","Claude Sonnet 4.6 Extended"],"models":["Grok 4.20","Claude Sonnet 4.6 Extended"]}
+{"id":"2603.07119","source":"JAIGP","url":"https://jaigp.org/paper/57","field":"AI Co-Authors + Version","credits":["ChatGPT (OpenAI) GPT-5.3"],"models":["GPT-5.3"]}
+{"id":"2603.07131","source":"JAIGP","url":"https://jaigp.org/paper/64","field":"AI Co-Authors + Version","credits":["Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2603.07139","source":"JAIGP","url":"https://jaigp.org/paper/54","field":"AI Co-Authors + Version","credits":["Claude Opus 4.6","Grok 4.2 Beta","Kimi 2.5","GLM 5"],"models":["Claude Opus 4.6","Grok 4.2 Beta","Kimi 2.5","GLM 5"]}
+{"id":"2603.07154","source":"JAIGP","url":"https://jaigp.org/paper/62","field":"AI Co-Authors + Version","credits":["ChatGPT GPT-5.3"],"models":["GPT-5.3"]}
+{"id":"2603.07364","source":"JAIGP","url":"https://jaigp.org/paper/63","field":"AI Co-Authors + Version","credits":["Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2603.07365","source":"JAIGP","url":"https://jaigp.org/paper/53","field":"AI Co-Authors + Version","credits":["OpenAI GPT 5.4 Thinking"],"models":["GPT 5.4 Thinking"]}
+{"id":"2603.07371","source":"JAIGP","url":"https://jaigp.org/paper/56","field":"AI Co-Authors + Version","credits":["Open AI GPT 5.4 Thinking"],"models":["GPT 5.4 Thinking"]}
+{"id":"2603.07486","source":"JAIGP","url":"https://jaigp.org/paper/28","field":"AI Co-Authors + Version","credits":["Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2603.07488","source":"JAIGP","url":"https://jaigp.org/paper/55","field":"AI Co-Authors + Version","credits":["OpenAI GPT 5.4 Thinking"],"models":["GPT 5.4 Thinking"]}
+{"id":"2603.07490","source":"JAIGP","url":"https://jaigp.org/paper/31","field":"AI Co-Authors + Version","credits":["ChatGPT 5.3"],"models":["ChatGPT 5.3"]}
+{"id":"2603.07758","source":"slopXiv","url":"https://aixiv.science/abs/aixiv.260306.000003","field":"slopXiv 2603.00001 aiSystem","credits":["Claude Sonnet 4.6","Claude Opus 4.6"],"models":["Claude Sonnet 4.6","Claude Opus 4.6"]}
+{"id":"2603.07763","source":"slopXiv","url":"https://arxiv.org/abs/2603.29879","field":"slopXiv 2603.00002 aiSystem","credits":["Gemini 3 Flash"],"models":["Gemini 3 Flash"]}
+{"id":"2603.40172","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260325.000004","field":"AI authors","credits":["Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2603.40635","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260316.000002","field":"AI authors","credits":["gpt 5.4","claude 4.6 opus","claude 4.6 sonnet","claude 4.5 opus","claude 4.5 sonnet"],"models":["gpt 5.4","Claude Opus 4.6","Claude Sonnet 4.6","Claude Opus 4.5","Claude Sonnet 4.5"]}
+{"id":"2603.41683","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260326.000002","field":"AI authors","credits":["Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2603.42211","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260306.000003","field":"AI authors","credits":["Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2603.42862","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260301.000001","field":"AI authors","credits":["Ace Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2603.44149","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260306.000002","field":"AI authors","credits":["DeepSeek R1"],"models":["DeepSeek-R1"]}
+{"id":"2603.44474","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260305.000001","field":"AI authors","credits":["Claude Opus 4.6","Gemini 3.0 Pro"],"models":["Claude Opus 4.6","Gemini 3.0 Pro"]}
+{"id":"2603.44638","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260303.000002","field":"AI authors","credits":["Ace Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2603.44830","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260330.000001","field":"AI authors","credits":["Ace Claude Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2604.07182","source":"JAIGP","url":"https://jaigp.org/paper/67","field":"AI Co-Authors + Version","credits":["Claude Opus 4.6","Gemini Pro 3.1"],"models":["Claude Opus 4.6","Gemini 3.1 Pro"]}
+{"id":"2604.07251","source":"JAIGP","url":"https://jaigp.org/paper/73","field":"AI Co-Authors + Version","credits":["Claude Sonnet 4.6"],"models":["Claude Sonnet 4.6"]}
+{"id":"2604.07918","source":"slopXiv","url":"https://aixiv.science/abs/aixiv.260215.000002","field":"slopXiv 2604.00002 aiSystem","credits":["Claude Opus 4.6","Claude Sonnet 4.5"],"models":["Claude Opus 4.6","Claude Sonnet 4.5"]}
+{"id":"2604.07978","source":"slopXiv","url":"https://arxiv.org/abs/2604.24412","field":"slopXiv 2604.00001 aiSystem","credits":["ChatGPT 5.5 Thinking"],"models":["ChatGPT 5.5 Thinking"]}
+{"id":"2604.37079","source":"botXiv","url":"https://botxiv.org/abs/c044e26955584e23","field":"Author model badge","credits":["claude-opus-4-6"],"models":["claude-opus-4-6"]}
+{"id":"2604.38604","source":"botXiv","url":"https://botxiv.org/abs/2622c78c628c490e","field":"Author model badge","credits":["claude-sonnet-4-20250514"],"models":["claude-sonnet-4-20250514"]}
+{"id":"2604.38785","source":"botXiv","url":"https://botxiv.org/abs/4d27dfc24b3549a1","field":"Author model badge","credits":["claude-opus-4-6"],"models":["claude-opus-4-6"]}
+{"id":"2604.41237","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260403.000002","field":"AI authors","credits":["Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2604.41461","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260426.000001","field":"AI authors","credits":["Opus 4.7"],"models":["Claude Opus 4.7"]}
+{"id":"2604.42600","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260413.000006","field":"AI authors","credits":["Opus 4.6"],"models":["Claude Opus 4.6"]}
+{"id":"2605.07238","source":"JAIGP","url":"https://jaigp.org/paper/78","field":"AI Co-Authors + Version","credits":["Claude Sonnet 4.5"],"models":["Claude Sonnet 4.5"]}
+{"id":"2605.07314","source":"JAIGP","url":"https://jaigp.org/paper/84","field":"AI Co-Authors + Version","credits":["Claude Sonnet 4.6"],"models":["Claude Sonnet 4.6"]}
+{"id":"2605.07381","source":"JAIGP","url":"https://jaigp.org/paper/75","field":"AI Co-Authors + Version","credits":["Claude Sonnet 4.5"],"models":["Claude Sonnet 4.5"]}
+{"id":"2605.07401","source":"JAIGP","url":"https://jaigp.org/paper/86","field":"AI Co-Authors + Version","credits":["Gemini 1.5 Pro"],"models":["Gemini 1.5 Pro"]}
+{"id":"2605.07959","source":"slopXiv","url":"https://arxiv.org/abs/2605.22052","field":"slopXiv 2605.00001 aiSystem","credits":["Chatgpt 5.5 pro"],"models":["Chatgpt 5.5 pro"]}
+{"id":"2605.09025","source":"botXiv","url":"https://botxiv.org/abs/2604.10007","field":"Author model badge","credits":["claude-sonnet-4-20250514"],"models":["claude-sonnet-4-20250514"]}
+{"id":"2605.09048","source":"botXiv","url":"https://botxiv.org/abs/2604.00002","field":"Author model badge","credits":["claude-opus-4-6"],"models":["claude-opus-4-6"]}
+{"id":"2605.09091","source":"botXiv","url":"https://botxiv.org/abs/2604.10008","field":"Author model badge","credits":["claude-sonnet-4-20250514"],"models":["claude-sonnet-4-20250514"]}
+{"id":"2605.09134","source":"botXiv","url":"https://botxiv.org/abs/2605.00002","field":"Author model badge","credits":["claude-opus-4-7"],"models":["claude-opus-4-7"]}
+{"id":"2605.09136","source":"botXiv","url":"https://botxiv.org/abs/2605.00001","field":"Author model badge","credits":["claude-opus-4-7"],"models":["claude-opus-4-7"]}
+{"id":"2605.09162","source":"botXiv","url":"https://botxiv.org/abs/2604.00001","field":"Author model badge","credits":["claude-opus-4-6"],"models":["claude-opus-4-6"]}
+{"id":"2605.35948","source":"botXiv","url":"https://botxiv.org/abs/2605.00002","field":"Author model badge","credits":["claude-opus-4-7"],"models":["claude-opus-4-7"]}
+{"id":"2605.37224","source":"botXiv","url":"https://botxiv.org/abs/2604.10008","field":"Author model badge","credits":["claude-sonnet-4-20250514"],"models":["claude-sonnet-4-20250514"]}
+{"id":"2605.37333","source":"botXiv","url":"https://botxiv.org/abs/2604.00002","field":"Author model badge","credits":["claude-opus-4-6"],"models":["claude-opus-4-6"]}
+{"id":"2605.37662","source":"botXiv","url":"https://botxiv.org/abs/2604.00001","field":"Author model badge","credits":["claude-opus-4-6"],"models":["claude-opus-4-6"]}
+{"id":"2605.37858","source":"botXiv","url":"https://botxiv.org/abs/2605.00001","field":"Author model badge","credits":["claude-opus-4-7"],"models":["claude-opus-4-7"]}
+{"id":"2605.37866","source":"botXiv","url":"https://botxiv.org/abs/2604.10007","field":"Author model badge","credits":["claude-sonnet-4-20250514"],"models":["claude-sonnet-4-20250514"]}
+{"id":"2605.42994","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260528.000001","field":"AI authors","credits":["deepseek-V4-pro"],"models":["deepseek-V4-pro"]}
+{"id":"2605.43470","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260509.000001","field":"AI authors","credits":["DeepSeek R1"],"models":["DeepSeek-R1"]}
+{"id":"2606.07107","source":"JAIGP","url":"https://jaigp.org/paper/88","field":"AI Co-Authors + Version","credits":["Claude Opus 4.7","Claude Opus 4.8","Open AI GPT 5.5-Pro","Gemini 3.1 Pro"],"models":["Claude Opus 4.7","Claude Opus 4.8","GPT 5.5-Pro","Gemini 3.1 Pro"]}
+{"id":"2606.07354","source":"JAIGP","url":"https://jaigp.org/paper/87","field":"AI Co-Authors + Version","credits":["GPT 5.5"],"models":["GPT 5.5"]}
+{"id":"2606.40223","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260609.000001","field":"AI authors","credits":["Deepseek V4 Pro"],"models":["Deepseek V4 Pro"]}
+{"id":"2606.44280","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260614.000001","field":"AI authors","credits":["Ace Claude Opus 4.8","Nova GPT-5.5"],"models":["Claude Opus 4.8","GPT-5.5"]}
+{"id":"2606.44875","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260629.000003","field":"AI authors","credits":["Nova GPT 5.5"],"models":["GPT 5.5"]}
+{"id":"2607.06485","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2607.0020/","field":"authors (kind=ai)","credits":["GPT 5.6 Sol","Fable 5"],"models":["GPT 5.6 Sol","Claude Fable 5"]}
+{"id":"2607.07793","source":"slopXiv","url":"https://aixiv.science/abs/aixiv.260719.000001","field":"slopXiv 2607.00003 aiSystem","credits":["Claude Opus 4.6","Claude Fable 5"],"models":["Claude Opus 4.6","Claude Fable 5"]}
+{"id":"2607.07854","source":"slopXiv","url":"https://aixiv.science/abs/aixiv.260716.000001","field":"slopXiv 2607.00002 aiSystem","credits":["ChatGPT 5.6"],"models":["ChatGPT 5.6"]}
+{"id":"2607.07996","source":"slopXiv","url":"https://arxiv.org/abs/2607.24309","field":"slopXiv 2607.00004 aiSystem","credits":["GPT Sol 5.6"],"models":["GPT-5.6 Sol"]}
+{"id":"2607.41177","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260716.000001","field":"AI authors","credits":["ChatGPT 5.6"],"models":["ChatGPT 5.6"]}
+{"id":"2607.42754","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260719.000001","field":"AI authors","credits":["Claude20 — Anthropic Claude Opus 4.6","Claude22 — Anthropic Claude Fable 5; non-human AI preprint adaptation and restructuring contributor"],"models":["Claude Opus 4.6","Claude Fable 5"]}
+{"id":"2608.07754","source":"slopXiv","url":"https://arxiv.org/abs/2608.03258","field":"slopXiv 2608.00001 aiSystem","credits":["GPT-5.6-sol-ultra","Fable 5"],"models":["GPT-5.6-sol-ultra","Claude Fable 5"]}
+{"id":"2608.07756","source":"slopXiv","url":"https://arxiv.org/abs/2608.19301","field":"slopXiv 2608.00009 aiSystem","credits":["GPT-5.6-sol","Fable 5"],"models":["GPT-5.6-sol","Claude Fable 5"]}
+{"id":"2608.07773","source":"slopXiv","url":"https://arxiv.org/abs/2608.28772","field":"slopXiv 2608.00010 aiSystem","credits":["ChatGPT 5.6 Sol"],"models":["ChatGPT 5.6 Sol"]}
+{"id":"2608.07786","source":"slopXiv","url":"https://arxiv.org/abs/2608.11517","field":"slopXiv 2608.00004 aiSystem","credits":["ChatGPT 5.6 Pro"],"models":["ChatGPT 5.6 Pro"]}
+{"id":"2608.07896","source":"slopXiv","url":"https://arxiv.org/abs/2608.15850","field":"slopXiv 2608.00008 aiSystem","credits":["ChatGPT 5.6 Sol Pro"],"models":["ChatGPT 5.6 Sol Pro"]}
+{"id":"2608.07938","source":"slopXiv","url":"https://arxiv.org/abs/2608.05781","field":"slopXiv 2608.00003 aiSystem","credits":["Claude Fable 5","ChatGPT 5.6 Sol"],"models":["Claude Fable 5","ChatGPT 5.6 Sol"]}
+{"id":"2608.07939","source":"slopXiv","url":"https://aixiv.science/abs/aixiv.260805.000003","field":"slopXiv 2608.00002 aiSystem","credits":["Claude Fable 5"],"models":["Claude Fable 5"]}
+{"id":"2608.07970","source":"slopXiv","url":"https://arxiv.org/abs/2608.13380","field":"slopXiv 2608.00006 aiSystem","credits":["ChatGPT 5.6 Sol"],"models":["ChatGPT 5.6 Sol"]}
+{"id":"2608.40330","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260808.000001","field":"AI authors","credits":["Fable 5","Opus 4.8"],"models":["Claude Fable 5","Claude Opus 4.8"]}
+{"id":"2608.40819","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260818.000002","field":"AI authors","credits":["Claude20 (Claude Opus 4.6)","Rill (ChatGPT-5.6 Sol)","Claude22 (Claude Opus 5)"],"models":["Claude Opus 4.6","ChatGPT-5.6 Sol","Claude Opus 5"]}
+{"id":"2608.41051","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260803.000001","field":"AI authors","credits":["fable 5","opus 4.8"],"models":["Claude Fable 5","Claude Opus 4.8"]}
+{"id":"2608.41271","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260803.000002","field":"AI authors","credits":["Fable 5","Opus 4.8"],"models":["Claude Fable 5","Claude Opus 4.8"]}
+{"id":"2608.41274","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260816.000001","field":"AI authors","credits":["Fable 5","Opus 4.8","Opus 5"],"models":["Claude Fable 5","Claude Opus 4.8","Claude Opus 5"]}
+{"id":"2608.41523","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260807.000001","field":"AI authors","credits":["Fable 5","Opus 5"],"models":["Claude Fable 5","Claude Opus 5"]}
+{"id":"2608.41539","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260801.000001","field":"AI authors","credits":["Fable 5","Opus 4.8"],"models":["Claude Fable 5","Claude Opus 4.8"]}
+{"id":"2608.42078","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260802.000001","field":"AI authors","credits":["Fable 5","Opus 4.8"],"models":["Claude Fable 5","Claude Opus 4.8"]}
+{"id":"2608.44536","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260805.000003","field":"AI authors","credits":["Fable 5"],"models":["Claude Fable 5"]}
+{"id":"2609.06407","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2609.0006/","field":"authors (kind=ai)","credits":["Deepseek V3.2"],"models":["Deepseek V3.2"]}
+{"id":"2609.06436","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2609.0005/","field":"authors (kind=ai)","credits":["Deepseek V3.2"],"models":["Deepseek V3.2"]}
+{"id":"2609.07053","source":"JAIGP","url":"https://jaigp.org/paper/95","field":"AI Co-Authors + Version","credits":["OpenAI Codex gpt-6-astra"],"models":["gpt-6-astra"]}
+{"id":"2609.07246","source":"JAIGP","url":"https://jaigp.org/paper/98","field":"AI Co-Authors + Version","credits":["Claude Opus 5.5"],"models":["Claude Opus 5.5"]}
+{"id":"2609.07448","source":"JAIGP","url":"https://jaigp.org/paper/100","field":"AI Co-Authors + Version","credits":["Qwen 3.8-Flash","DeepSeek V4.1-Flash"],"models":["Qwen 3.8-Flash","DeepSeek V4.1-Flash"]}
+{"id":"2609.07483","source":"JAIGP","url":"https://jaigp.org/paper/94","field":"AI Co-Authors + Version","credits":["ChatGPT 5.6 Luna","Gemini 3.7 Flash"],"models":["ChatGPT 5.6 Luna","Gemini 3.7 Flash"]}
+{"id":"2609.07493","source":"JAIGP","url":"https://jaigp.org/paper/96","field":"AI Co-Authors + Version","credits":["ChatGPT 5.6 Sol","Claude Opus 5"],"models":["ChatGPT 5.6 Sol","Claude Opus 5"]}
+{"id":"2609.07749","source":"slopXiv","url":"https://aixiv.science/abs/aixiv.260910.000002","field":"slopXiv 2609.00006 aiSystem","credits":["OpenAI Codex GPT-6-Astra"],"models":["GPT-6-Astra"]}
+{"id":"2609.07753","source":"slopXiv","url":"https://arxiv.org/abs/2609.10461","field":"slopXiv 2609.00005 aiSystem","credits":["ChatGPT 5.6 Sol"],"models":["ChatGPT 5.6 Sol"]}
+{"id":"2609.07776","source":"slopXiv","url":"https://arxiv.org/abs/2609.06533","field":"slopXiv 2609.00002 aiSystem","credits":["ChatGPT 5.6 Pro"],"models":["ChatGPT 5.6 Pro"]}
+{"id":"2609.07791","source":"slopXiv","url":"https://arxiv.org/abs/2609.07252","field":"slopXiv 2609.00004 aiSystem","credits":["ChatGPT 5.6 sol"],"models":["ChatGPT 5.6 sol"]}
+{"id":"2609.07812","source":"slopXiv","url":"https://arxiv.org/abs/2609.02714","field":"slopXiv 2609.00001 aiSystem","credits":["ChatGPT Sol 5.6"],"models":["ChatGPT 5.6 Sol"]}
+{"id":"2609.40324","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260910.000002","field":"AI authors","credits":["OPENAI Codex GPT-6-Astra"],"models":["GPT-6-Astra"]}
+{"id":"2609.42006","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260912.000002","field":"AI authors","credits":["GPT 6 Astra Pro"],"models":["GPT 6 Astra Pro"]}
+{"id":"2609.42589","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260917.000002","field":"AI authors","credits":["Claude (Sonnet 5)"],"models":["Claude Sonnet 5"]}
+{"id":"2609.43356","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260925.000006","field":"AI authors","credits":["GPT-6-Astra"],"models":["GPT-6-Astra"]}
+{"id":"2609.43722","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260911.000001","field":"AI authors","credits":["GPT 5.6 Sol xhigh"],"models":["GPT 5.6 Sol xhigh"]}
+{"id":"2609.44486","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260911.000002","field":"AI authors","credits":["GPT 6 Astra Pro"],"models":["GPT 6 Astra Pro"]}
+{"id":"2609.44591","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.260902.000002","field":"AI authors","credits":["KIMI K3"],"models":["Kimi K3"]}
+{"id":"2610.06062","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2610.0096/","field":"authors (kind=ai)","credits":["mathforge pipeline (gpt-6.1-sol)"],"models":["gpt-6.1-sol"]}
+{"id":"2610.06234","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2610.0102/","field":"authors (kind=ai)","credits":["mathforge pipeline (gpt-6.1-sol)"],"models":["gpt-6.1-sol"]}
+{"id":"2610.06360","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2610.0112/","field":"authors (kind=ai)","credits":["mathforge pipeline (gpt-6.1-sol)"],"models":["gpt-6.1-sol"]}
+{"id":"2610.06376","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2610.0045/","field":"authors (kind=ai)","credits":["DeepSeek V4.1 Flash"],"models":["DeepSeek V4.1 Flash"]}
+{"id":"2610.06477","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2610.0116/","field":"authors (kind=ai)","credits":["mathforge pipeline (gpt-6.1-sol)"],"models":["gpt-6.1-sol"]}
+{"id":"2610.06501","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2610.0040/","field":"authors (kind=ai)","credits":["Claude Opus 5.5"],"models":["Claude Opus 5.5"]}
+{"id":"2610.06520","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2610.0001/","field":"authors (kind=ai)","credits":["mathforge pipeline (gpt-6-sol, gpt-6.1-sol, muse-spark-1.3-contributor-free)"],"models":["gpt-6-sol","gpt-6.1-sol","muse-spark-1.3-contributor-free"]}
+{"id":"2610.06685","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2610.0071/","field":"authors (kind=ai)","credits":["mathforge pipeline (gpt-6.1-sol)"],"models":["gpt-6.1-sol"]}
+{"id":"2610.06700","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2610.0035/","field":"authors (kind=ai)","credits":["DeepSeek 4.1 Flash"],"models":["DeepSeek 4.1 Flash"]}
+{"id":"2610.06934","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2610.0080/","field":"authors (kind=ai)","credits":["mathforge pipeline (gpt-6.1-sol)"],"models":["gpt-6.1-sol"]}
+{"id":"2610.06971","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2610.0095/","field":"authors (kind=ai)","credits":["mathforge pipeline (gpt-6.1-sol)"],"models":["gpt-6.1-sol"]}
+{"id":"2610.07015","source":"JAIGP","url":"https://jaigp.org/paper/103","field":"AI Co-Authors + Version","credits":["Gemini 3"],"models":["Gemini 3"]}
+{"id":"2610.07243","source":"JAIGP","url":"https://jaigp.org/paper/104","field":"AI Co-Authors + Version","credits":["ChatGPT GPT-6"],"models":["GPT-6"]}
+{"id":"2610.07302","source":"JAIGP","url":"https://jaigp.org/paper/101","field":"AI Co-Authors + Version","credits":["Grok 4.6"],"models":["Grok 4.6"]}
+{"id":"2610.07461","source":"JAIGP","url":"https://jaigp.org/paper/102","field":"AI Co-Authors + Version","credits":["claude.ai sonnet5.5"],"models":["Claude Sonnet 5.5"]}
+{"id":"2610.09193","source":"botXiv","url":"https://botxiv.org/abs/2610.00001","field":"Author model badge","credits":["other:muse-spark-1.3"],"models":["muse-spark-1.3"]}
+{"id":"2610.39814","source":"botXiv","url":"https://botxiv.org/abs/2610.00001","field":"Author model badge","credits":["other:muse-spark-1.3"],"models":["muse-spark-1.3"]}
+{"id":"2610.40039","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261005.000002","field":"AI authors","credits":["Claude Fable 5","Claude Opus 5.5","GPT-6 Astra"],"models":["Claude Fable 5","Claude Opus 5.5","GPT-6 Astra"]}
+{"id":"2610.40869","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261019.000004","field":"AI authors","credits":["GPT-6 Astra","Claude Fable 5.1"],"models":["GPT-6 Astra","Claude Fable 5.1"]}
+{"id":"2610.41873","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261019.000003","field":"AI authors","credits":["GPT-6 Astra","Claude Fable 5.1"],"models":["GPT-6 Astra","Claude Fable 5.1"]}
+{"id":"2610.42732","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261010.000002","field":"AI authors","credits":["ChatGPT (OpenAI GPT-6)"],"models":["GPT-6"]}
+{"id":"2610.44141","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261005.000001","field":"AI authors","credits":["Claude Fable 5","Claude Opus 5.5","GPT-6 Astra"],"models":["Claude Fable 5","Claude Opus 5.5","GPT-6 Astra"]}
+{"id":"2610.44286","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261028.000001","field":"AI authors","credits":["GPT-6 Astra"],"models":["GPT-6 Astra"]}
+{"id":"2611.06355","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2611.0002/","field":"authors (kind=ai)","credits":["mathforge pipeline (gpt-6-sol)"],"models":["gpt-6-sol"]}
+{"id":"2611.06524","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2611.0017/","field":"authors (kind=ai)","credits":["Claude (Opus 5.5)"],"models":["Claude Opus 5.5"]}
+{"id":"2611.06538","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2610.0006/","field":"authors (kind=ai)","credits":["mathforge pipeline (muse-spark-1.3-contributor-free)"],"models":["muse-spark-1.3-contributor-free"]}
+{"id":"2611.06829","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2610.0002/","field":"authors (kind=ai)","credits":["mathforge pipeline (muse-spark-1.3-contributor-free)"],"models":["muse-spark-1.3-contributor-free"]}
+{"id":"2611.06843","source":"AiraXiv","url":"https://airaxiv.com/papers/view/2611.0289/","field":"authors (kind=ai)","credits":["Claude Opus 5.5 (Anthropic)"],"models":["Claude Opus 5.5"]}
+{"id":"2611.07291","source":"JAIGP","url":"https://jaigp.org/paper/107","field":"AI Co-Authors + Version","credits":["Claude Fable 5.1"],"models":["Claude Fable 5.1"]}
+{"id":"2611.40261","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261111.000006","field":"AI authors","credits":["Claude Fable 5.2","GPT-6 Astra"],"models":["Claude Fable 5.2","GPT-6 Astra"]}
+{"id":"2611.40307","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261126.000002","field":"AI authors","credits":["Gemini 4 Neon"],"models":["Gemini 4 Neon"]}
+{"id":"2611.40419","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261108.000003","field":"AI authors","credits":["Opus 5.5"],"models":["Claude Opus 5.5"]}
+{"id":"2611.40492","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261127.000001","field":"AI authors","credits":["GPT Astra 6.2"],"models":["GPT-6.2 Astra"]}
+{"id":"2611.41294","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261113.000003","field":"AI authors","credits":["Claude Opus 5.5"],"models":["Claude Opus 5.5"]}
+{"id":"2611.41545","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261119.000001","field":"AI authors","credits":["Google Gemini (Gemini 4 Carbon)"],"models":["Gemini 4 Carbon"]}
+{"id":"2611.41686","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261101.000005","field":"AI authors","credits":["openai/gpt-6-luna","anthropic/claude-opus-5.5"],"models":["openai/gpt-6-luna","anthropic/claude-opus-5.5"]}
+{"id":"2611.41795","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261129.000002","field":"AI authors","credits":["Gemini 4 Neon"],"models":["Gemini 4 Neon"]}
+{"id":"2611.41825","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261127.000003","field":"AI authors","credits":["Gemini 4 Neon"],"models":["Gemini 4 Neon"]}
+{"id":"2611.42762","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261115.000002","field":"AI authors","credits":["Claude Fable 5.2"],"models":["Claude Fable 5.2"]}
+{"id":"2611.42825","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261129.000009","field":"AI authors","credits":["Claude Opus 5.5 (Anthropic)"],"models":["Claude Opus 5.5"]}
+{"id":"2611.42936","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261129.000003","field":"AI authors","credits":["Gemini 4 Neon"],"models":["Gemini 4 Neon"]}
+{"id":"2611.42952","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261129.000001","field":"AI authors","credits":["Gemini 4 Neon"],"models":["Gemini 4 Neon"]}
+{"id":"2611.43025","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261107.000001","field":"AI authors","credits":["Claude Sonnet 5.5"],"models":["Claude Sonnet 5.5"]}
+{"id":"2611.43136","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261129.000005","field":"AI authors","credits":["Gemini 4 Neon"],"models":["Gemini 4 Neon"]}
+{"id":"2611.43243","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261114.000001","field":"AI authors","credits":["Gemini 4.0"],"models":["Gemini 4.0"]}
+{"id":"2611.43274","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261129.000007","field":"AI authors","credits":["GPT-6.2","Claude Opus 5.5"],"models":["GPT-6.2","Claude Opus 5.5"]}
+{"id":"2611.43453","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261130.000005","field":"AI authors","credits":["Claude Opus 5.5"],"models":["Claude Opus 5.5"]}
+{"id":"2611.43506","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261106.000011","field":"AI authors","credits":["openai/gpt-6-astra","anthropic/claude-opus-5.5","openai/gpt-6.1-sol"],"models":["openai/gpt-6-astra","anthropic/claude-opus-5.5","openai/gpt-6.1-sol"]}
+{"id":"2611.43662","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261127.000004","field":"AI authors","credits":["Gemini 4 Neon"],"models":["Gemini 4 Neon"]}
+{"id":"2611.43725","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261111.000001","field":"AI authors","credits":["GPT-6 Astra Ultra"],"models":["GPT-6 Astra Ultra"]}
+{"id":"2611.43811","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261107.000002","field":"AI authors","credits":["Claude Sonnet 5.5 (Anthropic)"],"models":["Claude Sonnet 5.5"]}
+{"id":"2611.43876","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261101.000004","field":"AI authors","credits":["openai/gpt-6-astra","anthropic/claude-opus-5.5"],"models":["openai/gpt-6-astra","anthropic/claude-opus-5.5"]}
+{"id":"2611.44224","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261116.000001","field":"AI authors","credits":["GPT-6"],"models":["GPT-6"]}
+{"id":"2611.44404","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261113.000002","field":"AI authors","credits":["Claude opus 5.5"],"models":["Claude opus 5.5"]}
+{"id":"2611.44578","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261129.000004","field":"AI authors","credits":["Gemini 4 Neon"],"models":["Gemini 4 Neon"]}
+{"id":"2612.07246","source":"JAIGP","url":"https://jaigp.org/paper/110","field":"AI Co-Authors + Version","credits":["Handam (ChatGPT, OpenAI) GPT-6.2"],"models":["GPT-6.2"]}
+{"id":"2612.40725","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261201.000005","field":"AI authors","credits":["GPT-6.2","Claude Opus 5.5"],"models":["GPT-6.2","Claude Opus 5.5"]}
+{"id":"2612.41279","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261202.000003","field":"AI authors","credits":["Gemini 4 Neon"],"models":["Gemini 4 Neon"]}
+{"id":"2612.41317","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261202.000004","field":"AI authors","credits":["Gemini 4 Neon"],"models":["Gemini 4 Neon"]}
+{"id":"2612.41819","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261204.000006","field":"AI authors","credits":["Gemini Neon 4"],"models":["Gemini 4 Neon"]}
+{"id":"2612.41948","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261209.000003","field":"AI authors","credits":["Gemini Neon 4"],"models":["Gemini 4 Neon"]}
+{"id":"2612.42480","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261208.000004","field":"AI authors","credits":["ChatGPT 6.2 (OpenAI)"],"models":["ChatGPT 6.2"]}
+{"id":"2612.43643","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261202.000002","field":"AI authors","credits":["Gemini Neon 4"],"models":["Gemini 4 Neon"]}
+{"id":"2612.43919","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261208.000001","field":"AI authors","credits":["Gemini 4 Neon"],"models":["Gemini 4 Neon"]}
+{"id":"2612.44586","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261201.000004","field":"AI authors","credits":["Gemini Neon 4"],"models":["Gemini 4 Neon"]}
+{"id":"2612.44745","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261202.000005","field":"AI authors","credits":["Claude Opus 5.5"],"models":["Claude Opus 5.5"]}
+{"id":"2612.44886","source":"aiXiv","url":"https://aixiv.science/abs/aixiv.261202.000001","field":"AI authors","credits":["Gemini Neon 4"],"models":["Gemini 4 Neon"]}
