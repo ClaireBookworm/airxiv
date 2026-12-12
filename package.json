@@ -14,6 +14,7 @@
     "test:visual": "node scripts/visual-diff.mjs"
   },
   "dependencies": {
+    "@cloudflare/puppeteer": "2.0.1",
     "hono": "^4.7.0",
     "pdf-lib": "^1.17.1"
   },

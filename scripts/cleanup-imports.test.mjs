@@ -6,7 +6,7 @@ import { inflateSync } from 'node:zlib';
 import { PDFDocument, PDFName } from 'pdf-lib';
 import { candidate, correctionSql, scanQuery } from './cleanup-imports.mjs';
 import { batchSql, classify, loadEvidence } from './backfill-models.mjs';
-import { processBylinePdfs } from '../src/db/byline-pdfs.ts';
+import { dispatchBylinePdfs, consumeBylinePdfs } from '../src/db/byline-pdfs.ts';
 import { repairArchivalPdf } from '../src/lib/archival-pdf.ts';
 
 const paper = '2612.79125';
@@ -194,11 +194,15 @@ BT /F3 10.5 Tf 56.0 651.0 Td (Grok 4, A. Smith) Tj ET`)));
       db.exec(batchSql([cleaned], evidence));
       assert.equal(db.prepare('SELECT pdf_state FROM byline_corrections').get().pdf_state, 'pending');
     }
+    db.exec(readFileSync('migrations/0017_sciscape_pdfs.sql', 'utf8'));
     if (mode === 'claimed') db.exec("UPDATE papers SET submitter_user_id='new-owner'");
     const DB = {
       prepare: (query) => ({
         all: () => ({ results: db.prepare(query).all() }),
-        bind: (...args) => ({ run: () => db.prepare(query).run(...args) }),
+        bind: (...args) => ({
+          all: () => ({ results: db.prepare(query).all(...args) }),
+          run: () => db.prepare(query).run(...args),
+        }),
       }),
       batch: cmds => cmds.forEach(cmd => cmd.run()),
     };
@@ -216,8 +220,15 @@ BT /F3 10.5 Tf 56.0 651.0 Td (Grok 4, A. Smith) Tj ET`)));
         objects.set(key, bytes);
       },
     };
-    await processBylinePdfs({ DB, PDF_BUCKET });
-    await processBylinePdfs({ DB, PDF_BUCKET });
+    const messages = [];
+    const env = { DB, PDF_BUCKET, BYLINE_PDFS_PER_MINUTE: '1000',
+      INGEST_QUEUE: { sendBatch: batch => messages.push(...batch) } };
+    await dispatchBylinePdfs(env);
+    const { paperIds, jobId } = messages[0].body;
+    await consumeBylinePdfs(env, paperIds, jobId);
+    await consumeBylinePdfs(env, paperIds, jobId);
+    await dispatchBylinePdfs(env);
+    assert.equal(messages.length, 1);
     const row = db.prepare('SELECT * FROM papers').get();
     const v = db.prepare('SELECT * FROM paper_versions').get();
     assert.equal(objects.get('original'), original);
