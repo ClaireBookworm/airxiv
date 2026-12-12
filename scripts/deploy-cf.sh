@@ -382,9 +382,11 @@ CLOUDFLARE_ACCOUNT_ID="$CLOUDFLARE_ACCOUNT_ID" CLOUDFLARE_API_TOKEN="$CLOUDFLARE
     return d.result[0].results;
   };
   const cols = (await q("PRAGMA table_info(paper_versions)")).map((r) => r.name);
-  if (!cols.includes("val_lease_token") || !cols.includes("pdf_etag")) {
+  if (!cols.includes("ai_models_json") || !cols.includes("val_lease_token") || !cols.includes("pdf_etag")) {
     throw new Error("Missing required paper_versions columns: " + JSON.stringify(cols));
   }
+  const cleanup = await q("SELECT pdf_state, count(*) AS n FROM byline_corrections GROUP BY pdf_state");
+  console.log("    Byline corrections by PDF state", cleanup);
   const jobCols = (await q("PRAGMA table_info(ingest_jobs)")).map((r) => r.name);
   if (!jobCols.includes("broker_managed")) {
     throw new Error("Missing required ingest_jobs.broker_managed column: " + JSON.stringify(jobCols));

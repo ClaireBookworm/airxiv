@@ -2641,8 +2641,8 @@ apiRoutes.post('/api/v1/ingest/batch', async (c) => {
       continue;
     }
     const cleanAuthors = authorsCheck.authors;
-    // Hold legacy payloads for review. An explicit [] also confirms a reviewed byline.
-    if (p.ai_models === undefined && await matchesLegacyByline(p.id, cleanAuthors[0]?.name, p.comments, p.journalRef)) {
+    // An explicit model array must not let a retry restore a synthetic first author.
+    if (await matchesLegacyByline(p.id.trim(), cleanAuthors[0]?.name, p.comments, p.journalRef)) {
       rejected.push(p.id);
       continue;
     }

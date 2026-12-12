@@ -1,45 +1,10 @@
 // Only the single-page template produced by AI-RXIV's historical importer.
 // Stage a verified copy under a fresh content-addressed key. Never overwrite a manuscript.
 import { createHash } from 'node:crypto';
-import { inflateSync } from 'node:zlib';
-import { PDFDocument, PDFName, PDFRawStream } from 'pdf-lib';
-import { validatePdfBuffer } from '../src/lib/pdf-validate.ts';
+import { repairArchivalPdf } from '../src/lib/archival-pdf.ts';
 import { createR2PresignedUrl } from '../src/lib/r2-presign.ts';
 
 const sha = (data) => createHash('sha256').update(data).digest('hex');
-
-export async function repairArchivalPdf(bytes, id, model) {
-  const doc = await PDFDocument.load(bytes, { updateMetadata: false });
-  const author = doc.getAuthor();
-  if (doc.getProducer() !== 'AI-RXIV Archival PDF Engine' || doc.getPageCount() !== 1 ||
-      !(author === model || author?.startsWith(model + ', '))) {
-    throw new Error('Not a matching AI-RXIV archival PDF');
-  }
-  const page = doc.getPage(0);
-  const stream = page.node.Contents();
-  if (!(stream instanceof PDFRawStream) || stream.dict.get(PDFName.of('Filter'))?.toString() !== '/FlateDecode') {
-    throw new Error('Unexpected archival stream');
-  }
-  const text = inflateSync(stream.contents, { maxOutputLength: 256 * 1024 }).toString('latin1');
-  const marker = 'AI-RXIV ARCHIVAL PREPRINT  |  arXiv:' + id + 'v1 ';
-  const byline = /^BT \/F3 10\.5 Tf [\d.]+ [\d.]+ Td \(/m.exec(text);
-  if (!text.includes(marker) || !byline) throw new Error('Unrecognized title page');
-  const start = byline.index + byline[0].length;
-  const prefix = author === model ? model : model + ', ';
-  if (!text.startsWith(prefix, start) || (author === model && !text.startsWith(') Tj ET', start + prefix.length))) {
-    throw new Error('Byline does not match the document author');
-  }
-  const corrected = text.slice(0, start) + text.slice(start + prefix.length);
-  // Replace the original stream at its own reference so no old text stream remains.
-  const ref = doc.context.getObjectRef(stream);
-  if (!ref) throw new Error('Missing page stream reference');
-  doc.context.assign(ref, doc.context.flateStream(Buffer.from(corrected, 'latin1')));
-  doc.setAuthor(author.slice(prefix.length));
-  const data = Buffer.from(await doc.save({ useObjectStreams: false }));
-  const result = await validatePdfBuffer(data);
-  if (!result.valid || result.pageCount !== 1) throw new Error('Invalid corrected PDF');
-  return data;
-}
 
 export async function stageCopy(row, model) {
   const cfg = {

@@ -762,6 +762,13 @@ async function run() {
         }] }),
       })).json();
       const read = async () => (await req(jar, `/api/v1/papers/${batchId}v1`)).json();
+      const synthetic = {
+        id: '2612.79125',
+        comments: 'SciScape (sciscape.io) | https://sciscape.io/p/b88809b53cc79ede44fa42731e56958efbf43811a430422e4754de9f639e2aa2',
+      };
+      for (const ai_models of [undefined, [], ['Explicit']]) {
+        assert.ok((await ingest({ ...synthetic, ai_models })).rejected.includes(synthetic.id));
+      }
       assert.ok((await ingest({ ai_models: 'invalid' })).rejected.includes(batchId));
       assert.ok((await ingest({ ai_models: [12] })).rejected.includes(batchId));
       assert.equal((await ingest({ ai_models: [model, model] })).ingested, 1);

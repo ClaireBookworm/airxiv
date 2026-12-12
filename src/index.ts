@@ -17,6 +17,7 @@ import {
   validatePaperVersionInR2,
   type SearchTerm,
 } from './db/papers';
+import { processBylinePdfs } from './db/byline-pdfs';
 import { getHomeData } from './db/home';
 import { ARCHIVE_MAP, ARXIV_GROUPS, CATEGORY_MAP, GROUP_MAP, GROUP_SEARCH_KEY } from './lib/taxonomy';
 import { SEED_PAPERS } from './db/seed-data';
@@ -1564,6 +1565,8 @@ export default {
    * - Phase 5 (runs last, bounded R2 budget): Drain durable validation outbox (FIFO, exclusive lease, LIMIT 3 => <= 387 R2 ops)
    */
   async scheduled(_event: ScheduledEvent, env: Env, _ctx: ExecutionContext): Promise<void> {
+    // A separate invocation keeps PDF repairs out of the housekeeping R2 budget.
+    if (_event.cron === '*/5 * * * *') return processBylinePdfs(env);
     const now = Date.now();
     const cronClaim = `cr_${randomToken(12)}`;
     const doneGuard = `EXISTS (SELECT 1 FROM multipart_uploads WHERE upload_id = ? AND status = 'aborted' AND claim_token = ?)`;
