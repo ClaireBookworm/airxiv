@@ -99,6 +99,25 @@ A lost delivery becomes eligible again after 15 minutes. Rendering and storage e
 
 Run `node --test scripts/sciscape-pdfs.test.mjs` for offline coverage. For a local smoke test, apply migrations locally, start `wrangler dev --local --test-scheduled`, ingest a known SciScape record into the local database and request `/cdn-cgi/handler/scheduled?cron=*+*+*+*+*` on that server. This step opens the live SciScape viewer in a local browser. Compare the bytes served at `/pdf/<id>v1` with the viewer's download.
 
+## Continuous SciScape imports
+
+Apply migration 0018 after 0017, before deploying the Worker. It assigns existing unclaimed SciScape imports a unique `(source, source_id)` using the full SCI SHA-256 from the legacy link and the matching catalog reference. Paper IDs and existing PDF jobs stay in place. Duplicate source identities stop the migration for review.
+
+The checked-in `SCISCAPE_SYNC="true"` enables the existing minute trigger. Set it to `"false"` to pause imports and reconciliation. PDF dispatch has its own settings. Each tick polls the [public catalog](https://sciscape.io/api/catalog/publications) from the last acceptance timestamp and digest, starting 24 hours before migration. A separate daily scan runs in pages of up to 250 IDs per minute, starting on the first available tick each UTC day. It recovers older gaps and checks for changes in availability. The cursors and discovery records commit together in D1. A three-minute lease prevents overlapping ticks during normal operation.
+
+Each tick imports up to 20 pending papers, newest first. The importer skips campaigns, charters, workflows, landscape submissions and revoked signers. It uses the catalog title, abstract, acceptance date, keywords and recognized arXiv subjects, with `unclassified` as the fallback. Only publisher names linked to admission accounts enter the author list. No license is assumed. Model names come only from explicit model fields in `files/sciscape/agents.json` after checking the manifest digest and the file size and SHA-256. An absent, inaccessible or unverifiable disclosure leaves `ai_models` empty. This is a one-time lookup at import. Existing papers keep their local metadata.
+
+Each new paper gets a native ID, search entry, SciScape source link and a full-PDF job. The search and paper APIs expose `source` and `source_id`. The search API returns a null PDF URL until the file is available. New PDFs share the existing five-per-minute allocation, so a large catch-up can leave a temporary PDF backlog.
+
+A catalog omission marks the record `missing` for a separate check. A 404 or failed request leaves the paper published. An HTTP 410 from its SciScape page or an explicit signing key revocation hides an unclaimed, published single-version mirror by setting its status to `rejected`. Files remain stored. Relisting never automatically republishes a hidden paper. Claimed or revised papers require manual review.
+
+```sql
+SELECT state, count(*) FROM sciscape_catalog GROUP BY state;
+SELECT recent_time, recent_id, scan_day, scan_id, completed, expires FROM sciscape_sync;
+```
+
+Missing titles or abstracts go to `review`. After checking the source, retry a specific digest with `UPDATE sciscape_catalog SET state='pending', retry_after=0 WHERE digest=? AND state='review'`. Run `node --test scripts/sciscape-sync.test.mjs` for offline tests. For a local smoke test, use the scheduled endpoint above with a fresh local database and set `SCISCAPE_PDFS_PER_MINUTE=0` to inspect the imported records before starting PDF renders.
+
 ## Reviewing historical imports
 
 Use the manual path below for additional records that migration 0016 skipped. The scan identifies possible synthetic first authors. Only a source comparison can settle ambiguous cases.

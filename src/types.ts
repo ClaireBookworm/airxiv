@@ -4,6 +4,7 @@ export interface Env {
   PDF_BUCKET: R2Bucket;
   SESSIONS_KV: KVNamespace;
   CACHE_KV: KVNamespace;
+  SCISCAPE_SYNC?: string;
   SCISCAPE_BROWSER?: import('@cloudflare/puppeteer').BrowserWorker;
   SCISCAPE_PDFS_PER_MINUTE?: string;
   BYLINE_PDFS_PER_MINUTE?: string;
@@ -44,6 +45,8 @@ export interface AuthorEntry {
 }
 
 export interface PaperRow {
+  source: string | null;
+  source_id: string | null;
   id: string;
   yymm: string;
   seq_num: number;

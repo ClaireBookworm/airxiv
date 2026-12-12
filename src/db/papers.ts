@@ -2290,6 +2290,7 @@ export async function ingestPaperBatch(
     abstract: string;
     authors: { name: string; affiliation?: string }[];
     aiModels?: string[];
+    sciscapeDigest?: string;
     primaryCategory: string;
     categories: string[];
     comments?: string | null;
@@ -2391,7 +2392,7 @@ export async function ingestPaperBatch(
     const yymm = /^\d{4}-\d{2}-\d{2}$/.test(effectiveAnnouncedDate)
       ? `${effectiveAnnouncedDate.slice(2, 4)}${effectiveAnnouncedDate.slice(5, 7)}`
       : extractYymm(input.id);
-    const seqMatch = input.id.match(/^(\d{4})\.(\d{4,6})$/);
+    const seqMatch = input.id.replace(/^ai-rxiv\//, '').match(/^(\d{4})\.(\d{4,6})$/);
     const seq = seqMatch ? Number(seqMatch[2]) : 0;
 
     // Omitted fields on a metadata-only overwrite preserve an existing disclosure.
@@ -2500,8 +2501,8 @@ export async function ingestPaperBatch(
             comments, journal_ref, report_no, msc_class, acm_class, doi, license_uri,
             submitter_name, submitted_at, updated_at, announced_date, oai_datestamp, status, is_seed,
             has_pdf, has_html, has_src, pdf_size_bytes, pdf_pages, pdf_sha256, pdf_r2_key, src_r2_key,
-            blog_links_count, dblp_url
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            blog_links_count, dblp_url, source, source_id
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         ).bind(
           input.id,
           yymm,
@@ -2537,7 +2538,9 @@ export async function ingestPaperBatch(
           pdfKey,
           srcKey,
           input.blogLinksCount ?? 0,
-          input.dblpUrl ?? null
+          input.dblpUrl ?? null,
+          input.sciscapeDigest ? 'sciscape' : null,
+          input.sciscapeDigest ?? null
         )
       );
 
@@ -2828,7 +2831,7 @@ export async function ingestPaperBatch(
     }
 
     // Advance id_counters atomically inside the SAME transaction as the paper!
-    if (seqMatch && seq > 0) {
+    if (seqMatch && seq > 0 && !input.sciscapeDigest) {
       const floorSeq = Math.max(15500, seq);
       paperStmts.push(
         env.DB.prepare(

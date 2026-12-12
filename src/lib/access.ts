@@ -48,7 +48,7 @@ export function fileAccess(
 
   return {
     // mirrored arXiv papers without a hosted copy link to arXiv's own PDF
-    pdf: hasPdf ? `/pdf/${paper.id}${suffix}` : isNativeId(paper.id) ? null : arxivPdfUrl(paper.id, suffix),
+    pdf: hasPdf ? `/pdf/${paper.id}${suffix}` : (paper.source === 'sciscape' || isNativeId(paper.id)) ? null : arxivPdfUrl(paper.id, suffix),
     src: hasSource ? `/src/${paper.id}v${ver}` : null,
   };
 }

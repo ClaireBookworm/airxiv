@@ -445,6 +445,13 @@ export const ARXIV_GROUPS: GroupInfo[] = [
       },
     ],
   },
+  {
+    id: 'grp_general', slug: 'general', name: 'General', searchKey: 'general',
+    archives: [{
+      id: 'unclassified', codeDisplay: 'unclassified', name: 'Unclassified',
+      groupId: 'grp_general', groupName: 'General', since: 'December 2026', categories: [],
+    }],
+  },
 ];
 
 // Fast O(1) lookup maps built once at module load
