@@ -29,6 +29,15 @@ test('source evidence is independent of the imported first author', async () => 
   }, evidence), 'needsCleanup');
 });
 
+test('0016 preserves a verified aiXiv credit that remains eligible for disclosure', async () => {
+  const verified = evidence.get('2512.41577');
+  assert.deepEqual(verified.models, ['Gemini 3 Pro', 'ChatGPT 5.2']);
+  assert.equal(await classify({
+    ...row, id: verified.id, comments: 'aiXiv (aixiv.science) | aixiv.251217.000003 | ' + verified.url,
+    authors_json: JSON.stringify([...verified.models, 'Sylvain Gagné'].map(name => ({ name }))),
+  }, evidence), 'ready');
+});
+
 test('a paper must bind the exact file and every proposed label must appear in its model fields', () => {
   const hash = (v) => createHash('sha256').update(v).digest('hex');
   const bytes = Buffer.from('{"agents":[{"tool":"Codex","model":"gpt-6.2-sol"},{"tool":"Other"}]}');
@@ -82,6 +91,7 @@ test('skip both records on stale state, existing disclosures, ownership or versi
     'UPDATE papers SET latest_version=2', "UPDATE papers SET authors_json='[]'",
     "UPDATE papers SET ai_models_json='[\"Existing\"]'", "UPDATE paper_versions SET ai_models_json='[\"Existing\"]'",
     "UPDATE paper_versions SET authors_json='[]'", "UPDATE paper_versions SET comments='old'",
+    "UPDATE paper_versions SET source_type='withdrawn'", "UPDATE paper_versions SET journal_ref='different'",
     "UPDATE paper_versions SET validation_status='pending'",
   ]) {
     const db = database();

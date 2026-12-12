@@ -114,7 +114,7 @@ Run `node --test scripts/cleanup-imports.test.mjs` for offline migration and PDF
 
 The [December 11 evidence set](scripts/model-data/README.md) links AI-RXIV paper IDs to source-reported models. The Worker never loads these files. Merging or deploying does not modify any paper.
 
-1. Apply migration 0015 and complete the historical byline review above. Retain a D1 backup. Run the read-only scan from the repository root with Node 22.18+. Keep scan files private and use a fresh plan directory on each run.
+1. Apply migrations 0015 and 0016 in order. Scan after 0016 removes eligible synthetic credits. Only skipped or ambiguous records need the manual byline review above. Retain a D1 backup. Run the read-only scan from the repository root with Node 22.18+. Keep scan files private and use a fresh plan directory on each run.
 
    ```sh
    mkdir -p .wrangler
@@ -129,6 +129,6 @@ The [December 11 evidence set](scripts/model-data/README.md) links AI-RXIV paper
    npx wrangler d1 execute ai-rxiv-db --local --file .wrangler/model-plan/0001.sql
    ```
 
-4. Check the paper and v1 API responses, exact model search, author links and homepage register after cache expiry. Rescan and reconcile skipped rows. For a production run, take a fresh backup, use `--remote` for the scan, regenerate and review the plan, and use `--remote` for the matching D1 import. Never reuse a local plan against production. Restore the backup if rollback is required.
+4. Check the paper and v1 API responses, exact model search, author links and homepage register after cache expiry. Rescan and reconcile skipped rows. The PDF repair job can run independently. A repair between scan and import changes the paper timestamp, so regenerate the plan for any such skipped rows. For a production run, take a fresh backup, use `--remote` for the scan, regenerate and review the plan, and use `--remote` for the matching D1 import. Never reuse a local plan against production. Restore the backup if rollback is required.
 
 The planner emits SQL only. Applying the SQL updates both model arrays and the paper change timestamps. The existing triggers maintain FTS. Authors, drafts and PDF objects are left alone.

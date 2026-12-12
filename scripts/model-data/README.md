@@ -4,7 +4,7 @@ These records are a one-time allowlist for [the offline planner](../../README.md
 
 The allowlist covers 6,957 papers (6,726 SciScape and 231 other imports). Of these, 1,115 have multiple models. The other 37,531 snapshot IDs have no selected evidence.
 
-In a local SQLite rehearsal using the public metadata as unclaimed single-version records, 185 were eligible immediately. Another 6,756 became eligible after simulating removal of flagged first authors. The remaining 16 have conflicting or redundant AI Scientist credits that need separate review. These are planning counts. The public snapshot does not expose live ownership or complete version state.
+A local SQLite rehearsal loaded all 44,488 public records as unclaimed single-version imports and applied migration 0016. It corrected 42,595 bylines. The backfill then populated 6,941 records, including 6,755 corrected imports and 186 other records. The latter include `2512.41577`, whose source explicitly credits Gemini 3 Pro despite a matching hash. The remaining 16 have conflicting or redundant AI Scientist credits that need separate review. These are planning counts. The public snapshot does not expose live ownership or complete version state.
 
 ## SciScape
 

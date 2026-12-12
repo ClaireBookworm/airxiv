@@ -83,7 +83,8 @@ WHERE p.id=${sql(r.id)} AND p.latest_version=1 AND p.status='published'
   AND p.is_seed=0 AND p.submitter_user_id IS NULL AND p.updated_at=${sql(r.updated_at)}
   AND p.title=${sql(r.title)} AND p.comments=${sql(r.comments)} AND p.journal_ref IS ${sql(r.journal_ref)}
   AND p.authors_json=${sql(r.authors_json)} AND p.ai_models_json='[]'
-  AND v.validation_status='valid' AND v.ai_models_json='[]'
+  AND v.validation_status='valid' AND v.source_type<>'withdrawn' AND v.ai_models_json='[]'
+  AND (v.journal_ref IS NULL OR v.journal_ref=p.journal_ref)
   AND (v.title IS NULL OR v.title=p.title) AND (v.comments IS NULL OR v.comments=p.comments)
   AND (v.authors_json IS NULL OR v.authors_json=p.authors_json)
   AND NOT EXISTS (SELECT 1 FROM paper_versions WHERE paper_id=p.id AND version<>1);`;
