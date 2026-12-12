@@ -9,6 +9,8 @@ const MODEL_NAMES = {
     'gpt-6.1-sol': 'GPT-6.1 Sol',
     'gpt-6.2': 'GPT-6.2',
     'gpt-6.1': 'GPT-6.1',
+    'gpt-6-astra': 'GPT-6 Astra',
+    'gpt-6-sol': 'GPT-6 Sol',
     'gpt-6': 'GPT-6',
     'gpt-5.5': 'GPT-5.5',
     'gpt-5.4': 'GPT-5.4',
@@ -30,6 +32,10 @@ const MODEL_NAMES = {
     'o4-mini': 'o4-mini',
   },
   Anthropic: {
+    'claude-fable-5-2': 'Claude Fable 5.2',
+    'claude-fable-5-1': 'Claude Fable 5.1',
+    'claude-haiku-5-5': 'Claude Haiku 5.5',
+    'claude-sonnet-5-5': 'Claude Sonnet 5.5',
     'claude-opus-5-5': 'Claude Opus 5.5',
     'claude-opus-4-8': 'Claude Opus 4.8',
     'claude-opus-4-7': 'Claude Opus 4.7',
@@ -57,6 +63,8 @@ const MODEL_NAMES = {
     'llama-3.1-405b-instruct': 'Llama 3.1 405B Instruct',
   },
   Google: {
+    'gemini-4-neon': 'Gemini 4 Neon',
+    'gemini-4-neon-high': 'Gemini 4 Neon (High)',
     'gemini-3.1-pro': 'Gemini 3.1 Pro',
     'gemini-3-pro': 'Gemini 3 Pro',
     'gemini-3-flash': 'Gemini 3 Flash',

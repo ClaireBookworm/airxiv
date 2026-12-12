@@ -779,6 +779,13 @@ async function run() {
       assert.ok(!register.includes('Grok 4'));
       const feed = await (await req(jar, `/api/query?search_query=model:${model}`)).text();
       assert.ok(feed.includes(`/abs/${batchId}v1`));
+      assert.equal((await ingest({ ai_models: ['grok-4', model] })).ingested, 1);
+      const credited = await (await req(jar, `/abs/${batchId}`)).text();
+      const byline = credited.split('<div class="paper-credits">')[1].split('</div>')[0];
+      assert.equal(byline.match(/>Grok 4<\/a>/g)?.length, 1);
+      assert.ok(byline.includes('searchtype=author') && byline.includes(model));
+      assert.ok(credited.split('<div class="metatable">')[1].includes('query=grok-4">Grok 4</a>'));
+      assert.deepEqual((await read()).ai_models, ['grok-4', model]);
       assert.equal((await ingest({ authors: [], ai_models: [] })).ingested, 1);
       assert.deepEqual((await read()).authors, []);
       assert.deepEqual((await read()).ai_models, []);

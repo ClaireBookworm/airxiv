@@ -109,3 +109,26 @@ Use the manual path below for additional records that migration 0016 skipped. Th
 5. Verify the current record, v1, PDF, author search and Atom feed against the review file. The SQL checks the original state before updating, so stale plans can skip rows. Rescan and investigate remaining candidates. The normal triggers update FTS and OAI indexes. The homepage cache expires after 60 seconds. Keep the backup and original object keys for rollback.
 
 Run `node --test scripts/cleanup-imports.test.mjs` for offline migration and PDF tests. The end-to-end suite exercises model search, publishing and version history. Set a local `INGEST_API_KEY` for the additional batch tests.
+
+## Backfilling disclosed models
+
+The [December 11 evidence set](scripts/model-data/README.md) links AI-RXIV paper IDs to source-reported models. The Worker never loads these files. Merging or deploying does not modify any paper.
+
+1. Apply migrations 0015 and 0016 in order. Scan after 0016 removes eligible synthetic credits. Only skipped or ambiguous records need the manual byline review above. Retain a D1 backup. Run the read-only scan from the repository root with Node 22.18+. Keep scan files private and use a fresh plan directory on each run.
+
+   ```sh
+   mkdir -p .wrangler
+   node scripts/backfill-models.mjs --scan --local > .wrangler/imports.jsonl
+   node scripts/backfill-models.mjs --plan .wrangler/imports.jsonl .wrangler/model-plan
+   ```
+
+2. Review `review.jsonl` inside the plan directory. Investigate `needsCleanup` against the original byline. Leave it out if unresolved. Review `sourceChanged` and `versioned` individually. Only `ready` rows get SQL. Each file rechecks ownership, timestamps, empty disclosures, source metadata and snapshot consistency at application time.
+3. Rehearse locally. Import each reviewed numbered file whole and in order, stopping on the first error. Each file uses one staging table for up to 100 papers. Avoid concurrent imports and writes. To rehearse the first file, run
+
+   ```sh
+   npx wrangler d1 execute ai-rxiv-db --local --file .wrangler/model-plan/0001.sql
+   ```
+
+4. Check the paper and v1 API responses, exact model search, author links and homepage register after cache expiry. Rescan and reconcile skipped rows. The PDF repair job can run independently. A repair between scan and import changes the paper timestamp, so regenerate the plan for any such skipped rows. For a production run, take a fresh backup, use `--remote` for the scan, regenerate and review the plan, and use `--remote` for the matching D1 import. Never reuse a local plan against production. Restore the backup if rollback is required.
+
+The planner emits SQL only. Applying the SQL updates both model arrays and the paper change timestamps. The existing triggers maintain FTS. Authors, drafts and PDF objects are left alone.

@@ -6,7 +6,7 @@ import { matchesLegacyByline } from '../src/lib/legacy-byline.ts';
 import { stageCopy } from './repair-archival-pdf.mjs';
 
 // Hex literals also keep arbitrary quotes, newlines and semicolons out of Wrangler's SQL splitter.
-const sql = (value) => value === null ? 'NULL' : `CAST(X'${Buffer.from(value).toString('hex')}' AS TEXT)`;
+export const sql = (value) => value === null ? 'NULL' : `CAST(X'${Buffer.from(value).toString('hex')}' AS TEXT)`;
 
 export const scanQuery = (cursor) => `
   SELECT p.id, p.title, p.comments, p.journal_ref, p.authors_json, p.updated_at,
@@ -50,7 +50,7 @@ UPDATE papers SET authors_json=${json}, authors_text=${text},
       AND pdf_etag IS ${sql(copy?.etag ?? etag)});`;
 }
 
-async function scan(target) {
+export async function scan(target, includeAll = false) {
   let cursor = '';
   while (true) {
     const output = execFileSync('npx', ['wrangler', 'd1', 'execute', 'ai-rxiv-db', target,
@@ -58,7 +58,7 @@ async function scan(target) {
     const rows = JSON.parse(output)[0].results;
     if (!rows.length) break;
     for (const row of rows) {
-      if (await candidate(row)) console.log(JSON.stringify(row));
+      if (includeAll || await candidate(row)) console.log(JSON.stringify(row));
       cursor = row.id;
     }
   }

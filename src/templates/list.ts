@@ -164,7 +164,7 @@ export function renderRow(
       ? highlightWithMark(paper.title, ctx.highlightTerms ?? [])
       : escHtml(paper.title);
 
-  const byline = renderByline(modelDisclosure(paper.ai_models_json), authorsHtml);
+  const byline = renderByline(modelDisclosure(paper.ai_models_json, visibleAuthors), authorsHtml);
   let extraMain = '';
   if (ctx.mode === 'search') {
     const src = resolveSource(paper.journal_ref, paper.comments);

@@ -5,6 +5,7 @@ import test from 'node:test';
 import { inflateSync } from 'node:zlib';
 import { PDFDocument, PDFName } from 'pdf-lib';
 import { candidate, correctionSql, scanQuery } from './cleanup-imports.mjs';
+import { batchSql, classify, loadEvidence } from './backfill-models.mjs';
 import { processBylinePdfs } from '../src/db/byline-pdfs.ts';
 import { repairArchivalPdf } from '../src/lib/archival-pdf.ts';
 
@@ -182,10 +183,17 @@ BT /F3 10.5 Tf 56.0 651.0 Td (Grok 4, A. Smith) Tj ET`)));
   const manuscript = await pdf.save();
   pdf.setProducer('AI-RXIV Archival PDF Engine');
   const generated = await pdf.save();
-  for (const mode of ['corrected', 'source', 'stale', 'claimed']) {
+  for (const mode of ['corrected', 'backfilled', 'source', 'stale', 'claimed']) {
     const db = fixture([{ name: 'Grok 4' }, { name: 'A. Smith' }]);
     db.exec("UPDATE papers SET has_pdf=1,pdf_r2_key='original'; UPDATE paper_versions SET pdf_r2_key='original',pdf_etag='old'");
     db.exec(automatic);
+    if (mode === 'backfilled') {
+      const evidence = loadEvidence();
+      const cleaned = db.prepare(scanQuery('')).get();
+      assert.equal(await classify(cleaned, evidence), 'ready');
+      db.exec(batchSql([cleaned], evidence));
+      assert.equal(db.prepare('SELECT pdf_state FROM byline_corrections').get().pdf_state, 'pending');
+    }
     if (mode === 'claimed') db.exec("UPDATE papers SET submitter_user_id='new-owner'");
     const DB = {
       prepare: (query) => ({
@@ -215,9 +223,16 @@ BT /F3 10.5 Tf 56.0 651.0 Td (Grok 4, A. Smith) Tj ET`)));
     assert.equal(objects.get('original'), original);
     assert.equal(row.pdf_r2_key, v.pdf_r2_key);
     assert.equal(row.pdf_sha256, v.pdf_sha256);
+    const repaired = mode === 'corrected' || mode === 'backfilled';
     assert.equal(db.prepare('SELECT pdf_state FROM byline_corrections').get().pdf_state,
-      mode === 'corrected' ? 'corrected' : 'review');
-    if (mode === 'corrected') {
+      repaired ? 'corrected' : 'review');
+    if (mode === 'backfilled') {
+      assert.equal(row.ai_models_json, '["gpt-6.2-sol"]');
+      assert.equal(v.ai_models_json, row.ai_models_json);
+      assert.equal(row.authors_json, '[{"name":"A. Smith"}]');
+      assert.equal(v.authors_json, row.authors_json);
+    }
+    if (repaired) {
       assert.equal(row.pdf_r2_key, `corrections/${paper}/${row.pdf_sha256}.pdf`);
       assert.equal(v.pdf_etag, 'new');
       assert.equal((await PDFDocument.load(objects.get(row.pdf_r2_key))).getAuthor(), 'A. Smith');
